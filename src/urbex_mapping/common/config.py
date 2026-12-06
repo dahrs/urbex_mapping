@@ -6,6 +6,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Literal
 
+from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 LogLevel = Literal["DEBUG", "INFO", "WARNING", "ERROR"]
@@ -19,6 +20,25 @@ class Settings(BaseSettings):
     data_dir: Path = Path("data")
     log_dir: Path = Path("logs")
     log_level: LogLevel = "INFO"
+
+    http_user_agent: str = "urbex_mapping/0.1 (personal non-commercial research)"
+    # Optional contact appended to the user-agent; set it yourself in .env, never hardcode it.
+    http_contact: str | None = None
+    http_min_interval_s: float = Field(default=1.0, ge=0.5)
+    http_timeout_s: float = Field(default=30.0, gt=0)
+
+    # Army survey maps were deliberately falsified from ~1937 (docs/ROADMAP.md §6.1).
+    max_edition_year: int = 1936
+
+    @property
+    def raw_dir(self) -> Path:
+        return self.data_dir / "raw"
+
+    @property
+    def user_agent(self) -> str:
+        if self.http_contact:
+            return f"{self.http_user_agent} contact: {self.http_contact}"
+        return self.http_user_agent
 
 
 @lru_cache(maxsize=1)

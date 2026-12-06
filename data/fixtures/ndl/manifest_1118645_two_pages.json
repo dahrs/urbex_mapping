@@ -1,0 +1,120 @@
+{
+ "@context": "http://iiif.io/api/presentation/2/context.json",
+ "@type": "sc:Manifest",
+ "@id": "https://dl.ndl.go.jp/api/iiif/1118645/manifest.json",
+ "label": "京都近郊. 東南部",
+ "metadata": [
+  {
+   "label": "Persistent ID",
+   "value": "info:ndljp/pid/1118645"
+  },
+  {
+   "label": "Title",
+   "value": "京都近郊.東南部"
+  },
+  {
+   "label": "Creator",
+   "value": "大日本帝國陸地測量部 [著]"
+  },
+  {
+   "label": "Publisher",
+   "value": "大日本帝國陸地測量部"
+  },
+  {
+   "label": "Publication Date",
+   "value": "昭和3"
+  },
+  {
+   "label": "Publication Date (W3CDTF fortmat)",
+   "value": "1928"
+  },
+  {
+   "label": "Series Title",
+   "value": "一万分一地形圖"
+  },
+  {
+   "label": "Call Number",
+   "value": "YG1-Z-3038"
+  },
+  {
+   "label": "Bibliographic ID",
+   "value": "000000741282"
+  },
+  {
+   "label": "DOI",
+   "value": "10.11501/1118645"
+  },
+  {
+   "label": "Access Restrictions",
+   "value": "PDM"
+  },
+  {
+   "label": "URL",
+   "value": "https://dl.ndl.go.jp/info:ndljp/pid/1118645"
+  }
+ ],
+ "license": "https://dl.ndl.go.jp/ja/help_iiif#api-%E3%81%AE%E5%88%A9%E7%94%A8%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6",
+ "attribution": "国立国会図書館 National Diet Library, JAPAN",
+ "logo": "https://dl.ndl.go.jp/img/logo/ndldc/iiif-logo.png",
+ "seeAlso": "https://dl.ndl.go.jp/api/oaipmh?verb=GetRecord&metadataPrefix=dcndl_porta&identifier=oai:dl.ndl.go.jp:info:ndljp/pid/1118645",
+ "sequences": [
+  {
+   "@type": "sc:Sequence",
+   "viewingHint": "individuals",
+   "canvases": [
+    {
+     "@id": "https://dl.ndl.go.jp/api/iiif/1118645/canvas/1",
+     "@type": "sc:Canvas",
+     "label": "1",
+     "width": 4094,
+     "height": 2807,
+     "images": [
+      {
+       "@type": "oa:Annotation",
+       "motivation": "sc:painting",
+       "on": "https://dl.ndl.go.jp/api/iiif/1118645/canvas/1",
+       "resource": {
+        "@id": "https://dl.ndl.go.jp/api/iiif/1118645/R0000001/full/full/0/default.jpg",
+        "@type": "dctypes:Image",
+        "format": "image/jpeg",
+        "width": 4094,
+        "height": 2807,
+        "service": {
+         "@context": "http://iiif.io/api/image/2/context.json",
+         "@id": "https://dl.ndl.go.jp/api/iiif/1118645/R0000001",
+         "profile": "http://iiif.io/api/image/2/level1.json"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "@id": "https://dl.ndl.go.jp/api/iiif/1118645/canvas/2",
+     "@type": "sc:Canvas",
+     "label": "2",
+     "width": 4094,
+     "height": 2807,
+     "images": [
+      {
+       "@type": "oa:Annotation",
+       "motivation": "sc:painting",
+       "on": "https://dl.ndl.go.jp/api/iiif/1118645/canvas/2",
+       "resource": {
+        "@id": "https://dl.ndl.go.jp/api/iiif/1118645/R0000002/full/full/0/default.jpg",
+        "@type": "dctypes:Image",
+        "format": "image/jpeg",
+        "width": 4094,
+        "height": 2807,
+        "service": {
+         "@context": "http://iiif.io/api/image/2/context.json",
+         "@id": "https://dl.ndl.go.jp/api/iiif/1118645/R0000002",
+         "profile": "http://iiif.io/api/image/2/level1.json"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

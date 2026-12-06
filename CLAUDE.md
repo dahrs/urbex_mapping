@@ -112,7 +112,10 @@ gitignored); WARNING+ also echoed to stderr as one line, with the traceback kept
   `data/fixtures/` with a known expected output (spec §6). Every stage has at least one.
 - Test names are `test_<function_or_class>_<scenario>`, so a failing name alone says what broke
   (`test_warp_points_preserves_midpoint`, not `test_warp_2`).
-- Shared test helpers live in `tests/conftest.py` as fixtures — no copy-pasted helpers.
+- Shared test helpers: fixtures in `tests/conftest.py`, shared fakes (e.g. `FakeFetcher`) and
+  fixture-registration helpers in `tests/fakes.py` — no copy-pasted helpers.
+- Fixtures under `data/fixtures/` are byte-exact recordings of real responses (excluded from the
+  whitespace hooks). Record a new one from the live service once; never hand-write one.
 
 ## Avoid duplicate functions
 
@@ -121,5 +124,6 @@ need lives in `common/`, imported by both — stages still never import each oth
 
 ## Project layout
 
-See `docs/ROADMAP.md` §2. Current state: only `common/` (config, logging) and `cli.py` exist;
-each stage package is added when its roadmap phase starts.
+See `docs/ROADMAP.md` §2. Current state: `common/` (config, logging, geo, http), `retrieval/`
+(stage 1, with `sites/ndl.py` and `sites/konjaku.py`), and `cli.py`. Each further stage package
+is added when its roadmap phase starts.

@@ -40,5 +40,21 @@ def test_settings_rejects_misspelled_key_in_env_file(clean_env: pytest.MonkeyPat
         Settings(_env_file=env_file)
 
 
+def test_settings_user_agent_appends_contact_only_when_set(clean_env: pytest.MonkeyPatch) -> None:
+    base = Settings(_env_file=None)
+    assert base.user_agent == base.http_user_agent
+    with_contact = Settings(_env_file=None, http_contact="someone@example.org")
+    assert with_contact.user_agent.endswith("contact: someone@example.org")
+
+
+def test_settings_rejects_request_interval_below_half_a_second(clean_env: pytest.MonkeyPatch) -> None:
+    with pytest.raises(ValidationError):
+        Settings(_env_file=None, http_min_interval_s=0.1)
+
+
+def test_settings_raw_dir_is_under_data_dir(clean_env: pytest.MonkeyPatch) -> None:
+    assert Settings(_env_file=None, data_dir=Path("/x")).raw_dir == Path("/x/raw")
+
+
 def test_get_settings_returns_cached_instance() -> None:
     assert get_settings() is get_settings()

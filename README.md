@@ -5,7 +5,8 @@ Experiments on finding and mapping ruins and urban exploration poi
 - [docs/ROADMAP.md](docs/ROADMAP.md) — tooling choices, sequencing, open decisions
 - [CLAUDE.md](CLAUDE.md) — coding standards (typing, errors, logging, tests)
 
-Status: Phase 0 (scaffold) done — config, logging, CLI boundary, checks. No pipeline stage yet.
+Status: stage 1 (retrieval) works for the Kyoto pilot — pre-1937 Japanese army survey maps from
+the National Diet Library and 今昔マップ on the web. Stages 2–4 not started.
 
 ## Setup
 
@@ -19,6 +20,19 @@ uv run urbex --help
 ```
 
 Logs go to `logs/urbex_mapping.log` (WARNING and above also print to the terminal).
+
+## Downloading maps (stage 1)
+
+```bash
+uv run urbex retrieve ndl                                   # all internet-public NDL sheets (full sheets, with legends)
+uv run urbex retrieve konjaku --dataset keihansin \
+    --bbox 135.70,34.93,135.82,35.07 --dry-run              # how many tiles/hours a region would take
+uv run urbex retrieve konjaku --dataset keihansin --bbox 135.70,34.93,135.82,35.07
+```
+
+Images land in `data/raw/images/`, described one per line in `data/raw/manifest.jsonl`. Re-running
+a command only downloads what's missing. Only maps edited in 1936 or earlier are fetched (see
+`docs/ROADMAP.md` §6.1 for why). Anything shown from 今昔マップ must display 「今昔マップ on the web」.
 
 ## Environment on the Raspberry Pi (external drive)
 

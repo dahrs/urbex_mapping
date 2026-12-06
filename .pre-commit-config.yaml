@@ -8,8 +8,11 @@ repos:
         args: ["--maxkb=1000"]
       - id: check-yaml
       - id: check-toml
+      # Fixtures are byte-exact recordings of real server responses; don't "fix" them.
       - id: end-of-file-fixer
+        exclude: ^data/fixtures/
       - id: trailing-whitespace
+        exclude: ^data/fixtures/
 
   - repo: local
     hooks:

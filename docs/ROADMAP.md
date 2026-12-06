@@ -91,22 +91,28 @@ Schemas and their invariants are specified in Spec §0–§4 (`RawMapAsset`, `Ma
 
 ### Stage 1 — Retrieval (Spec §1)
 
-- `BaseMapScraper`: `discover() -> list[AssetRef]`, `fetch(ref) -> bytes + metadata`,
-  `normalize(ref) -> list[RawMapAsset]` (a list because one PDF yields one asset per page,
-  Spec §1). A subclass per site implements only `discover`/`fetch` — everything else is shared.
-- **IIIF first**: most of the archives below (Library of Congress, David Rumsey, National
-  Library of Scotland, Gallica, Europeana) publish their images via the IIIF Image/Presentation
-  APIs. One generic `IIIFScraper` likely covers several sites with only a manifest-URL
-  discovery step per site — that's the "shared utils, individualize only the site navigation"
-  goal in its strongest form. IIIF also serves arbitrary regions/sizes, which stage 2's
-  crop/zoom loop can use directly instead of downloading full-resolution files up front.
-- Shared utils: polite rate-limited HTTP (retry/backoff, robots.txt respect, identifying
-  user-agent), content-hash dedup, PDF→image rasterization (`pypdfium2`, free), manifest writer.
-- Starting candidate archives (real, long-standing — check licensing before scraping, §6.1):
-  David Rumsey Map Collection, USGS historical topographic map collection (TopoView), Library
-  of Congress Geography & Map Division, National Library of Scotland maps, Gallica (BnF),
-  Europeana. OldMapsOnline is worth evaluating as a *discovery* layer across many archives
-  rather than a source itself.
+**Built (2026-12-06)** — `urbex retrieve ndl` / `urbex retrieve konjaku`:
+
+- `retrieval/base.py`: `MapSource` (a site implements only `discover(region)` and `fetch(ref)`)
+  and the shared `retrieve()` loop — skip already-stored refs, dedup by content hash, `--limit`.
+- `common/http.py`: every request is robots.txt-checked, spaced per host by max(1 s,
+  Crawl-delay), retried with backoff on 429/5xx/network errors. Optional contact in the
+  user-agent via `URBEX_HTTP_CONTACT` (set it yourself; never hardcoded).
+- `retrieval/storage.py`: content-addressed images + append-only `manifest.jsonl` under `data/raw/`.
+- `sites/ndl.py`: SRU discovery → keep records with a IIIF manifest link (= internet-public) →
+  one asset per manifest page. Pages include covers and duplicate-exposure shots (marked on the
+  scan, 「露光量違いの為重複撮影」); filtering those is stage 2's job, not retrieval's.
+- `sites/konjaku.py`: catalog parsed from the tile-service page (59 regions, 318 layers, 100
+  pre-1937); coverage found top-down from z8 (404 = not covered, so only children of existing
+  tiles are probed); each asset is a 16×16-tile block (4096 px, ~2.4 m/px at z16) with its bounds
+  as a source georeference (Spec §1). Raw tiles and 404s are cached under `data/raw/konjaku_tiles/`
+  so nothing is ever requested twice.
+- No generic IIIF adapter yet: NDL is the only IIIF source so far. Extract the IIIF manifest
+  parsing into `common/` when a second IIIF source arrives.
+- **Scale of an all-Japan Konjaku crawl**: Kyoto alone (≈ 11×15 km, 3 layers) is 27 blocks ≈
+  6.9k tile requests ≈ 1.9 h. All 100 pre-1937 layers is likely millions of requests — weeks at
+  1 req/s against a single university researcher's server. Run `--dry-run` per region first,
+  and contact the author (谷謙二) before a full crawl, not just before publishing.
 - Testing: unit tests mock HTTP; acceptance tests replay recorded responses (`pytest-recording`
   / VCR, free) so CI never depends on live sites (Spec §6).
 
@@ -207,6 +213,26 @@ stack: `pytest-recording` for HTTP replay, a hand-rolled recorded-response fixtu
 8. **Legend-class → OSM-tag mapping**: what vocabulary old map legends actually use for
    ruins/mills/chapels/etc. across eras and languages, and how cleanly it maps onto OSM tags.
 
+### 6.1 results — pilot: Japan, pre-1937 army survey maps (surveyed 2026-12-06)
+
+Pre-1937 only: from ~1937 the army survey (陸地測量部) deliberately falsified published sheets
+(戦時改描 — military sites and factories redrawn as fields/parks or blanked), which would create
+false "missing POI" signals. Japanese maps of this era also use the Tokyo Datum: a ~400–500 m
+uniform offset from WGS84 that the georeference must absorb (an affine fit should, not TPS).
+
+| Source | Automated access | Verdict |
+|---|---|---|
+| mapwarper.h-gis.jp (Japan Map Warper) | robots.txt disallows every map page, image, export and the API (`Disallow: /maps/*`, `/*`); JS-only SPA | **No** — manual browsing only |
+| NDL Digital Collections (dl.ndl.go.jp) | robots allows `/api/iiif/`; NDL Search SRU/OpenSearch API for discovery | **Yes, but tiny**: 281 digitized army topo sheets, only 4 internet-public — 京都近郊 東南/東北/西北/西南部, 1:10,000, 1928, Public Domain Mark, 10 IIIF images each (4094×2807). The other 277 are NDL-premises-only |
+| 今昔マップ on the web (ktgis.net, 谷謙二, Saitama Univ.) | No robots.txt; tile service explicitly offered for external apps (`/kjmapw/kjtilemap/{dataset}/{era}/{z}/{x}/{y}.png`, TMS y-origin SW, z8–16) | **Yes — primary for scale.** Condition: show 「今昔マップ on the web」 on screen; contact the author before any public release. Tiles are already aligned to web maps, pre-1937 eras for Tokyo, Chūkyō, Keihanshin, Sapporo, Sendai, Hiroshima, Fukuoka, … No map legend (sheet margins are cropped) |
+| Stanford (purl/stacks IIIF) | robots allows; but discovery (EarthWorks, SearchWorks) is behind a JS bot check | **Not for automated discovery** — usable only with a hand-supplied item list |
+| David Rumsey | Crawl-delay 500 s, exports disallowed | **No** |
+| GSI old-map services (kochizu/mapps.gsi.go.jp) | Hostnames no longer resolve | Re-check for a successor service later |
+
+Pilot area: **Kyoto, ~1922–1935** — the 4 NDL 1:10,000 sheets (full sheets *with* legend, for
+stage 2) overlap Konjaku's Keihanshin 1922–23 and 1927–35 tile eras (already aligned, an
+independent reference for checking stage 3's georeference).
+
 ## 7. Experimentation spots (spikes — Phase 1, before building any general framework)
 
 Throwaway code in a `spikes/` scratch area (not under `src/`, not held to the full test bar).
@@ -242,7 +268,9 @@ Their job is to answer questions and validate Spec §0–§4 against real data.
   decision (§0). No pipeline logic.
 - **Phase 1 — Spikes** (§7) + research spot §6.1 (licensing). Outcome: Spec amended where real
   data contradicted it; go/no-go on the agentic loop; first target archive chosen.
-- **Phase 2 — Retrieval**: framework + IIIF adapter + one real site, manifest/storage, full tests.
+- **Phase 2 — Retrieval**: framework + NDL and 今昔マップ adapters, manifest/storage, full tests.
+  *Done for the Kyoto pilot (2026-12-06); taken ahead of the Phase 1 spikes because the spikes
+  needed real maps. The spikes now run on the stored Kyoto sheets.*
 - **Phase 3 — Understanding**: schema + prompt + coordinate mapping + response caching, approach
   chosen by spike §7.3; review queue.
 - **Phase 4 — Georeference**: GDAL-based warp, control-point model (geocoded + manual import),
@@ -255,7 +283,10 @@ Their job is to answer questions and validate Spec §0–§4 against real data.
 
 ## 10. Open decisions (yours, not blocking the plan above)
 
-- Pilot region/era for the first real map (shapes which archive to target first).
+- ~~Pilot region/era~~ — decided 2026-12-06: Japan, pre-1937 army survey maps; see §6.1 results.
+  Kyoto first, then every region the sources cover.
+- When/how to run the all-Japan 今昔マップ crawl (see §4 Stage 1 scale note) — ideally after
+  asking the author.
 - Target size of the v1 corpus (a handful of maps vs. hundreds — affects whether §6.6's storage
   question needs solving now or later, and how much disk the raw corpus needs).
 - Whether OSM coverage is good enough for the target region's POI density, or whether a

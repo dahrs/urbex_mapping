@@ -20,11 +20,21 @@ change just because an implementation detail does.
 
 - Given a site, must produce zero or more `RawMapAsset` records without needing changes to
   shared code — only a per-site `discover()`/`fetch()` implementation.
-- A `RawMapAsset` is immutable once written: `source_id`, `source_url`, `local_path`,
-  `content_hash`, `mime_type`, `license_note`, `retrieved_at`, `parent_hash` (set when the
-  asset was derived from another one — see next point; otherwise null).
-- One `RawMapAsset` = one raster image. A multi-page source (e.g. a PDF atlas) yields one asset
-  per rasterized page, each with `parent_hash` pointing at the original file's hash.
+- A `RawMapAsset` is immutable once written: `source` (adapter name), `source_ref` (stable id of
+  this image within its source — what resume/skip logic keys on), `source_item_id` (the catalog
+  item it belongs to), `page_index` (null if not paged), `title`, `edition_year`, `source_url`
+  (the exact URL fetched, or the tile root for mosaics), `license_note`, `georeference` (see
+  below), `local_path` (relative to the raw-data dir), `content_hash`, `mime_type`, `width`,
+  `height`, `retrieved_at`, `stage_version` (§0).
+- One `RawMapAsset` = one raster image. A multi-page item (a PDF atlas, a map sheet photographed
+  in sections) yields one asset per page, all sharing `source_item_id`.
+- A source that serves imagery already aligned to the modern world (e.g. web-map tiles) records
+  that in `georeference`: the image's bounds as `(west, south, east, north)` in WGS84 plus the CRS
+  of its pixel grid (e.g. `EPSG:3857`). Null when the source provides no alignment.
+- **Edition cutoff**: only maps whose `edition_year` (latest possible year of the content) is
+  known and ≤ the configured maximum (default 1936) are retrieved. Japanese army survey maps were
+  deliberately falsified from ~1937 (ROADMAP §6.1); an unknown year is skipped, not guessed.
+- Re-running retrieval never re-downloads an image whose `source_ref` is already stored.
 - Must deduplicate by content hash, not by URL (the same map image can appear at multiple URLs).
 - Must record a `license_note` per asset — retrieval is not allowed to produce an asset with no
   licensing provenance, even a provisional one.
@@ -61,6 +71,10 @@ change just because an implementation detail does.
   and tells you nothing.
 - A map with too few control points, or with too-high holdout error, must be flagged
   low-confidence, never silently warped and passed on as if reliable.
+- If the `RawMapAsset` carries a source `georeference` (§1), stage 3 may adopt it
+  (`transform_kind = source_provided`) instead of fitting control points. With no control points
+  there's no holdout error, so such a map is marked `unverified` unless it has been checked
+  against an independent reference (e.g. control points from §2 POIs with known modern positions).
 
 ## §4 Diff
 

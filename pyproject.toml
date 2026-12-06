@@ -6,6 +6,7 @@ readme = "README.md"
 license = "Apache-2.0"
 requires-python = ">=3.13"
 dependencies = [
+    "pillow>=13.0",
     "pydantic>=2.14",
     "pydantic-settings>=2.16",
     "typer>=0.29",
