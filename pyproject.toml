@@ -1,0 +1,48 @@
+[project]
+name = "urbex-mapping"
+version = "0.1.0"
+description = "Find undocumented ruins and lost POIs by aligning historical maps with modern ones"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.13"
+dependencies = [
+    "pydantic>=2.14",
+    "pydantic-settings>=2.16",
+    "typer>=0.29",
+]
+
+[project.scripts]
+urbex = "urbex_mapping.cli:main"
+
+[dependency-groups]
+dev = [
+    "mypy>=2.4",
+    "pre-commit>=4.7",
+    "pytest>=9.2",
+    "ruff>=0.17",
+]
+
+[build-system]
+requires = ["uv_build>=0.12,<0.13"]
+build-backend = "uv_build"
+
+# All tool caches live under one gitignored .cache/ (a symlink to the external drive on the Pi).
+[tool.ruff]
+line-length = 120
+target-version = "py313"
+cache-dir = ".cache/ruff"
+
+[tool.ruff.lint]
+# pycodestyle, pyflakes, import order, pyupgrade, bugbear, PEP 8 naming, comprehensions
+select = ["E", "W", "F", "I", "UP", "B", "N", "C4"]
+
+[tool.mypy]
+strict = true
+files = ["src", "tests"]
+plugins = ["pydantic.mypy"]
+cache_dir = ".cache/mypy"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+cache_dir = ".cache/pytest"
+addopts = ["--strict-markers"]
