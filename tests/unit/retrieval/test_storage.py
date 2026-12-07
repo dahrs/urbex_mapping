@@ -7,10 +7,11 @@ import pytest
 from PIL import Image, UnidentifiedImageError
 
 from tests.fakes import FIXTURES
-from urbex_mapping.retrieval.models import AssetRef, FetchedImage, RawMapAsset
-from urbex_mapping.retrieval.storage import MANIFEST_NAME, AssetStore
+from urbex_mapping.contracts.raw_map_asset import MANIFEST_NAME, RawMapAsset
+from urbex_mapping.retrieval.models import AssetRef, FetchedImage
+from urbex_mapping.retrieval.storage import AssetStore
 
-JPEG = (FIXTURES / "ndl" / "page_1118645_R0000005_96px.jpg").read_bytes()
+JPEG = (FIXTURES / "retrieval" / "ndl" / "page_1118645_R0000005_96px.jpg").read_bytes()
 
 
 def _ref(source_ref: str) -> AssetRef:

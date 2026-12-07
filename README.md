@@ -5,6 +5,17 @@ Experiments on finding and mapping ruins and urban exploration poi
 - [docs/ROADMAP.md](docs/ROADMAP.md) — tooling choices, sequencing, open decisions
 - [CLAUDE.md](CLAUDE.md) — coding standards (typing, errors, logging, tests)
 
+Layout (full tree: ROADMAP §2) — split per stage everywhere:
+
+```
+src/urbex_mapping/  cli/ (entrypoint, one module per stage) · common/ · contracts/ (inter-stage models)
+                    retrieval/ (stage 1) · understanding/, georeference/, diff/ (stages 2–4, as built)
+data/               fixtures/<stage>/ (test recordings) · raw/ (stage 1 output) · processed/<stage>/
+tests/              unit/ (mirrors src/) · acceptance/ (one per stage)
+spikes/             throwaway experiments (roadmap §7)
+docs/               SPEC.md · ROADMAP.md
+```
+
 Status: stage 1 (retrieval) works for the Kyoto pilot — pre-1937 Japanese army survey maps from
 the National Diet Library and 今昔マップ on the web. Stages 2–4 not started.
 
@@ -30,8 +41,9 @@ uv run urbex retrieve konjaku --dataset keihansin \
 uv run urbex retrieve konjaku --dataset keihansin --bbox 135.70,34.93,135.82,35.07
 ```
 
-Images land in `data/raw/images/`, described one per line in `data/raw/manifest.jsonl`. Re-running
-a command only downloads what's missing. Only maps edited in 1936 or earlier are fetched (see
+Images land in `data/raw/images/`, described one per line in `data/raw/manifest.jsonl`; Konjaku's
+raw tiles are cached in `data/raw/cache/konjaku/`. Re-running a command only downloads what's
+missing, including for overlapping regions. Only maps edited in 1936 or earlier are fetched (see
 `docs/ROADMAP.md` §6.1 for why). Anything shown from 今昔マップ must display 「今昔マップ on the web」.
 
 ## Environment on the Raspberry Pi (external drive)

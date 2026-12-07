@@ -9,11 +9,11 @@ from PIL import Image
 
 from tests.fakes import FIXTURES, KYOTO_LONLAT, FakeFetcher, register_konjaku_catalog, register_tile_chain, tile_url
 from urbex_mapping.common.geo import BBox
+from urbex_mapping.contracts.raw_map_asset import MANIFEST_NAME, RawMapAsset
 from urbex_mapping.retrieval.base import retrieve
-from urbex_mapping.retrieval.models import RawMapAsset
 from urbex_mapping.retrieval.sites.konjaku import BLOCK_TILES, KonjakuSource
 from urbex_mapping.retrieval.sites.ndl import SRU_URL, NdlSource
-from urbex_mapping.retrieval.storage import MANIFEST_NAME, AssetStore
+from urbex_mapping.retrieval.storage import AssetStore
 
 
 def _manifest(raw_dir: Path) -> list[RawMapAsset]:
@@ -22,14 +22,14 @@ def _manifest(raw_dir: Path) -> list[RawMapAsset]:
 
 
 def test_ndl_retrieval_stores_each_public_page_once(tmp_path: Path) -> None:
-    jpeg = (FIXTURES / "ndl" / "page_1118645_R0000005_96px.jpg").read_bytes()
+    jpeg = (FIXTURES / "retrieval" / "ndl" / "page_1118645_R0000005_96px.jpg").read_bytes()
     reencoded = io.BytesIO()
     Image.open(io.BytesIO(jpeg)).save(reencoded, format="JPEG", quality=50)
     fake = FakeFetcher()
-    fake.add_prefix(f"{SRU_URL}?", (FIXTURES / "ndl" / "sru_one_public_one_restricted.xml").read_bytes())
+    fake.add_prefix(f"{SRU_URL}?", (FIXTURES / "retrieval" / "ndl" / "sru_one_public_one_restricted.xml").read_bytes())
     fake.add(
         "https://dl.ndl.go.jp/api/iiif/1118645/manifest.json",
-        (FIXTURES / "ndl" / "manifest_1118645_two_pages.json").read_bytes(),
+        (FIXTURES / "retrieval" / "ndl" / "manifest_1118645_two_pages.json").read_bytes(),
     )
     fake.add("https://dl.ndl.go.jp/api/iiif/1118645/R0000001/full/full/0/default.jpg", jpeg, "image/jpeg")
     fake.add(
@@ -54,7 +54,7 @@ def test_konjaku_retrieval_stores_georeferenced_block_mosaic(tmp_path: Path) -> 
     fake = FakeFetcher()
     register_konjaku_catalog(fake)
     block_x, block_y = register_tile_chain(fake, "keihansin", "00", KYOTO_LONLAT)
-    tile = (FIXTURES / "konjaku" / "tile_keihansin_00_z16_57484_39578.png").read_bytes()
+    tile = (FIXTURES / "retrieval" / "konjaku" / "tile_keihansin_00_z16_57484_39578.png").read_bytes()
     fake.add(tile_url("keihansin", "00", 16, block_x * BLOCK_TILES + 3, block_y * BLOCK_TILES + 4), tile, "image/png")
     raw_dir = tmp_path / "raw"
     area = BBox(135.76, 35.00, 135.78, 35.02)

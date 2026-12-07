@@ -9,11 +9,13 @@ dependencies = [
     "pillow>=13.0",
     "pydantic>=2.14",
     "pydantic-settings>=2.16",
+    "rasterio>=1.5.2",
+    "shapely>=2.2.0",
     "typer>=0.29",
 ]
 
 [project.scripts]
-urbex = "urbex_mapping.cli:main"
+urbex = "urbex_mapping.cli.app:main"
 
 [dependency-groups]
 dev = [

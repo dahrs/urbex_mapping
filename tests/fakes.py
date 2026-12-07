@@ -43,14 +43,14 @@ def tile_url(dataset: str, era: str, zoom: int, x: int, y: int) -> str:
 
 
 def register_konjaku_catalog(fake: FakeFetcher) -> None:
-    fake.add(CATALOG_URL, (FIXTURES / "konjaku" / "tilemapservice.html").read_bytes(), "text/html")
+    fake.add(CATALOG_URL, (FIXTURES / "retrieval" / "konjaku" / "tilemapservice.html").read_bytes(), "text/html")
 
 
 def register_tile_chain(
     fake: FakeFetcher, dataset: str, era: str, lonlat: tuple[float, float], max_zoom: int = 16
 ) -> tuple[int, int]:
     """Make tiles exist from MIN_ZOOM down to the block level above `lonlat`; return that block's (x, y)."""
-    tile = (FIXTURES / "konjaku" / "tile_keihansin_00_z16_57484_39578.png").read_bytes()
+    tile = (FIXTURES / "retrieval" / "konjaku" / "tile_keihansin_00_z16_57484_39578.png").read_bytes()
     block = (0, 0)
     for zoom in range(MIN_ZOOM, max_zoom - BLOCK_LEVELS + 1):
         block = lonlat_to_tile(*lonlat, zoom)

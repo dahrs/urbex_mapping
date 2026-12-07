@@ -57,29 +57,44 @@ keyed on input hashes + stage version (Spec §5). No daemon, no server process i
 - Flag, not default: Prefect Cloud / Dagster Cloud (paid, hosted) — more polish, not needed at
   one-Pi scale.
 
-## 2. Repo layout (proposed)
+## 2. Repo layout
+
+One folder per stage, everywhere: the package, the CLI, the data, the fixtures and the tests all
+split the same way, so finding "stage N's X" never needs a search. Packages marked *(planned)*
+are created when their phase starts (§9).
 
 ```
 src/urbex_mapping/
-  common/            logging.py, config.py (pydantic-settings), geo.py, http.py — errors.py only once a caller needs to branch on a custom exception
-  retrieval/         base.py (BaseMapScraper ABC + registry), iiif.py, sites/<site>.py, storage.py
-  understanding/     schema.py, extractor.py (LLM tool-use loop), prompts/, review_queue.py
-  georeference/      control_points.py, warp.py, validate.py
-  diff/              category_map.py, overlay.py, report.py
-  orchestrator/      pipeline.py, manifest.py
-  cli.py             the only boundary layer: typer entrypoint, catch-all + logging lives here
-data/
-  raw/<source>/...   as-downloaded, immutable, gitignored
-  processed/         unified per-stage artifacts, gitignored
-  fixtures/          small checked-in samples for tests (incl. recorded HTTP/LLM responses)
-tests/unit/, tests/acceptance/
-eval/                manual, live-LLM quality harness — not run in CI (Spec §6)
-docs/                SPEC.md, this file, ADRs for non-obvious decisions (e.g. "why TPS over affine")
-.github/workflows/   lint-and-test.yml
+  cli/                 the only boundary layer: app.py (`main`, catch-all + logging setup) and one
+                       command module per stage (retrieve.py, then understand.py, ...)
+  common/              shared by every stage: config.py, logging.py, geo.py, http.py
+  contracts/           inter-stage artifacts (spec §0–§4), one module each — raw_map_asset.py, then
+                       map_annotation.py, georeferenced_map.py, map_diff.py. The only thing one
+                       stage may import from another's side (spec §5)
+  retrieval/           stage 1: base.py (MapSource + retrieve loop), models.py (stage-internal),
+                       storage.py, sites/<site>.py
+  understanding/       stage 2 (planned): extraction loop, prompts/, response cache, review queue
+  georeference/        stage 3 (planned): control points, warp, leave-one-out QA
+  diff/                stage 4 (planned): category map, OSM comparison, GeoJSON + viewer
+  orchestrator/        (planned, Phase 6): run-all + skip logic (spec §5)
+data/                  raw/ and processed/ are gitignored symlinks to the external drive
+  fixtures/<stage>/<source>/   checked-in, byte-exact recordings for tests (HTTP and LLM)
+  raw/                 stage 1 output: manifest.jsonl, duplicates.jsonl, images/<hash[:2]>/,
+                       cache/<source>/ (a source's working files, e.g. Konjaku tiles)
+  processed/<stage>/   stage 2–4 output (processed/understanding/, processed/georeference/, ...)
+tests/
+  unit/<package>/test_<module>.py   mirrors src/urbex_mapping/ one-to-one
+  acceptance/test_<stage>.py        one whole stage against fixtures
+  conftest.py, fakes.py             shared fixtures and fakes
+spikes/<nn>_<topic>/   Phase 1 throwaway experiments (§7): ruff-linted, not type-checked or
+                       tested, never imported by src/
+eval/                  (planned) manual live-LLM quality harness — not run in CI (spec §6)
+docs/                  SPEC.md, this file, adr/ for non-obvious decisions
+.github/workflows/     lint-and-test.yml
 ```
 
-One entrypoint layer only (`cli.py`). An earlier draft had both `cli.py` and per-stage
-`scripts/` wrappers — two boundary layers doing the same job.
+One entrypoint layer only (`cli/`). An earlier draft had both a CLI and per-stage `scripts/`
+wrappers — two boundary layers doing the same job.
 
 ## 3. Data contracts between stages
 
@@ -105,7 +120,7 @@ Schemas and their invariants are specified in Spec §0–§4 (`RawMapAsset`, `Ma
 - `sites/konjaku.py`: catalog parsed from the tile-service page (59 regions, 318 layers, 100
   pre-1937); coverage found top-down from z8 (404 = not covered, so only children of existing
   tiles are probed); each asset is a 16×16-tile block (4096 px, ~2.4 m/px at z16) with its bounds
-  as a source georeference (Spec §1). Raw tiles and 404s are cached under `data/raw/konjaku_tiles/`
+  as a source georeference (Spec §1). Raw tiles and 404s are cached under `data/raw/cache/konjaku/`
   so nothing is ever requested twice.
 - No generic IIIF adapter yet: NDL is the only IIIF source so far. Extract the IIIF manifest
   parsing into `common/` when a second IIIF source arrives.
@@ -224,7 +239,7 @@ uniform offset from WGS84 that the georeference must absorb (an affine fit shoul
 |---|---|---|
 | mapwarper.h-gis.jp (Japan Map Warper) | robots.txt disallows every map page, image, export and the API (`Disallow: /maps/*`, `/*`); JS-only SPA | **No** — manual browsing only |
 | NDL Digital Collections (dl.ndl.go.jp) | robots allows `/api/iiif/`; NDL Search SRU/OpenSearch API for discovery | **Yes, but tiny**: 281 digitized army topo sheets, only 4 internet-public — 京都近郊 東南/東北/西北/西南部, 1:10,000, 1928, Public Domain Mark, 10 IIIF images each (4094×2807). The other 277 are NDL-premises-only |
-| 今昔マップ on the web (ktgis.net, 谷謙二, Saitama Univ.) | No robots.txt; tile service explicitly offered for external apps (`/kjmapw/kjtilemap/{dataset}/{era}/{z}/{x}/{y}.png`, TMS y-origin SW, z8–16) | **Yes — primary for scale.** Condition: show 「今昔マップ on the web」 on screen; contact the author before any public release. Tiles are already aligned to web maps, pre-1937 eras for Tokyo, Chūkyō, Keihanshin, Sapporo, Sendai, Hiroshima, Fukuoka, … No map legend (sheet margins are cropped) |
+| 今昔マップ on the web (ktgis.net, 谷謙二, Saitama Univ.) | No robots.txt; tile service explicitly offered for external apps (`/kjmapw/kjtilemap/{dataset}/{era}/{z}/{x}/{y}.png`, TMS y-origin SW, z8–16) | **Yes — primary for scale.** Condition: show 「今昔マップ on the web」 on screen; the author asks to be contacted for any public release (kjmap@ktgis.net). Tiles are already aligned to web maps, pre-1937 eras for Tokyo, Chūkyō, Keihanshin, Sapporo, Sendai, Hiroshima, Fukuoka, … No map legend (sheet margins are cropped) |
 | Stanford (purl/stacks IIIF) | robots allows; but discovery (EarthWorks, SearchWorks) is behind a JS bot check | **Not for automated discovery** — usable only with a hand-supplied item list |
 | David Rumsey | Crawl-delay 500 s, exports disallowed | **No** |
 | GSI old-map services (kochizu/mapps.gsi.go.jp) | Hostnames no longer resolve | Re-check for a successor service later |
@@ -252,7 +267,7 @@ Their job is to answer questions and validate Spec §0–§4 against real data.
 
 | Decision point | Recommendation | Paid alternative (flagged, not default) |
 |---|---|---|
-| Map legend/POI/label extraction | Multimodal LLM API (accepted paid spend) | — |
+| Map legend/POI/label extraction | `claude -p` CLI on the existing Claude subscription (decided 2026-12-07; images sent as base64 blocks via `--input-format stream-json`, verified working). No per-token cost, but shares the interactive usage quota | Anthropic API key (pay-per-token) if quota becomes the bottleneck |
 | Historical map discovery/download | Free archives (Rumsey, LoC, NLS, Gallica, Europeana, TopoView), via IIIF where available | Some commercial map libraries gate high-res downloads — evaluate per-source, don't default to them |
 | Modern POI reference layer | OpenStreetMap via Overpass / Geofabrik extract (free) | Google Places API — paid, and its ToS restricts caching/storing results, which a diff pipeline inherently does; avoid |
 | Geocoding historical place names | Nominatim (free, 1 req/s, cache results) | Google Geocoding API — paid, better fuzzy matching, same caching restrictions |
@@ -293,5 +308,5 @@ Their job is to answer questions and validate Spec §0–§4 against real data.
   secondary modern-data source is needed for stage 4.
 - Whether the viewer stays local-only or gets hosted somewhere (hosting changes the tile-usage
   terms in §8).
-- Which multimodal LLM provider/model for stage 2 — decided by spike §7.1's accuracy and cost
-  numbers, not up front.
+- ~~Which multimodal LLM provider~~ — decided 2026-12-07: Claude via the `claude` CLI (§8). The
+  model tier (Sonnet vs Opus) is still decided by spike §7.1's accuracy numbers.

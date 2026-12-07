@@ -23,8 +23,9 @@ from PIL import Image
 
 from urbex_mapping.common.geo import BBox, flip_tile_row, tile_bounds, tiles_covering
 from urbex_mapping.common.http import Fetcher
+from urbex_mapping.contracts.raw_map_asset import SourceGeoreference
 from urbex_mapping.retrieval.base import MapSource
-from urbex_mapping.retrieval.models import AssetRef, FetchedImage, SourceGeoreference
+from urbex_mapping.retrieval.models import AssetRef, FetchedImage
 
 log = logging.getLogger(__name__)
 

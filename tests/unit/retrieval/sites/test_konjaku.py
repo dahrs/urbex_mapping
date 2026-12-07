@@ -17,7 +17,7 @@ from urbex_mapping.retrieval.sites.konjaku import (
     parse_catalog,
 )
 
-CATALOG_HTML = (FIXTURES / "konjaku" / "tilemapservice.html").read_text(encoding="utf-8")
+CATALOG_HTML = (FIXTURES / "retrieval" / "konjaku" / "tilemapservice.html").read_text(encoding="utf-8")
 KYOTO_AREA = BBox(135.76, 35.00, 135.78, 35.02)
 
 

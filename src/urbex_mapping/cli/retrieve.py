@@ -1,47 +1,22 @@
-"""`urbex` command-line entrypoint — the project's only boundary layer (spec §6).
-
-`main()` is the one place allowed to catch broad exceptions: it logs the full traceback to the
-log file, then exits non-zero.
-"""
+"""`urbex retrieve ...` — stage 1 commands (spec §1)."""
 
 from __future__ import annotations
 
-import logging
-import sys
 from typing import Annotated
 
 import typer
-from pydantic import ValidationError
 
 from urbex_mapping.common.config import get_settings
 from urbex_mapping.common.geo import BBox
 from urbex_mapping.common.http import build_fetcher
-from urbex_mapping.common.logging import LOG_FILE_NAME, configure_logging
 from urbex_mapping.retrieval.base import RetrievalReport, retrieve
 from urbex_mapping.retrieval.sites.konjaku import BLOCK_TILES, KonjakuSource
 from urbex_mapping.retrieval.sites.ndl import NdlSource
 from urbex_mapping.retrieval.storage import AssetStore
 
-log = logging.getLogger(__name__)
-
-# Tracebacks go to the log file via main(); typer's own pretty-printer would swallow them.
-app = typer.Typer(no_args_is_help=True, pretty_exceptions_enable=False, add_completion=False)
 retrieve_app = typer.Typer(no_args_is_help=True, help="Stage 1: download historical maps into data/raw (spec §1).")
-app.add_typer(retrieve_app, name="retrieve")
 
 LimitOption = Annotated[int | None, typer.Option(min=1, help="Max images to download this run.")]
-
-
-@app.callback()
-def _root() -> None:
-    """Find undocumented ruins and lost POIs by aligning historical maps with modern ones."""
-
-
-@app.command()
-def show_config() -> None:
-    """Print the resolved settings (env vars + .env + defaults)."""
-    for field, value in get_settings().model_dump().items():
-        typer.echo(f"{field} = {value}")
 
 
 @retrieve_app.command("ndl")
@@ -67,7 +42,7 @@ def retrieve_konjaku(
     settings = get_settings()
     source = KonjakuSource(
         build_fetcher(settings),
-        settings.raw_dir / "konjaku_tiles",
+        settings.raw_dir / "cache" / KonjakuSource.name,
         max_edition_year=settings.max_edition_year,
         datasets=set(dataset) if dataset else None,
     )
@@ -90,20 +65,3 @@ def _echo_report(report: RetrievalReport) -> None:
         f"{report.source}: {report.stored} new, {report.already_known} already stored, "
         f"{report.duplicates} duplicate, {report.empty} empty ({report.discovered} discovered)"
     )
-
-
-def main() -> None:
-    try:
-        settings = get_settings()
-    except ValidationError as exc:
-        # Logging can't be set up without valid settings, so stderr is the only channel here.
-        typer.echo(f"Invalid configuration (URBEX_* env vars / .env):\n{exc}", err=True)
-        sys.exit(2)
-
-    configure_logging(settings)
-    try:
-        app()
-    except Exception:
-        log.exception("unhandled error, aborting")
-        typer.echo(f"Full traceback in {settings.log_dir / LOG_FILE_NAME}", err=True)
-        sys.exit(1)

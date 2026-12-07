@@ -107,9 +107,12 @@ gitignored); WARNING+ also echoed to stderr as one line, with the traceback kept
 
 ## Tests
 
-- `tests/unit/test_<module>.py` — one file per module under test, never reaching across modules.
-- `tests/acceptance/test_<stage>.py` — a whole stage run against a checked-in fixture in
-  `data/fixtures/` with a known expected output (spec §6). Every stage has at least one.
+- `tests/unit/<package>/test_<module>.py` — mirrors `src/urbex_mapping/` one-to-one
+  (`retrieval/sites/ndl.py` → `tests/unit/retrieval/sites/test_ndl.py`); one file per module
+  under test, never reaching across modules. Each test folder needs an `__init__.py`.
+- `tests/acceptance/test_<stage>.py` — a whole stage run against checked-in fixtures in
+  `data/fixtures/<stage>/<source>/` with a known expected output (spec §6). Every stage has at
+  least one.
 - Test names are `test_<function_or_class>_<scenario>`, so a failing name alone says what broke
   (`test_warp_points_preserves_midpoint`, not `test_warp_2`).
 - Shared test helpers: fixtures in `tests/conftest.py`, shared fakes (e.g. `FakeFetcher`) and
@@ -124,6 +127,15 @@ need lives in `common/`, imported by both — stages still never import each oth
 
 ## Project layout
 
-See `docs/ROADMAP.md` §2. Current state: `common/` (config, logging, geo, http), `retrieval/`
-(stage 1, with `sites/ndl.py` and `sites/konjaku.py`), and `cli.py`. Each further stage package
-is added when its roadmap phase starts.
+Full tree and rationale: `docs/ROADMAP.md` §2. Everything is split per stage the same way —
+package, CLI module, fixtures, processed data, tests. The rules that matter when adding code:
+
+- A model one stage writes and another reads goes in `contracts/` (one module per artifact). A
+  stage never imports another stage's package — only `common/` and `contracts/`.
+- A stage's CLI commands go in their own `cli/<verb>.py`, registered in `cli/app.py`.
+- Stage output goes under `data/processed/<stage>/`; a source's working files under
+  `data/raw/cache/<source>/`.
+- Experiments go in `spikes/<nn>_<topic>/`, never in `src/`.
+
+Current state: `cli/` (app, retrieve), `common/` (config, logging, geo, http), `contracts/`
+(raw_map_asset), `retrieval/` (stage 1: NDL, Konjaku).

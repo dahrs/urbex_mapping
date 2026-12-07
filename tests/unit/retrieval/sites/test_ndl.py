@@ -6,10 +6,10 @@ from tests.fakes import FIXTURES, FakeFetcher
 from urbex_mapping.common.geo import BBox
 from urbex_mapping.retrieval.sites.ndl import SRU_URL, NdlSource, parse_sru_record
 
-SRU_XML = (FIXTURES / "ndl" / "sru_one_public_one_restricted.xml").read_bytes()
+SRU_XML = (FIXTURES / "retrieval" / "ndl" / "sru_one_public_one_restricted.xml").read_bytes()
 MANIFEST_URL = "https://dl.ndl.go.jp/api/iiif/1118645/manifest.json"
-MANIFEST = (FIXTURES / "ndl" / "manifest_1118645_two_pages.json").read_bytes()
-JPEG = (FIXTURES / "ndl" / "page_1118645_R0000005_96px.jpg").read_bytes()
+MANIFEST = (FIXTURES / "retrieval" / "ndl" / "manifest_1118645_two_pages.json").read_bytes()
+JPEG = (FIXTURES / "retrieval" / "ndl" / "page_1118645_R0000005_96px.jpg").read_bytes()
 
 
 def _records() -> list[ET.Element]:

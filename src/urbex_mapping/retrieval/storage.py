@@ -1,8 +1,9 @@
 """Stage-1 store: content-addressed image files plus an append-only JSONL manifest (spec §1).
 
 Layout under the raw-data dir: `images/<hash[:2]>/<hash>.<ext>`, `manifest.jsonl` (one RawMapAsset
-per line), `duplicates.jsonl` (refs whose content was already stored under another ref — recorded
-so resume logic doesn't download them again).
+per line — the stage-1 contract, see `contracts/raw_map_asset.py`), `duplicates.jsonl` (refs whose
+content was already stored under another ref — recorded so resume logic doesn't download them
+again), and `cache/<source>/` for a source's own working files (e.g. Konjaku's tile cache).
 """
 
 from __future__ import annotations
@@ -17,11 +18,11 @@ from pathlib import Path
 
 from PIL import Image
 
-from urbex_mapping.retrieval.models import AssetRef, FetchedImage, RawMapAsset
+from urbex_mapping.contracts.raw_map_asset import MANIFEST_NAME, RawMapAsset, read_raw_assets
+from urbex_mapping.retrieval.models import AssetRef, FetchedImage
 
 log = logging.getLogger(__name__)
 
-MANIFEST_NAME = "manifest.jsonl"
 DUPLICATES_NAME = "duplicates.jsonl"
 _EXTENSIONS = {"image/jpeg": ".jpg", "image/png": ".png"}
 
@@ -85,12 +86,9 @@ class AssetStore:
         return asset
 
     def _load(self) -> None:
-        manifest = self.raw_dir / MANIFEST_NAME
-        if manifest.exists():
-            for line in manifest.read_text(encoding="utf-8").splitlines():
-                asset = RawMapAsset.model_validate_json(line)
-                self._by_ref[asset.source_ref] = asset
-                self._by_hash[asset.content_hash] = asset
+        for asset in read_raw_assets(self.raw_dir):
+            self._by_ref[asset.source_ref] = asset
+            self._by_hash[asset.content_hash] = asset
         duplicates = self.raw_dir / DUPLICATES_NAME
         if duplicates.exists():
             for line in duplicates.read_text(encoding="utf-8").splitlines():
