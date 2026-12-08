@@ -57,6 +57,17 @@ def test_claude_cli_ask_sends_images_then_text_and_parses_reply() -> None:
     assert (reply.text, reply.input_tokens, reply.output_tokens, reply.duration_ms) == ("hello", 13, 5, 1234)
 
 
+def test_claude_cli_ask_appends_system_prompt_only_when_given() -> None:
+    runner = ScriptedRunner((0, _result("a"), ""), (0, _result("b"), ""))
+    llm = ClaudeCli("opus", runner=runner)
+
+    llm.ask("q", system="You read maps.")
+    llm.ask("q")
+
+    assert runner.cmds[0][-2:] == ["--append-system-prompt", "You read maps."]
+    assert "--append-system-prompt" not in runner.cmds[1]
+
+
 def test_claude_cli_ask_waits_out_usage_limit_then_succeeds() -> None:
     sleeps: list[float] = []
     runner = ScriptedRunner((1, _result("You've hit your session limit", is_error=True), ""), (0, _result("ok"), ""))

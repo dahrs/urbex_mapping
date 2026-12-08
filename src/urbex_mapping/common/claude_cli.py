@@ -41,7 +41,7 @@ class LlmClient(Protocol):
     @property
     def model(self) -> str: ...
 
-    def ask(self, text: str, images: Sequence[bytes] = ()) -> ClaudeReply: ...
+    def ask(self, text: str, images: Sequence[bytes] = (), *, system: str | None = None) -> ClaudeReply: ...
 
 
 def _run(cmd: list[str], stdin: str, timeout_s: float) -> subprocess.CompletedProcess[str]:
@@ -75,8 +75,9 @@ class ClaudeCli:
         """Model alias plus effort when set — part of cache keys and stage_version, so they never mix."""
         return self._model if self._effort is None else f"{self._model}/effort:{self._effort}"
 
-    def ask(self, text: str, images: Sequence[bytes] = ()) -> ClaudeReply:
-        """One stateless call. `images` are PNG bytes, sent before the text."""
+    def ask(self, text: str, images: Sequence[bytes] = (), *, system: str | None = None) -> ClaudeReply:
+        """One stateless call. `images` are PNG bytes, sent before the text; `system` is appended to the
+        CLI's system prompt."""
         content: list[dict[str, Any]] = [
             {
                 "type": "image",
@@ -90,6 +91,8 @@ class ClaudeCli:
         cmd += ["--model", self._model, "--restricted", "--disable-slash-commands"]
         if self._effort is not None:
             cmd += ["--effort", self._effort]
+        if system is not None:
+            cmd += ["--append-system-prompt", system]
 
         for _ in range(self._max_usage_limit_waits + 1):
             proc = self._runner(cmd, stdin, self._timeout_s)

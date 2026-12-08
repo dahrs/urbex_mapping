@@ -20,7 +20,7 @@ from urbex_mapping.understanding.tiling import crop_boxes, pass_offset, to_page
 log = logging.getLogger(__name__)
 
 STAGE_NAME = "understanding"
-CODE_VERSION = "2"
+CODE_VERSION = "4"
 
 
 @dataclass
@@ -40,7 +40,7 @@ class Annotator:
 
     @property
     def stage_version(self) -> str:
-        prompts = prompt_version("page_kind", "poi_extraction")
+        prompts = prompt_version("page_kind", "poi_system", "poi_extraction")
         return f"{STAGE_NAME}@{CODE_VERSION}/prompts:{prompts}/model:{self._llm.model}/passes:{self._passes}"
 
     def annotate(self, asset: RawMapAsset, image_path: Path) -> MapAnnotation:
@@ -55,7 +55,7 @@ class Annotator:
                 for crop_index, box in enumerate(
                     crop_boxes(*page.size, offset_px=pass_offset(pass_index, self._passes))
                 )
-                for d in detect_pois(page.crop(box), self._llm, self._cache, salt=f"pass{pass_index}")
+                for d in detect_pois(page.crop(box), asset, self._llm, self._cache, salt=f"pass{pass_index}")
             ]
             pois = merge_detections(detections, passes=self._passes, id_prefix=asset.content_hash[:12])
         return MapAnnotation(

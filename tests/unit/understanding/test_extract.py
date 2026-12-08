@@ -7,7 +7,8 @@ from pathlib import Path
 import pytest
 from PIL import Image
 
-from tests.fakes import FakeLlm
+from tests.fakes import FakeLlm, store_raw_asset
+from urbex_mapping.contracts.raw_map_asset import RawMapAsset, SourceGeoreference
 from urbex_mapping.understanding.extract import (
     CropDetection,
     ResponseCache,
@@ -18,32 +19,40 @@ from urbex_mapping.understanding.extract import (
 )
 
 
+def _sheet(tmp_path: Path, *, edition_year: int = 1928) -> RawMapAsset:
+    return store_raw_asset(
+        tmp_path, Image.new("L", (8, 8)), source_ref="test:1", title="京都近郊 東南部", edition_year=edition_year
+    )
+
+
 def _answer(payload: object) -> FakeLlm:
     return FakeLlm(lambda text, images: json.dumps(payload, ensure_ascii=False))
 
 
 def test_detect_pois_parses_reply_and_drops_points_outside_crop(tmp_path: Path) -> None:
     llm = _answer({"pois": [{"x": 10, "y": 20, "label": "桃山中學", "category": "school"}, {"x": 5000, "y": 1}]})
-    found = detect_pois(Image.new("L", (300, 200), 255), llm, ResponseCache(tmp_path), salt="pass0")
+    found = detect_pois(
+        Image.new("L", (300, 200), 255), _sheet(tmp_path / "raw"), llm, ResponseCache(tmp_path), salt="pass0"
+    )
     assert found == [CropDetection(x=10, y=20, label="桃山中學", category="school")]
 
 
 def test_detect_pois_prompt_states_the_crop_size(tmp_path: Path) -> None:
     llm = _answer({"pois": []})
-    detect_pois(Image.new("L", (300, 200), 255), llm, ResponseCache(tmp_path), salt="pass0")
+    detect_pois(Image.new("L", (300, 200), 255), _sheet(tmp_path / "raw"), llm, ResponseCache(tmp_path), salt="pass0")
     assert "300×200 pixels" in llm.calls[0]
 
 
 def test_detect_pois_tolerates_code_fence_around_json(tmp_path: Path) -> None:
     llm = FakeLlm(lambda text, images: '```json\n{"pois": [{"x": 1, "y": 2}]}\n```')
-    found = detect_pois(Image.new("L", (50, 50)), llm, ResponseCache(tmp_path), salt="")
+    found = detect_pois(Image.new("L", (50, 50)), _sheet(tmp_path / "raw"), llm, ResponseCache(tmp_path), salt="")
     assert [(d.x, d.y, d.category) for d in found] == [(1, 2, "other")]
 
 
 def test_detect_pois_rejects_reply_without_json(tmp_path: Path) -> None:
     llm = FakeLlm(lambda text, images: "I cannot read this map.")
     with pytest.raises(ValueError, match="unparseable after 3 attempts.*no JSON object"):
-        detect_pois(Image.new("L", (50, 50)), llm, ResponseCache(tmp_path), salt="")
+        detect_pois(Image.new("L", (50, 50)), _sheet(tmp_path / "raw"), llm, ResponseCache(tmp_path), salt="")
     assert len(llm.calls) == 3
 
 
@@ -52,11 +61,71 @@ def test_detect_pois_reasks_after_malformed_json_and_caches_only_the_good_reply(
     llm = FakeLlm(lambda text, images: next(replies))
     cache = ResponseCache(tmp_path)
 
-    first = detect_pois(Image.new("L", (50, 50)), llm, cache, salt="")
-    again = detect_pois(Image.new("L", (50, 50)), llm, cache, salt="")
+    first = detect_pois(Image.new("L", (50, 50)), _sheet(tmp_path / "raw"), llm, cache, salt="")
+    again = detect_pois(Image.new("L", (50, 50)), _sheet(tmp_path / "raw"), llm, cache, salt="")
 
     assert [(d.x, d.y) for d in first] == [(1, 2)] == [(d.x, d.y) for d in again]
     assert len(llm.calls) == 2
+
+
+def _labels(tmp_path: Path, labels: list[str], *, edition_year: int = 1928) -> list[str | None]:
+    pois = [{"x": i, "y": i, "label": label} for i, label in enumerate(labels)]
+    sheet = _sheet(tmp_path / "raw", edition_year=edition_year)
+    found = detect_pois(Image.new("L", (50, 50)), sheet, _answer({"pois": pois}), ResponseCache(tmp_path), salt="")
+    return [d.label for d in found]
+
+
+def test_detect_pois_reverses_labels_that_start_with_a_name_final_character(tmp_path: Path) -> None:
+    assert _labels(tmp_path, ["陵皇天治明", "址城山桃", "驛都京"]) == ["明治天皇陵", "桃山城址", "京都驛"]
+
+
+def test_detect_pois_keeps_labels_already_in_reading_order(tmp_path: Path) -> None:
+    labels = ["明治天皇陵", "桃山城址", "乃木神社", "池田", "蓮池", "陵墓", "Kirche", "陵"]
+    assert _labels(tmp_path, labels) == labels  # 陵墓: ends name-final too, so ambiguous: left alone
+
+
+def test_detect_pois_closes_gaps_between_cjk_characters_only(tmp_path: Path) -> None:
+    labels = ["宇 治 川", "陵 皇 天 治 明", "Site of Momoyama Castle", "伏見 Inari"]
+    assert _labels(tmp_path, labels) == ["宇治川", "明治天皇陵", "Site of Momoyama Castle", "伏見 Inari"]
+
+
+def test_detect_pois_never_reverses_on_left_to_right_sheets(tmp_path: Path) -> None:
+    assert _labels(tmp_path, ["駅前公園"], edition_year=1950) == ["駅前公園"]
+
+
+def test_detect_pois_drops_destination_markers_and_area_and_line_names(tmp_path: Path) -> None:
+    pois = [
+        {"x": 1, "y": 1, "label": "至淀"},
+        {"x": 6, "y": 6, "label": "淀至"},  # same marker, copied in image order
+        {"x": 2, "y": 2, "label": "伏見町"},
+        {"x": 3, "y": 3, "label": "宇治電氣鐵道"},
+        {"x": 4, "y": 4, "label": "墨染町", "symbol": "〒"},
+        {"x": 5, "y": 5, "label": "觀月橋"},
+    ]
+    found = detect_pois(
+        Image.new("L", (50, 50)), _sheet(tmp_path / "raw"), _answer({"pois": pois}), ResponseCache(tmp_path), salt=""
+    )
+    assert [d.label for d in found] == ["墨染町", "觀月橋"]  # a drawn symbol keeps an area-named entry
+
+
+def test_detect_pois_system_prompt_names_the_sheet_and_its_area(tmp_path: Path) -> None:
+    sheet = _sheet(tmp_path / "raw").model_copy(
+        update={"georeference": SourceGeoreference(crs="EPSG:3857", bounds_lonlat=(135.6, 35.0, 135.7, 35.1))}
+    )
+    llm = _answer({"pois": []})
+    detect_pois(Image.new("L", (50, 50)), sheet, llm, ResponseCache(tmp_path), salt="")
+    assert '"京都近郊 東南部", edition 1928, covering longitude 135.600–135.700 E' in (llm.systems[0] or "")
+    assert "京都近郊" not in llm.calls[0]
+
+
+def test_response_cache_keys_on_system_prompt(tmp_path: Path) -> None:
+    replies = iter(["a", "b"])
+    llm = FakeLlm(lambda text, images: next(replies))
+    cache = ResponseCache(tmp_path)
+    assert cache.get_or_ask(llm, "q", b"img", str, system="sheet A") == "a"
+    assert cache.get_or_ask(llm, "q", b"img", str, system="sheet B") == "b"
+    assert cache.get_or_ask(llm, "q", b"img", str, system="sheet A") == "a"
+    assert llm.systems == ["sheet A", "sheet B"]
 
 
 def test_crop_detection_maps_unknown_category_to_other() -> None:

@@ -132,8 +132,8 @@ class Recording:
     def model(self) -> str:
         return self.inner.model
 
-    def ask(self, text: str, images: Sequence[bytes] = ()) -> ClaudeReply:
-        reply = self.inner.ask(text, images)
+    def ask(self, text: str, images: Sequence[bytes] = (), *, system: str | None = None) -> ClaudeReply:
+        reply = self.inner.ask(text, images, system=system)
         self.replies.append(reply.text)
         return reply
 

@@ -74,3 +74,25 @@ so fresh calls). Momoyama scored against the 7 hand-labelled places.
   (桃山御陵 = its modern name leaking into `label`, or reversed).
 - `secondary_label` works: English captions attach to their place, no English-only POIs.
 - Test fixtures `reply_*_opus-medium_pass*.txt` are run 0's replies, copied byte-exact from cache.
+
+## Prompt revision after the first Kyoto page (2026-12-08)
+
+Changes: sheet context (title, year, bounds; "expect map vocabulary and proper names") in the system
+prompt; prompts written for any language with multilingual examples; explicit skip rules (area names,
+至〜 markers, line names, spaced names = one label); in code, CJK gaps joined, a CJK label on a pre-1946
+sheet that starts with a name-final character (址, 陵, 驛, ...) reversed, and symbol-less area/marker/
+line names dropped. Tried and dropped: asking for labels in image order (ignored), and asking for the
+x of the first/last character (the positions followed the order written, not the print: fixed 0, broke 1).
+
+opus/medium, 3 runs each (r = old prompt, g = new):
+
+| | Momoyama located | read | worst run | × within 30 px | × label exact |
+|---|---|---|---|---|---|
+| r0–r2 | 17/21 | 13/21 | 5 / 4 | 6/6 | 6/6 |
+| g0–g2 | 16/21 | 12/21 | 4 / 3 | 4/6 | 5/6 |
+
+Kyoto page ndl:1118645:6, the real target: 163 → 150 POIs, "other" 96 → 64, reversed labels 2 → 0,
+area names / 至〜 markers / line names 16 → 0; review share unchanged at 69%. Kept the new prompts;
+the acceptance bars were lowered to the g runs' worst (see tests/acceptance/test_understanding.py).
+Tagging the × maps as a modern sheet made opus write 黑 as 黒 (4 of 6), so they stay tagged as the
+1928 sheet whose area they show.

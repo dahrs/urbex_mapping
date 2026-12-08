@@ -144,7 +144,10 @@ implementation time.
   margin made the model measure a margin-width off).
 - `understanding/extract.py`: page-kind call per paged asset (covers / duplicate exposures get no
   POIs), POI call per crop, every reply validated into pydantic; replies cached by
-  (model, prompt, image, pass).
+  (model, prompt, image, pass). The system prompt (`prompts/poi_system.md`) names the sheet (title, year, bounds) and says to expect map vocabulary and proper names. A CJK label on a pre-1946 sheet that starts with a
+  name-final character (址, 陵, 驛, ...) and doesn't end with one is reversed in code; 至〜 markers and
+  symbol-less area/line names (〜町/村/鐵道/線 ...) are dropped in code as well as by the prompt —
+  the model alone did both inconsistently on the first Kyoto page.
 - `understanding/merge.py`: **confidence = share of passes that found the POI**, each pass over a
   crop grid shifted by half a step; not found in every pass → `needs_review` (spec §2).
   Detections link within 80 px on matching label/category/symbol, or within 20 px (one symbol's

@@ -26,7 +26,13 @@ GROUND_TRUTH_TOLERANCE_PX = 40
 
 
 def store_raw_asset(
-    raw_dir: Path, image: Image.Image, *, source_ref: str, page_index: int | None = None
+    raw_dir: Path,
+    image: Image.Image,
+    *,
+    source_ref: str,
+    page_index: int | None = None,
+    title: str = "test map",
+    edition_year: int = 1928,
 ) -> RawMapAsset:
     """Write `image` as PNG under `raw_dir` and return the RawMapAsset describing it (no manifest)."""
     buffer = io.BytesIO()
@@ -40,8 +46,8 @@ def store_raw_asset(
         source_ref=source_ref,
         source_item_id="test:item",
         page_index=page_index,
-        title="test map",
-        edition_year=1928,
+        title=title,
+        edition_year=edition_year,
         source_url="https://example.org/map",
         license_note="test fixture",
         georeference=None,
@@ -55,6 +61,23 @@ def store_raw_asset(
     )
 
 
+# Catalogue data for the stage-2 image fixtures, as the system prompt sees it. All three stand for
+# NDL's 1928 sheet: the × maps place an old-style label (old form 黑) in Fushimi, on that sheet's area.
+# Tagged as a modern GSI sheet instead, opus "modernised" 黑 to 黒 in 4 of 6 reads (spike 02, run g).
+UNDERSTANDING_FIXTURE_SHEETS: dict[str, tuple[str, int]] = {
+    "ndl_1118645_6_momoyama_1024.jpg": ("京都近郊 東南部", 1928),
+    "synthetic_cross_terrain_only.jpg": ("京都近郊 東南部", 1928),
+    "synthetic_cross_on_map.jpg": ("京都近郊 東南部", 1928),
+}
+
+
+def store_understanding_fixture(raw_dir: Path, image_file: str, *, source_ref: str) -> RawMapAsset:
+    """Store one of `data/fixtures/understanding/`'s images with its sheet's catalogue data."""
+    title, edition_year = UNDERSTANDING_FIXTURE_SHEETS[image_file]
+    image = Image.open(FIXTURES / "understanding" / image_file)
+    return store_raw_asset(raw_dir, image, source_ref=source_ref, title=title, edition_year=edition_year)
+
+
 class FakeLlm:
     """Answers with `respond(prompt, images)`; records every call."""
 
@@ -62,13 +85,15 @@ class FakeLlm:
         self._respond = respond
         self._model = model
         self.calls: list[str] = []
+        self.systems: list[str | None] = []
 
     @property
     def model(self) -> str:
         return self._model
 
-    def ask(self, text: str, images: Sequence[bytes] = ()) -> ClaudeReply:
+    def ask(self, text: str, images: Sequence[bytes] = (), *, system: str | None = None) -> ClaudeReply:
         self.calls.append(text)
+        self.systems.append(system)
         reply = self._respond(text, images)
         return ClaudeReply(text=reply, model=self._model, input_tokens=1, output_tokens=1, duration_ms=1)
 

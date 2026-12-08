@@ -19,10 +19,8 @@ from collections.abc import Sequence
 from pathlib import Path
 from typing import Any, cast
 
-from PIL import Image
-
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from tests.fakes import load_ground_truth, match_ground_truth, store_raw_asset  # noqa: E402
+from tests.fakes import load_ground_truth, match_ground_truth, store_understanding_fixture  # noqa: E402
 from urbex_mapping.common.claude_cli import ClaudeCli, ClaudeReply, Effort  # noqa: E402
 from urbex_mapping.common.config import get_settings  # noqa: E402
 from urbex_mapping.contracts.map_annotation import ICON_GROUPS, MapAnnotation  # noqa: E402
@@ -52,9 +50,9 @@ class Timing:
     def model(self) -> str:
         return self.inner.model
 
-    def ask(self, text: str, images: Sequence[bytes] = ()) -> ClaudeReply:
+    def ask(self, text: str, images: Sequence[bytes] = (), *, system: str | None = None) -> ClaudeReply:
         start = time.monotonic()
-        reply = self.inner.ask(text, images)
+        reply = self.inner.ask(text, images, system=system)
         self.calls += 1
         self.seconds += time.monotonic() - start
         self.output_tokens += reply.output_tokens
@@ -113,7 +111,7 @@ def main() -> None:
         try:
             for name, filename in IMAGES.items():
                 raw = out_dir / "raw" / name
-                asset = store_raw_asset(raw, Image.open(FIXTURES / filename), source_ref=f"compare:{name}")
+                asset = store_understanding_fixture(raw, filename, source_ref=f"compare:{name}")
                 annotation = Annotator(llm, cache, passes=2).annotate(asset, raw / asset.local_path)
                 (out_dir / "annotations").mkdir(parents=True, exist_ok=True)
                 (out_dir / "annotations" / f"{llm.model.replace('/', '_')}_{run}_{name}.json").write_text(

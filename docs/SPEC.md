@@ -53,10 +53,19 @@ change just because an implementation detail does.
   (river, pond, beach, cape, mountain, pass, cave, park, forest, ...), each mapped to a coarse
   `IconGroup` (`contracts.map_annotation.ICON_GROUPS`); plus a free-text `description` of what is
   drawn, for anything the list can't express (amended 2026-12-07). Administrative area names
-  (districts, villages) are not POIs.
+  (districts, villages), railway/road line names and 至〜 ("to …") destination markers are not
+  POIs (amended 2026-12-08).
 - A second printed caption for the same place (another language or script — e.g. English on
   bilingual sheets) goes in `secondary_label`, on the same POI, never as a POI of its own
   (amended 2026-12-08).
+- The system prompt tells the model which sheet it reads (catalogue title, edition year, and lon/lat bounds when the
+  source provides them) and to expect map vocabulary and proper names of that area (amended
+  2026-12-08).
+- Labels may be in any language and script; prompt examples cover several (amended 2026-12-08).
+- `label_text` is in reading order (horizontal CJK on sheets before 1946 reads right-to-left). The
+  model reverses such text inconsistently, and reporting character positions didn't help (they
+  matched what it wrote, not the print); code reverses a CJK label that starts with a name-final
+  character (址, 陵, 驛, 校, ...) and doesn't end with one (amended 2026-12-08).
 - `label_text` is the text exactly as printed; anything the model knows rather than reads (an
   official or modern name) goes in `known_as`, never into `label_text` (amended 2026-12-07: the
   model replaced printed names with official ones in spike §7.1).
