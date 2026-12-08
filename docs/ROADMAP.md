@@ -147,6 +147,13 @@ implementation time.
   (model, prompt, image, pass).
 - `understanding/merge.py`: **confidence = share of passes that found the POI**, each pass over a
   crop grid shifted by half a step; not found in every pass → `needs_review` (spec §2).
+  Detections link within 80 px on matching label/category/symbol, or within 20 px (one symbol's
+  width) whatever they say; passes disagreeing on the `IconGroup` → `needs_review` too.
+- Classification: ~35 `icon_class` values in 12 groups incl. natural features, plus a free-text
+  `description` (spec §2), and `secondary_label` for a second printed caption (e.g. English).
+- **Model: Opus at `--effort medium`** (spike 02, 3 runs per level): Sonnet loses half the real places,
+  Haiku is unusable, low effort reverses text inconsistently, high is 2–3× slower and reads worse.
+  ≈ 25 s per crop call, ≈ 20 min per full NDL sheet.
 - Prompts in `understanding/prompts/*.md`; their hash is part of `stage_version`.
 - LLM: `common/claude_cli.py`, the `claude` CLI on the subscription (§8), waits out usage limits.
 - Not yet: the agentic crop/zoom loop below (spike §7.3 — v1 is the flat per-crop prompt), the

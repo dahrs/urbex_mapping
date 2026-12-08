@@ -1,9 +1,11 @@
 """Detections from all crops and passes → one POICandidate per place, with cross-check confidence (spec §2).
 
-Two detections are linked when they're within `radius_px` and agree on category or label; each
-connected group is one place (order-independent, unlike greedy clustering). Confidence is the share
-of passes that found the place: crops of one pass overlap, so a place seen twice in one pass still
-counts once. Anything below 1.0 goes to review, never dropped.
+Two detections are linked when they're within `radius_px` and agree on label, secondary label, category or symbol,
+or — whatever they say — when they're closer than one map symbol is wide (two readings of the same
+mark), unless one crop listed both. Each connected group is one place (order-independent, unlike
+greedy clustering). Confidence is the share of passes that found the place: crops of one pass
+overlap, so a place seen twice in one pass still counts once. Below 1.0, or with the passes
+disagreeing on what kind of place it is (`ICON_GROUPS`), it goes to review — never dropped.
 """
 
 from __future__ import annotations
@@ -12,26 +14,38 @@ from collections import Counter
 from dataclasses import dataclass
 from statistics import median
 
-from urbex_mapping.contracts.map_annotation import LegendEntry, POICandidate
+from urbex_mapping.contracts.map_annotation import ICON_GROUPS, LegendEntry, POICandidate
 from urbex_mapping.understanding.extract import CropDetection
 
 ACCEPT_CONFIDENCE = 1.0
-DEFAULT_RADIUS_PX = 48
+# Placement varies ~10–20 px per reading, and a label's center can sit 60+ px apart between two
+# readings of the same name (Momoyama fixture: 桃山中學 at y=362 vs 430).
+DEFAULT_RADIUS_PX = 80
+# Printed symbols are ~15–20 px; two readings closer than this are the same mark.
+SAME_MARK_PX = 20
 
 
 @dataclass(frozen=True)
 class PageDetection:
     pass_index: int
+    crop_index: int
     page_x: int
     page_y: int
     detection: CropDetection
 
 
 def _linked(a: PageDetection, b: PageDetection, radius_px: int) -> bool:
-    if (a.page_x - b.page_x) ** 2 + (a.page_y - b.page_y) ** 2 > radius_px**2:
+    distance_sq = (a.page_x - b.page_x) ** 2 + (a.page_y - b.page_y) ** 2
+    if distance_sq > radius_px**2:
         return False
-    same_label = a.detection.label is not None and a.detection.label == b.detection.label
-    return same_label or a.detection.category == b.detection.category
+    da, db = a.detection, b.detection
+    shared = ((da.label, db.label), (da.secondary_label, db.secondary_label), (da.symbol, db.symbol))
+    if any(mine is not None and mine == theirs for mine, theirs in shared):
+        return True
+    if da.category == db.category:
+        return True
+    same_crop = (a.pass_index, a.crop_index) == (b.pass_index, b.crop_index)
+    return distance_sq <= SAME_MARK_PX**2 and not same_crop
 
 
 def _groups(detections: list[PageDetection], radius_px: int) -> list[list[PageDetection]]:
@@ -68,18 +82,21 @@ def merge_detections(
         # Translation/modern name come from a detection that read the chosen label, so they describe it.
         source = next((d for d in found if d.label == label), found[0])
         confidence = len({m.pass_index for m in group}) / passes
+        agreed = len({ICON_GROUPS[d.category] for d in found}) == 1
         cx, cy = _center(group)
         pois.append(
             POICandidate(
                 poi_id=f"{id_prefix}-{n}",
                 pixel_xy=(round(cx), round(cy)),
                 label_text=label,
+                secondary_label=source.secondary_label or _most_common([d.secondary_label for d in found]),
                 label_translation=source.translation,
                 known_as=source.known_as,
                 icon_class=_most_common([d.category for d in found]) or "other",
+                description=source.description,
                 symbol=_most_common([d.symbol for d in found]),
                 confidence=confidence,
-                review_status="auto_accepted" if confidence >= ACCEPT_CONFIDENCE else "needs_review",
+                review_status="auto_accepted" if confidence >= ACCEPT_CONFIDENCE and agreed else "needs_review",
             )
         )
     return pois

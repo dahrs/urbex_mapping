@@ -42,8 +42,21 @@ def test_detect_pois_tolerates_code_fence_around_json(tmp_path: Path) -> None:
 
 def test_detect_pois_rejects_reply_without_json(tmp_path: Path) -> None:
     llm = FakeLlm(lambda text, images: "I cannot read this map.")
-    with pytest.raises(ValueError, match="no JSON object"):
+    with pytest.raises(ValueError, match="unparseable after 3 attempts.*no JSON object"):
         detect_pois(Image.new("L", (50, 50)), llm, ResponseCache(tmp_path), salt="")
+    assert len(llm.calls) == 3
+
+
+def test_detect_pois_reasks_after_malformed_json_and_caches_only_the_good_reply(tmp_path: Path) -> None:
+    replies = iter(['{"pois": [{"x": 1 "y": 2}]}', '{"pois": [{"x": 1, "y": 2}]}'])
+    llm = FakeLlm(lambda text, images: next(replies))
+    cache = ResponseCache(tmp_path)
+
+    first = detect_pois(Image.new("L", (50, 50)), llm, cache, salt="")
+    again = detect_pois(Image.new("L", (50, 50)), llm, cache, salt="")
+
+    assert [(d.x, d.y) for d in first] == [(1, 2)] == [(d.x, d.y) for d in again]
+    assert len(llm.calls) == 2
 
 
 def test_crop_detection_maps_unknown_category_to_other() -> None:
@@ -54,9 +67,9 @@ def test_response_cache_reuses_reply_and_separates_salts(tmp_path: Path) -> None
     replies = iter(["a", "b", "c"])
     llm = FakeLlm(lambda text, images: next(replies))
     cache = ResponseCache(tmp_path)
-    assert cache.get_or_ask(llm, "q", b"img", "pass0") == "a"
-    assert cache.get_or_ask(llm, "q", b"img", "pass0") == "a"
-    assert cache.get_or_ask(llm, "q", b"img", "pass1") == "b"
+    assert cache.get_or_ask(llm, "q", b"img", str, "pass0") == "a"
+    assert cache.get_or_ask(llm, "q", b"img", str, "pass0") == "a"
+    assert cache.get_or_ask(llm, "q", b"img", str, "pass1") == "b"
     assert len(llm.calls) == 2
 
 

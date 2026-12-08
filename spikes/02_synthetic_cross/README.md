@@ -27,3 +27,50 @@ stage-2 `Annotator`, Opus, 2 passes. ~4 min total.
 
 Fixtures for `tests/acceptance/test_understanding.py`: `data/fixtures/understanding/synthetic_cross_*`
 (recorded with `--record`). Map data: 地理院タイル (国土地理院).
+
+## Model × effort comparison (`compare.py`, 2026-12-08)
+
+Same stage-2 prompt (with the classification rework), 2 passes, on three images: the two × maps
+above and the real Momoyama NDL crop scored against hand-labelled truth
+(`data/fixtures/understanding/ground_truth_momoyama.json`, 7 places). *Located* = a POI of the right
+kind within 40 px; *read* = and its label is right. One run per config, so small differences are noise.
+
+| Config | s/call | × fake terrain (err, label) | × on real map (err, label) | Momoyama located / read | false POIs on fake terrain |
+|---|---|---|---|---|---|
+| **opus / low** | **18** | 4 px, 黑石砦址 ✓ | **4 px, 黑石砦址 ✓** | **5/7 / 4/7** | 1 |
+| opus / medium | 24 | 5 px ✓ | 19 px ✓ | 5/7 / 3/7 | 1 |
+| opus / high | 52 | 4 px ✓ | 20 px, 黒 (modernised) | 4/7 / 0/7 | 1 |
+| sonnet / low | 11 | 25 px ✓ | **missed** | 3/7 / 2/7 | 0 |
+| sonnet / medium | 23 | 27 px ✓ | 29 px, 黒石碑址 ✗ | 3/7 / 1/7 | 0 |
+| sonnet / high | 62 | 13 px ✓ | 27 px, 黒石碑地 ✗ | 2/7 / 0/7 | 1 |
+| haiku / low–high | 56–76 | missed or ✗, 3–67 false POIs | missed | 0–1/7 / 0/7 | 3–67 |
+
+- **Opus is needed for these maps.** Sonnet is fine on a clean synthetic mark but misses or misreads
+  half the real places and drops the × on a busy map; Haiku is unusable (and, oddly, the slowest).
+- **More effort does not help — it hurts.** Opus/high is 3× slower and reads worse: it "corrects"
+  labels (陵大御治明, 社本乃, 黒 for 黑) and reverses text inconsistently. Low effort reads best.
+- Misses common to all: 桃山中學 is cut by the left edge of this 1024 px crop (not an issue on full
+  pages, where it is mid-crop), 桓武天皇陵 is a small faint vertical label. 明治天皇陵 is misread by
+  every config (陵天治明 etc.) — a blurred label next to an English caption.
+- Timing: opus/low ≈ 18 s per crop call → a full 4094×2807 sheet (≈44 calls, 2 passes) ≈ 13 min,
+  all 12 Kyoto NDL map pages ≈ 2.6 h of quota, vs ≈ 9 h estimated at the CLI default.
+
+## Opus effort consistency (3 independent runs each, 2026-12-08)
+
+Same as above but Opus only, with `secondary_label` in the prompt, 3 runs per effort (separate caches,
+so fresh calls). Momoyama scored against the 7 hand-labelled places.
+
+| Effort | s/call | Located (3 runs) | Read (3 runs) | × on real map |
+|---|---|---|---|---|
+| low | 16–20 | 5, 5, 5 = 15/21 | 2, 0, 4 = 6/21 | label right 3/3 |
+| **medium** | **25** | **6, 5, 6 = 17/21** | **4, 4, 5 = 13/21** | **label right 3/3, 4–13 px** |
+| high | 54–66 | 4, 6, 5 = 15/21 | 3, 4, 3 = 10/21 | label missed 3/3 (once "police box") |
+
+- **Decision: opus / medium** (`URBEX_LLM_EFFORT=medium` default) — best on every measure; rule was
+  best result, cheapest on a tie, and it wasn't a tie.
+- Low's single good run above (4/7 read) was luck: it reverses right-to-left text about half the
+  time (趾城山桃, 陵后皇憲昭). High reads well when it reads, but drops or "corrects" labels.
+- No config ever found 桓武天皇陵 (small faint vertical label); 明治天皇陵 is misread by everything
+  (桃山御陵 = its modern name leaking into `label`, or reversed).
+- `secondary_label` works: English captions attach to their place, no English-only POIs.
+- Test fixtures `reply_*_opus-medium_pass*.txt` are run 0's replies, copied byte-exact from cache.

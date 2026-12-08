@@ -14,13 +14,15 @@ import subprocess
 import tempfile
 import time
 from collections.abc import Callable, Sequence
-from typing import Any, Protocol
+from typing import Any, Literal, Protocol
 
 from pydantic import BaseModel
 
 log = logging.getLogger(__name__)
 
 Runner = Callable[[list[str], str, float], subprocess.CompletedProcess[str]]
+# The CLI's --effort levels (reasoning budget).
+Effort = Literal["low", "medium", "high", "xhigh", "max"]
 
 # Quota/overload wording seen from the CLI (cf. `claude --help`, --fallback-model). Waiting fixes these;
 # auth errors are left out on purpose: those are configuration bugs.
@@ -53,6 +55,7 @@ class ClaudeCli:
         self,
         model: str,
         *,
+        effort: Effort | None = None,
         timeout_s: float = 900.0,
         usage_limit_wait_s: float = 3600.0,
         max_usage_limit_waits: int = 24,
@@ -60,6 +63,7 @@ class ClaudeCli:
         sleep: Callable[[float], None] = time.sleep,
     ) -> None:
         self._model = model
+        self._effort = effort
         self._timeout_s = timeout_s
         self._usage_limit_wait_s = usage_limit_wait_s
         self._max_usage_limit_waits = max_usage_limit_waits
@@ -68,7 +72,8 @@ class ClaudeCli:
 
     @property
     def model(self) -> str:
-        return self._model
+        """Model alias plus effort when set — part of cache keys and stage_version, so they never mix."""
+        return self._model if self._effort is None else f"{self._model}/effort:{self._effort}"
 
     def ask(self, text: str, images: Sequence[bytes] = ()) -> ClaudeReply:
         """One stateless call. `images` are PNG bytes, sent before the text."""
@@ -83,6 +88,8 @@ class ClaudeCli:
         stdin = json.dumps({"type": "user", "message": {"role": "user", "content": content}}) + "\n"
         cmd = ["claude", "-p", "--input-format", "stream-json", "--output-format", "stream-json", "--verbose"]
         cmd += ["--model", self._model, "--restricted", "--disable-slash-commands"]
+        if self._effort is not None:
+            cmd += ["--effort", self._effort]
 
         for _ in range(self._max_usage_limit_waits + 1):
             proc = self._runner(cmd, stdin, self._timeout_s)
@@ -91,7 +98,7 @@ class ClaudeCli:
                 usage: dict[str, Any] = result.get("usage") or {}
                 return ClaudeReply(
                     text=str(result.get("result") or ""),
-                    model=self._model,
+                    model=self.model,
                     input_tokens=sum(
                         int(usage.get(k) or 0)
                         for k in ("input_tokens", "cache_read_input_tokens", "cache_creation_input_tokens")

@@ -20,7 +20,7 @@ from urbex_mapping.understanding.tiling import crop_boxes, pass_offset, to_page
 log = logging.getLogger(__name__)
 
 STAGE_NAME = "understanding"
-CODE_VERSION = "1"
+CODE_VERSION = "2"
 
 
 @dataclass
@@ -50,9 +50,11 @@ class Annotator:
         pois = []
         if page_kind == "map":
             detections = [
-                PageDetection(pass_index, *to_page(box, d.x, d.y), d)
+                PageDetection(pass_index, crop_index, *to_page(box, d.x, d.y), d)
                 for pass_index in range(self._passes)
-                for box in crop_boxes(*page.size, offset_px=pass_offset(pass_index, self._passes))
+                for crop_index, box in enumerate(
+                    crop_boxes(*page.size, offset_px=pass_offset(pass_index, self._passes))
+                )
                 for d in detect_pois(page.crop(box), self._llm, self._cache, salt=f"pass{pass_index}")
             ]
             pois = merge_detections(detections, passes=self._passes, id_prefix=asset.content_hash[:12])

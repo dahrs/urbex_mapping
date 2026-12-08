@@ -5,7 +5,7 @@ Ground truth is exact because the map is built here: a 1024 px Web-Mercator wind
 a fictional name at a chosen pixel. Two variants: `terrain_only` (no real map under the terrain) and
 `on_map` (real GSI map under it). Runs the real stage-2 Annotator (claude CLI, uses quota). Usage:
 
-    uv run python spikes/02_synthetic_cross/run.py [--model opus] [--record]
+    uv run python spikes/02_synthetic_cross/run.py [--model opus] [--effort medium] [--record]
 
 --record also copies the image and the replies into data/fixtures/understanding/ for the
 acceptance test.
@@ -141,6 +141,7 @@ class Recording:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--model", default="opus")
+    parser.add_argument("--effort", default="medium")
     parser.add_argument("--record", action="store_true")
     args = parser.parse_args()
 
@@ -162,7 +163,7 @@ def main() -> None:
         jpeg = Image.open(io.BytesIO(buffer.getvalue()))
         raw = out_dir / name / "raw"
         asset = store_raw_asset(raw, jpeg, source_ref=f"synthetic:{name}")
-        llm = Recording(ClaudeCli(args.model))
+        llm = Recording(ClaudeCli(args.model, effort=args.effort))
         annotation = Annotator(llm, ResponseCache(out_dir / "llm_cache"), passes=2).annotate(
             asset, raw / asset.local_path
         )
@@ -197,7 +198,8 @@ def main() -> None:
             fixtures = ROOT / "data" / "fixtures" / "understanding"
             (fixtures / f"synthetic_cross_{name}.jpg").write_bytes(buffer.getvalue())
             for i, text in enumerate(llm.replies):
-                (fixtures / f"reply_synthetic_cross_{name}_opus_pass{i}.txt").write_text(text, encoding="utf-8")
+                reply_name = f"reply_synthetic_cross_{name}_{args.model}-{args.effort}_pass{i}.txt"
+                (fixtures / reply_name).write_text(text, encoding="utf-8")
 
 
 if __name__ == "__main__":

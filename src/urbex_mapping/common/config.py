@@ -9,6 +9,8 @@ from typing import Literal
 from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+from urbex_mapping.common.claude_cli import Effort
+
 LogLevel = Literal["DEBUG", "INFO", "WARNING", "ERROR"]
 
 
@@ -32,6 +34,9 @@ class Settings(BaseSettings):
 
     # Stage 2 LLM via the `claude` CLI (ROADMAP §8). Model is any alias the CLI accepts.
     llm_model: str = "opus"
+    # Reasoning budget (`claude --effort`). Medium read old labels best over 3 runs; low reverses
+    # right-to-left text inconsistently, high "corrects" labels and is 2-3x slower (spike 02).
+    llm_effort: Effort | None = "medium"
     llm_timeout_s: float = Field(default=900.0, gt=0)
     llm_usage_limit_wait_s: float = Field(default=3600.0, gt=0)
     # Independent crop-grid passes per map; confidence = share of passes that found a POI (spec §2).

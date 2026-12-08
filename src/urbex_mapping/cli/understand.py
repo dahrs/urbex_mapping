@@ -48,6 +48,7 @@ def understand_run(
 
     llm = ClaudeCli(
         model or settings.llm_model,
+        effort=settings.llm_effort,
         timeout_s=settings.llm_timeout_s,
         usage_limit_wait_s=settings.llm_usage_limit_wait_s,
     )

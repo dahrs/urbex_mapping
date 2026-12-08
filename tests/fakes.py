@@ -4,20 +4,25 @@ from __future__ import annotations
 
 import hashlib
 import io
+import json
+import math
 from collections.abc import Callable, Sequence
 from datetime import UTC, datetime
 from pathlib import Path
 
 from PIL import Image
+from pydantic import BaseModel, ConfigDict
 
 from urbex_mapping.common.claude_cli import ClaudeReply
 from urbex_mapping.common.geo import flip_tile_row, lonlat_to_tile
 from urbex_mapping.common.http import HttpResponse
+from urbex_mapping.contracts.map_annotation import ICON_GROUPS, IconGroup, MapAnnotation, POICandidate
 from urbex_mapping.contracts.raw_map_asset import RawMapAsset
 from urbex_mapping.retrieval.sites.konjaku import BLOCK_LEVELS, CATALOG_URL, MIN_ZOOM, TILE_ROOT
 
 FIXTURES = Path(__file__).resolve().parent.parent / "data" / "fixtures"
 KYOTO_LONLAT = (135.7681, 35.0116)
+GROUND_TRUTH_TOLERANCE_PX = 40
 
 
 def store_raw_asset(
@@ -112,3 +117,39 @@ def register_tile_chain(
         block = lonlat_to_tile(*lonlat, zoom)
         fake.add(tile_url(dataset, era, zoom, *block), tile, "image/png")
     return block
+
+
+class TruthPlace(BaseModel):
+    """One hand-labelled place: printed label, equally valid readings, kind, and where a right answer may point."""
+
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+    label: str
+    accept: list[str]
+    group: IconGroup
+    anchors: list[tuple[int, int]]
+
+    def reads(self, poi: POICandidate | None) -> bool:
+        return poi is not None and poi.label_text in {self.label, *self.accept}
+
+
+def load_ground_truth(name: str) -> list[TruthPlace]:
+    """Hand-labelled places for a stage-2 fixture image (`data/fixtures/understanding/ground_truth_<name>.json`)."""
+    raw = json.loads((FIXTURES / "understanding" / f"ground_truth_{name}.json").read_text(encoding="utf-8"))
+    return [TruthPlace.model_validate(place) for place in raw["places"]]
+
+
+def match_ground_truth(
+    annotation: MapAnnotation, places: list[TruthPlace], tolerance_px: float = GROUND_TRUTH_TOLERANCE_PX
+) -> dict[str, POICandidate | None]:
+    """Truth label -> nearest POI that *locates* it: right kind or right label, within tolerance of an anchor."""
+    found: dict[str, POICandidate | None] = {}
+    for place in places:
+        near = [
+            (min(math.dist(p.pixel_xy, a) for a in place.anchors), p)
+            for p in annotation.pois
+            if ICON_GROUPS[p.icon_class] == place.group or place.reads(p)
+        ]
+        hits = [(d, p) for d, p in near if d <= tolerance_px]
+        found[place.label] = min(hits, key=lambda n: n[0])[1] if hits else None
+    return found

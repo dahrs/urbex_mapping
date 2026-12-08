@@ -1,0 +1,12 @@
+{
+ "_about": "Hand-labelled (2026-12-07, read off 4x zooms of ndl_1118645_6_momoyama_1024.jpg), NOT model output. label = printed Japanese in normal reading order; accept = equally valid readings of a blurred character; anchors = pixel positions a correct answer may point at (the printed label or the drawn symbol/enclosure).",
+ "places": [
+  {"label": "桃山城址", "accept": ["桃山城趾"], "group": "historic", "anchors": [[650, 372], [680, 330]]},
+  {"label": "明治天皇陵", "accept": [], "group": "burial", "anchors": [[680, 407], [680, 432], [685, 470]]},
+  {"label": "昭憲皇太后陵", "accept": [], "group": "burial", "anchors": [[815, 410], [810, 470]]},
+  {"label": "桃山中學", "accept": [], "group": "civic", "anchors": [[30, 385]]},
+  {"label": "乃木神社", "accept": [], "group": "religious", "anchors": [[452, 780], [400, 790]]},
+  {"label": "光明天皇陵", "accept": [], "group": "burial", "anchors": [[150, 966], [186, 968]]},
+  {"label": "桓武天皇陵", "accept": [], "group": "burial", "anchors": [[298, 100], [296, 186]]}
+ ]
+}

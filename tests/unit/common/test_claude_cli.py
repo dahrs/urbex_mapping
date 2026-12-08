@@ -35,6 +35,17 @@ class ScriptedRunner:
         return subprocess.CompletedProcess(cmd, code, out, err)
 
 
+def test_claude_cli_effort_is_passed_and_part_of_model_identity() -> None:
+    runner = ScriptedRunner((0, _result("hi"), ""))
+    llm = ClaudeCli("sonnet", effort="low", runner=runner)
+
+    reply = llm.ask("q")
+
+    assert runner.cmds[0][-2:] == ["--effort", "low"]
+    assert llm.model == reply.model == "sonnet/effort:low"
+    assert ClaudeCli("sonnet").model == "sonnet"
+
+
 def test_claude_cli_ask_sends_images_then_text_and_parses_reply() -> None:
     runner = ScriptedRunner((0, _result("hello"), ""))
     reply = ClaudeCli("opus", runner=runner).ask("what is this?", [b"\x89PNG-a", b"\x89PNG-b"])

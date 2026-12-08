@@ -5,10 +5,17 @@ from urbex_mapping.understanding.merge import PageDetection, infer_legend, merge
 
 
 def _det(
-    pass_index: int, x: int, y: int, category: str = "temple", label: str | None = None, symbol: str | None = None
+    pass_index: int,
+    x: int,
+    y: int,
+    category: str = "temple",
+    label: str | None = None,
+    symbol: str | None = None,
+    crop_index: int = 0,
 ) -> PageDetection:
     return PageDetection(
         pass_index,
+        crop_index,
         x,
         y,
         CropDetection.model_validate({"x": 0, "y": 0, "category": category, "label": label, "symbol": symbol}),
@@ -31,7 +38,7 @@ def test_merge_detections_one_pass_only_needs_review() -> None:
 
 def test_merge_detections_keeps_far_apart_or_different_places_separate() -> None:
     far = merge_detections([_det(0, 100, 100), _det(1, 300, 100)], passes=2, id_prefix="p")
-    different = merge_detections([_det(0, 100, 100, "temple"), _det(1, 105, 100, "school")], passes=2, id_prefix="p")
+    different = merge_detections([_det(0, 100, 100, "temple"), _det(1, 140, 100, "school")], passes=2, id_prefix="p")
     assert len(far) == 2
     assert len(different) == 2
 
@@ -48,6 +55,43 @@ def test_merge_detections_same_label_merges_despite_category_disagreement() -> N
     )
     assert len(pois) == 1
     assert (pois[0].label_text, pois[0].icon_class) == ("桃山中學", "school")
+    assert pois[0].review_status == "needs_review"  # the passes disagree on what it is
+
+
+def test_merge_detections_same_label_merges_across_label_placement_drift() -> None:
+    # Recorded Momoyama case: the two passes placed 桃山中學 68 px apart.
+    pois = merge_detections(
+        [_det(0, 32, 362, "school", "桃山中學"), _det(1, 28, 430, "school", "桃山中學")], passes=2, id_prefix="p"
+    )
+    assert len(pois) == 1
+    assert pois[0].review_status == "auto_accepted"
+
+
+def test_merge_detections_same_mark_read_differently_merges_for_review() -> None:
+    # Recorded Momoyama case: one unlabelled mark read as a tomb in pass 0 and a 卍 temple in pass 1.
+    pois = merge_detections(
+        [_det(0, 297, 178, "tomb"), _det(1, 293, 177, "temple", symbol="卍")], passes=2, id_prefix="p"
+    )
+    assert len(pois) == 1
+    assert (pois[0].confidence, pois[0].review_status) == (1.0, "needs_review")
+
+
+def test_merge_detections_keeps_two_marks_listed_by_one_crop_separate() -> None:
+    pois = merge_detections([_det(0, 100, 100, "temple"), _det(0, 110, 100, "school")], passes=1, id_prefix="p")
+    assert len(pois) == 2
+
+
+def test_merge_detections_links_on_secondary_label_and_keeps_it() -> None:
+    caption = "Mausoleum of Emperor Meiji"
+    first = CropDetection.model_validate({"x": 0, "y": 0, "category": "tomb", "secondary_label": caption})
+    second = CropDetection.model_validate(
+        {"x": 0, "y": 0, "category": "monument", "label": "明治天皇陵", "secondary_label": caption}
+    )
+    pois = merge_detections(
+        [PageDetection(0, 0, 680, 430, first), PageDetection(1, 0, 690, 470, second)], passes=2, id_prefix="p"
+    )
+    assert len(pois) == 1
+    assert (pois[0].label_text, pois[0].secondary_label) == ("明治天皇陵", caption)
 
 
 def test_infer_legend_maps_each_symbol_to_its_commonest_meaning() -> None:

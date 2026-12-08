@@ -48,6 +48,15 @@ change just because an implementation detail does.
   marked as read from the sheet or inferred from the era's standard symbol set when the sheet has
   none) and `pois: list[POICandidate]`, each with `poi_id`, `pixel_xy`, `label_text`,
   `label_translation`, `known_as`, `icon_class`, `symbol`, `confidence`, `review_status`.
+- Every POI says *what* is there, not just where: `icon_class` from a closed list covering
+  buildings and institutions, historic and burial sites, transport, and named natural/land features
+  (river, pond, beach, cape, mountain, pass, cave, park, forest, ...), each mapped to a coarse
+  `IconGroup` (`contracts.map_annotation.ICON_GROUPS`); plus a free-text `description` of what is
+  drawn, for anything the list can't express (amended 2026-12-07). Administrative area names
+  (districts, villages) are not POIs.
+- A second printed caption for the same place (another language or script — e.g. English on
+  bilingual sheets) goes in `secondary_label`, on the same POI, never as a POI of its own
+  (amended 2026-12-08).
 - `label_text` is the text exactly as printed; anything the model knows rather than reads (an
   official or modern name) goes in `known_as`, never into `label_text` (amended 2026-12-07: the
   model replaced printed names with official ones in spike §7.1).
@@ -57,6 +66,7 @@ change just because an implementation detail does.
   derived from a cross-check (e.g. legend-symbol consistency, agreement across repeated passes).
   Currently: the share of independent passes (each over a differently-offset crop grid) that
   detected the POI.
+  Passes that found the same place but disagree on its `IconGroup` also send it to review.
 - Any `POICandidate` below the confidence threshold must be routed to `review_status =
   needs_review`, never silently dropped or silently accepted.
 - Output must validate against the `MapAnnotation` schema — no stage downstream may consume
