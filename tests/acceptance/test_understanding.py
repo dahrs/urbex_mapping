@@ -59,6 +59,42 @@ def test_annotate_assets_finds_known_momoyama_pois(tmp_path: Path) -> None:
     assert by_label["大光明寺陵"].icon_class == "tomb"
 
 
+_CROSS_PX = (613, 377)  # where spikes/02_synthetic_cross/run.py drew the ×
+_CROSS_TOLERANCE_PX = 15  # ≈ 30 m at the map's zoom 16
+
+
+def _annotate_synthetic_cross(tmp_path: Path, variant: str) -> MapAnnotation:
+    raw_dir = tmp_path / "raw"
+    asset = store_raw_asset(
+        raw_dir, Image.open(_FIXTURE_DIR / f"synthetic_cross_{variant}.jpg"), source_ref=f"synthetic:{variant}"
+    )
+    replies = [
+        (_FIXTURE_DIR / f"reply_synthetic_cross_{variant}_opus_pass{i}.txt").read_text(encoding="utf-8") for i in (0, 1)
+    ]
+    annotator = Annotator(_replay(iter(replies)), ResponseCache(tmp_path / "cache"), passes=2)
+    return annotator.annotate(asset, raw_dir / asset.local_path)
+
+
+def test_annotator_finds_cross_on_fake_terrain(tmp_path: Path) -> None:
+    annotation = _annotate_synthetic_cross(tmp_path, "terrain_only")
+
+    assert len(annotation.pois) == 1
+    poi = annotation.pois[0]
+    assert math.dist(poi.pixel_xy, _CROSS_PX) <= _CROSS_TOLERANCE_PX
+    assert poi.label_text == "黑石砦址"
+    assert poi.known_as is None  # fictional name: nothing to recognise
+    assert poi.review_status == "auto_accepted"
+
+
+def test_annotator_finds_cross_among_real_map_symbols(tmp_path: Path) -> None:
+    annotation = _annotate_synthetic_cross(tmp_path, "on_map")
+
+    near = [p for p in annotation.pois if math.dist(p.pixel_xy, _CROSS_PX) <= _CROSS_TOLERANCE_PX]
+    assert len(near) == 1
+    assert near[0].label_text is not None and near[0].label_text.endswith("石砦址")
+    assert near[0].review_status == "auto_accepted"
+
+
 def test_annotate_assets_rerun_skips_without_llm_calls(tmp_path: Path) -> None:
     raw_dir, out_dir = tmp_path / "raw", tmp_path / "out"
     asset = store_raw_asset(

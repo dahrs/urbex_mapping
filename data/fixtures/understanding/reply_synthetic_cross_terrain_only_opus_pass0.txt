@@ -1,0 +1,1 @@
+{"pois": [{"x": 609, "y": 380, "label": "黑石砦址", "translation": "Site of Kuroishi fort", "known_as": null, "category": "castle_site", "symbol": "✕"}]}

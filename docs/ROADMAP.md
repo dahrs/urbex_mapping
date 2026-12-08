@@ -279,6 +279,13 @@ Their job is to answer questions and validate Spec §0–§4 against real data.
 4. **Full toy pipeline, one map, end-to-end** — validates that the contracts in Spec §0–§4 fit
    real data shapes before any stage gets generalized.
 
+**Kept reference test — synthetic × map** (`spikes/02_synthetic_cross/`, acceptance tests in
+`tests/acceptance/test_understanding.py`): a GSI-tile window with fake terrain and one drawn × at
+an exactly known pixel and lon/lat. Unlike the other spikes it is *not* throwaway: it is the one
+input where every stage's answer is known exactly, so it grows with the pipeline — stage 2 must find
+the × (done: ~5 px ≈ 10 m), stage 3 must warp it back onto the true lon/lat (overlay check), stage 4
+must flag it as missing (no modern counterpart) while ignoring the real modern symbols around it.
+
 ## 8. Paid-vs-free decision log
 
 | Decision point | Recommendation | Paid alternative (flagged, not default) |
