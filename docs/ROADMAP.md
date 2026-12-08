@@ -304,6 +304,8 @@ Their job is to answer questions and validate Spec §0–§4 against real data.
   needed real maps. The spikes now run on the stored Kyoto sheets.*
 - **Phase 3 — Understanding**: schema + prompt + coordinate mapping + response caching, approach
   chosen by spike §7.3; review queue.
+  *v1 built (2026-12-07): claude CLI on subscription, grid-on-crop positions (spike §7.1),
+  multi-pass confidence, reply cache. Not yet done: zoom-in refinement (§7.3), review queue.*
 - **Phase 4 — Georeference**: GDAL-based warp, control-point model (geocoded + manual import),
   leave-one-out QA.
 - **Phase 5 — Diff**: category mapping, OSM-based comparison, GeoJSON output, minimal viewer.

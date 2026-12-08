@@ -16,7 +16,9 @@ schools (文), offices, police, post offices, hospitals, factories, military fac
 drill grounds 練兵場, depots), castles/ruins/historic sites (∴, 址, 跡), tombs and mausoleums (陵, 墓),
 monuments, stations, bridges, wells, towers. Include a symbol even if it has no label, and a named
 compound even if it has no symbol. Skip plain houses, roads, contour lines, vegetation and field
-symbols, and anything outside the map frame (margins, title, scale bar).
+symbols, and anything outside the map frame (margins, title, scale bar). Also skip names of areas
+rather than places — districts, towns, villages, wards, hamlets (〜町, 〜村, 〜區, 〜字), rivers,
+mountains and fields — unless a building or site symbol is drawn there; then list the symbol.
 
 For each one give:
 - "x", "y": integer pixel position of the symbol's center (or of the compound's center if there is

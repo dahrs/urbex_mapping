@@ -34,6 +34,12 @@ POI list and an overlay JPEG next to it.
 (30 s vs 50–110 s per crop) and misplaces a few. Both miss area features (練兵場 drill ground, large
 compounds without a symbol).
 
+**Full page (v4, Opus, 20 crops, ~25 min):** 160 raw detections (before merging). Good: placed on
+real features across the whole frame; the 16th Division barracks (north) come out `military`, the
+riverside works `factory`, the Momoyama mausoleums `tomb`. Bad: about half are `other`, many of them
+just district/village names (〜町, 〜村) rather than buildings, so the stage-2 prompt now excludes area
+names. Crop overlaps produce visible duplicate clusters, which is what the merge step is for.
+
 **Takeaways for stage 2 proper**
 - Image pixels must be the coordinate frame: grid drawn on the crop, no padding.
 - Model self-placed coordinates are only ~10–20 px good → a zoom-in refinement pass (spike §7.3) may
