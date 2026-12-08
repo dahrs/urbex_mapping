@@ -42,13 +42,21 @@ change just because an implementation detail does.
 
 ## §2 Understanding
 
-- Given a `RawMapAsset`, produces a `MapAnnotation`: a `legend: list[LegendEntry]` (symbol →
-  meaning) and `pois: list[POICandidate]`, each with `pixel_xy`, `label_text`,
-  `label_translation`, `icon_class`, `confidence`, `review_status`.
+- Given a `RawMapAsset`, produces a `MapAnnotation`: the asset's `page_kind` (`map`, `cover`,
+  `duplicate_exposure`, `other` — only `map` pages get POIs; a source may photograph one sheet as
+  several pages plus covers and re-exposures), a `legend: list[LegendEntry]` (symbol → meaning,
+  marked as read from the sheet or inferred from the era's standard symbol set when the sheet has
+  none) and `pois: list[POICandidate]`, each with `poi_id`, `pixel_xy`, `label_text`,
+  `label_translation`, `known_as`, `icon_class`, `symbol`, `confidence`, `review_status`.
+- `label_text` is the text exactly as printed; anything the model knows rather than reads (an
+  official or modern name) goes in `known_as`, never into `label_text` (amended 2026-12-07: the
+  model replaced printed names with official ones in spike §7.1).
 - `pixel_xy` follows §0: full-resolution asset pixels, regardless of what crop/zoom/downscale
   the model actually saw.
 - `confidence` must not be the model's own self-reported score taken at face value — it must be
   derived from a cross-check (e.g. legend-symbol consistency, agreement across repeated passes).
+  Currently: the share of independent passes (each over a differently-offset crop grid) that
+  detected the POI.
 - Any `POICandidate` below the confidence threshold must be routed to `review_status =
   needs_review`, never silently dropped or silently accepted.
 - Output must validate against the `MapAnnotation` schema — no stage downstream may consume

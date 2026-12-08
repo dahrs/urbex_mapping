@@ -137,5 +137,13 @@ package, CLI module, fixtures, processed data, tests. The rules that matter when
   `data/raw/cache/<source>/`.
 - Experiments go in `spikes/<nn>_<topic>/`, never in `src/`.
 
-Current state: `cli/` (app, retrieve), `common/` (config, logging, geo, http), `contracts/`
-(raw_map_asset), `retrieval/` (stage 1: NDL, Konjaku).
+Current state: `cli/` (app, retrieve, understand), `common/` (config, logging, geo, http,
+claude_cli), `contracts/` (raw_map_asset, map_annotation), `retrieval/` (stage 1: NDL, Konjaku),
+`understanding/` (stage 2).
+
+## LLM prompts
+
+Prompts are files in the stage's `prompts/` folder (`understanding/prompts/*.md`), never string
+literals in code. Their hash is part of `stage_version`, so editing one invalidates cached output by
+itself — no manual version bump. Every reply is parsed into a pydantic model before use (spec §2).
+LLM calls go through `common.claude_cli` (tests inject `tests.fakes.FakeLlm`).

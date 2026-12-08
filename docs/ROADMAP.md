@@ -136,11 +136,27 @@ Schemas and their invariants are specified in Spec §0–§4 (`RawMapAsset`, `Ma
 This is the hardest, most research-heavy stage — budget real iteration time here, not just
 implementation time.
 
+**Built, v1 (2026-12-07)** — `urbex understand run`, from spike §7.1's findings
+(`spikes/01_understanding/README.md`):
+
+- `understanding/tiling.py`: 1024 px crops at native scale (no API downscale → crop→page is a pure
+  offset), with a labelled 100 px grid drawn *on* the crop (positions within ~10–20 px; a ruler
+  margin made the model measure a margin-width off).
+- `understanding/extract.py`: page-kind call per paged asset (covers / duplicate exposures get no
+  POIs), POI call per crop, every reply validated into pydantic; replies cached by
+  (model, prompt, image, pass).
+- `understanding/merge.py`: **confidence = share of passes that found the POI**, each pass over a
+  crop grid shifted by half a step; not found in every pass → `needs_review` (spec §2).
+- Prompts in `understanding/prompts/*.md`; their hash is part of `stage_version`.
+- LLM: `common/claude_cli.py`, the `claude` CLI on the subscription (§8), waits out usage limits.
+- Not yet: the agentic crop/zoom loop below (spike §7.3 — v1 is the flat per-crop prompt), the
+  review queue, reading a printed legend (the NDL sheets have none; legend is inferred).
+
 - Reframe "fancy sandbox" concretely: not a literal VM — an **agentic tool-use loop** where the
   vision LLM gets `crop_region`, `zoom`, and `list_legend_symbols_so_far` tools and iteratively
   inspects a large scan at higher resolution before committing to a POI's pixel coordinate and
   label. Whether this beats a single flat prompt is a spike (§7.3), not an assumption.
-  Follow the `add-llm-prompt` skill's YAML-prompt convention, not inline prompt strings.
+  Prompts live as files in `understanding/prompts/`, not inline strings (CLAUDE.md, "LLM prompts").
 - **Coordinate mapping is the classic bug here**: vision APIs downscale large images before the
   model sees them, and a crop has its own offset. Every coordinate the model returns is in the
   space of *what it was shown*; the extractor must map it back to full-resolution asset pixels

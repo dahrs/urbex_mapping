@@ -17,7 +17,8 @@ docs/               SPEC.md · ROADMAP.md
 ```
 
 Status: stage 1 (retrieval) works for the Kyoto pilot — pre-1937 Japanese army survey maps from
-the National Diet Library and 今昔マップ on the web. Stages 2–4 not started.
+the National Diet Library and 今昔マップ on the web. Stage 2 (POI extraction) built, first Kyoto
+runs in progress. Stages 3–4 not started.
 
 ## Setup
 
@@ -45,6 +46,22 @@ Images land in `data/raw/images/`, described one per line in `data/raw/manifest.
 raw tiles are cached in `data/raw/cache/konjaku/`. Re-running a command only downloads what's
 missing, including for overlapping regions. Only maps edited in 1936 or earlier are fetched (see
 `docs/ROADMAP.md` §6.1 for why). Anything shown from 今昔マップ must display 「今昔マップ on the web」.
+
+## Finding POIs on the maps (stage 2)
+
+Needs the [`claude` CLI](https://docs.claude.com/en/docs/claude-code) logged in (`claude login`).
+Calls run on your Claude subscription — no API key or per-token bill, but they use your usage quota
+(Opus ≈ 1 min per 1024 px crop).
+
+```bash
+uv run urbex understand run --source ndl --dry-run         # how many LLM calls it would take
+uv run urbex understand run --source-ref ndl:1118645:6      # one page
+uv run urbex understand run --source ndl                    # everything from NDL; re-runs skip done pages
+```
+
+One `data/processed/understanding/<image hash>.json` per image: page kind, inferred legend, and POIs
+with pixel position, label as printed, translation, confidence and review status. Model replies are
+cached in `data/processed/understanding/llm_cache/`, so re-runs only pay for what changed.
 
 ## Environment on the Raspberry Pi (external drive)
 

@@ -30,9 +30,20 @@ class Settings(BaseSettings):
     # Army survey maps were deliberately falsified from ~1937 (docs/ROADMAP.md §6.1).
     max_edition_year: int = 1936
 
+    # Stage 2 LLM via the `claude` CLI (ROADMAP §8). Model is any alias the CLI accepts.
+    llm_model: str = "opus"
+    llm_timeout_s: float = Field(default=900.0, gt=0)
+    llm_usage_limit_wait_s: float = Field(default=3600.0, gt=0)
+    # Independent crop-grid passes per map; confidence = share of passes that found a POI (spec §2).
+    understanding_passes: int = Field(default=2, ge=1)
+
     @property
     def raw_dir(self) -> Path:
         return self.data_dir / "raw"
+
+    @property
+    def processed_dir(self) -> Path:
+        return self.data_dir / "processed"
 
     @property
     def user_agent(self) -> str:

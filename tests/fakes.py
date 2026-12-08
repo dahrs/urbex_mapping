@@ -2,14 +2,70 @@
 
 from __future__ import annotations
 
+import hashlib
+import io
+from collections.abc import Callable, Sequence
+from datetime import UTC, datetime
 from pathlib import Path
 
+from PIL import Image
+
+from urbex_mapping.common.claude_cli import ClaudeReply
 from urbex_mapping.common.geo import flip_tile_row, lonlat_to_tile
 from urbex_mapping.common.http import HttpResponse
+from urbex_mapping.contracts.raw_map_asset import RawMapAsset
 from urbex_mapping.retrieval.sites.konjaku import BLOCK_LEVELS, CATALOG_URL, MIN_ZOOM, TILE_ROOT
 
 FIXTURES = Path(__file__).resolve().parent.parent / "data" / "fixtures"
 KYOTO_LONLAT = (135.7681, 35.0116)
+
+
+def store_raw_asset(
+    raw_dir: Path, image: Image.Image, *, source_ref: str, page_index: int | None = None
+) -> RawMapAsset:
+    """Write `image` as PNG under `raw_dir` and return the RawMapAsset describing it (no manifest)."""
+    buffer = io.BytesIO()
+    image.save(buffer, "PNG")
+    content_hash = hashlib.sha256(buffer.getvalue()).hexdigest()
+    local_path = Path("images") / f"{content_hash}.png"
+    (raw_dir / local_path).parent.mkdir(parents=True, exist_ok=True)
+    (raw_dir / local_path).write_bytes(buffer.getvalue())
+    return RawMapAsset(
+        source="test",
+        source_ref=source_ref,
+        source_item_id="test:item",
+        page_index=page_index,
+        title="test map",
+        edition_year=1928,
+        source_url="https://example.org/map",
+        license_note="test fixture",
+        georeference=None,
+        local_path=local_path,
+        content_hash=content_hash,
+        mime_type="image/png",
+        width=image.width,
+        height=image.height,
+        retrieved_at=datetime(2026, 12, 7, tzinfo=UTC),
+        stage_version="retrieval/test@1",
+    )
+
+
+class FakeLlm:
+    """Answers with `respond(prompt, images)`; records every call."""
+
+    def __init__(self, respond: Callable[[str, Sequence[bytes]], str], model: str = "fake-model") -> None:
+        self._respond = respond
+        self._model = model
+        self.calls: list[str] = []
+
+    @property
+    def model(self) -> str:
+        return self._model
+
+    def ask(self, text: str, images: Sequence[bytes] = ()) -> ClaudeReply:
+        self.calls.append(text)
+        reply = self._respond(text, images)
+        return ClaudeReply(text=reply, model=self._model, input_tokens=1, output_tokens=1, duration_ms=1)
 
 
 class FakeFetcher:
