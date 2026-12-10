@@ -76,7 +76,12 @@ def _labels(tmp_path: Path, labels: list[str], *, edition_year: int = 1928) -> l
 
 
 def test_detect_pois_reverses_labels_that_start_with_a_name_final_character(tmp_path: Path) -> None:
-    assert _labels(tmp_path, ["陵皇天治明", "址城山桃", "驛都京"]) == ["明治天皇陵", "桃山城址", "京都驛"]
+    assert _labels(tmp_path, ["陵皇天治明", "址城山桃", "驛都京", "場工所作製津島"]) == [
+        "明治天皇陵",
+        "桃山城址",
+        "京都驛",
+        "島津製作所工場",
+    ]
 
 
 def test_detect_pois_keeps_labels_already_in_reading_order(tmp_path: Path) -> None:

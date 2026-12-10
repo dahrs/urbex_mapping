@@ -159,6 +159,10 @@ implementation time.
   ≈ 25 s per crop call, ≈ 20 min per full NDL sheet.
 - Prompts in `understanding/prompts/*.md`; their hash is part of `stage_version`.
 - LLM: `common/claude_cli.py`, the `claude` CLI on the subscription (§8), waits out usage limits.
+- Future (user, 2026-12-09): replace the reading-order rules (name-final characters) with an LLM
+  check — a small model, or a big one at low effort, picks the character order that makes the most
+  sense — once the rules' misses are measured against it. Rules don't generalise past CJK place
+  names, and miss reversals whose first character also starts real names (池蓮, 川賀鴨).
 - Not yet: the agentic crop/zoom loop below (spike §7.3 — v1 is the flat per-crop prompt), the
   review queue, reading a printed legend (the NDL sheets have none; legend is inferred).
 
@@ -206,6 +210,70 @@ implementation time.
     its control points instead of re-deriving them (research spot §6.7).
 - Whether an automatic old-vs-modern shoreline/river feature-matching pre-pass can reduce the
   manual-pairing burden is an open research question (§6.3), not an assumption to build on.
+
+#### Plan: control points under uncertainty (agreed 2026-12-09)
+
+A name *proposes* a control point; only **geometric agreement with the other points accepts it**.
+Uncertainty is carried to stage 4, never hidden.
+
+**Two roles for POIs.** Stage 2 output splits into:
+- *anchors*: places that exist today and are matched to a modern feature. They drive the warp
+  and are never reported as lost (circular otherwise).
+- *lost candidates*: everything else. They are warped and passed to stage 4, which checks them
+  against today's map within their uncertainty radius.
+
+A POI starts as neither; stage 3 promotes a few to anchors, and the rest stay candidates.
+
+1. **Rough placement (prior), from whichever is available, best first.** It must not *require*
+   printed corner coordinates: very old sheets, crops and NDL strip photos often lack them.
+   - corner lat/lon printed on the frame (Tokyo datum → convert; ≈ 400 m off WGS84 in Kyoto);
+   - an existing georeference (Konjaku tiles, Allmaps, archive metadata);
+   - the sheet index: title/sheet name → the known sheet grid;
+   - the area the run was launched for (e.g. the pilot bbox);
+   - none: geocode only *unique* names over a wide region, and let the position check find
+     the consistent cluster. This needs more inliers before it is trusted.
+2. **Candidate anchors.** Each candidate must meet all of the following:
+   - found by both passes;
+   - label of 2+ characters;
+   - searched under the printed label, the label in modern character forms (驛→駅, 學→学,
+     黑→黒), the model's `known_as`, and historical/former names (Wikidata, Japanese historical
+     place-name datasets — to check);
+   - searched only inside the prior's area plus a margin;
+   - category agrees with the modern feature's type (temple ↔ Buddhist place of worship in OSM).
+
+   Names common enough to repeat inside the area (八幡神社, 地藏堂) are never accepted on the
+   name alone.
+3. **Position check (RANSAC).** Repeatedly fit a rigid/similarity → affine transform for the
+   whole sheet on random candidate subsets, and keep the largest mutually consistent set.
+   Homonyms, misreads and LLM noise land hundreds of metres off and drop out. Each candidate
+   records accepted/rejected and why.
+4. **Symbol-only POIs** (卍 or ⛩ or ✝ with no label) cannot be geocoded by name.
+   - *As anchors*: only after step 3, matched to the nearest modern feature of the same kind,
+     and only if it is unambiguous: exactly one candidate within the radius, and the
+     second-nearest much farther away (ratio test). In dense areas (central Kyoto temples) most
+     will fail this test, and that is fine.
+   - *As lost candidates* (their main use): no same-kind modern feature within the radius →
+     stage 4 reports a "missing" candidate.
+5. **Preferred anchor kinds**:
+   - triangulation points (GSI publishes exact coordinates);
+   - old temples and shrines, bridges, stations, rail junctions, river confluences.
+
+   Avoid channelised rivers, coastlines and redeveloped areas.
+6. **Warp.** A smoothed thin-plate spline, only where anchors support it. Away from anchors, fall
+   back to the sheet-wide transform. Each POI's `uncertainty_radius_m` grows with distance from
+   the nearest anchors and with their leave-one-out error.
+7. **Gates.** If a sheet has too few anchors or high leave-one-out error, it goes to review and
+   produces no "missing" claims. Stage 4 says "missing" only when no matching feature exists
+   within the radius; otherwise it says "unclear".
+8. **Independent checks**:
+   - the NDL photo warp vs the Konjaku tiles of the same area (error measured against an
+     independent georeference);
+   - cross-edition agreement (1892 / 1922 / 1928);
+   - the synthetic × lands on its true lon/lat.
+9. **Hand-paired evaluation set.** About 15 points on one Kyoto sheet, paired by a human in
+   Allmaps Editor. This is a *test fixture* (like `ground_truth_momoyama.json`), not a pipeline
+   step: it measures the automatic pipeline and sets its acceptance threshold. Stage 3 also
+   imports manual pairs (source b) as a per-sheet fallback for sheets that fail the gates.
 
 ### Stage 4 — Diff / overlay (Spec §4)
 

@@ -20,7 +20,7 @@ from urbex_mapping.understanding.tiling import crop_boxes, pass_offset, to_page
 log = logging.getLogger(__name__)
 
 STAGE_NAME = "understanding"
-CODE_VERSION = "4"
+CODE_VERSION = "5"
 
 
 @dataclass

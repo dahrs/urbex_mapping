@@ -49,7 +49,7 @@ _CJK_CLASS = "".join(f"\\u{low:04x}-\\u{high:04x}" for low, high in _CJK_RANGES)
 # Whitespace between two CJK characters (lookarounds, so 宇 治 川 loses both gaps).
 _CJK_GAP = re.compile(f"(?<=[{_CJK_CLASS}])\\s+(?=[{_CJK_CLASS}])")
 # Kind-of-place characters that end Japanese names and practically never begin one.
-_CJK_NAME_FINAL = frozenset("址趾跡陵驛駅校墓峠廳庁署")
+_CJK_NAME_FINAL = frozenset("址趾跡陵驛駅校墓峠廳庁署場塲")
 # Label shapes that are never a place when no symbol is drawn. Japanese only so far (the only sheets
 # measured); other languages rely on the prompt's rules until a sheet in them shows the need.
 _NOT_PLACE_PREFIXES = ("至",)
