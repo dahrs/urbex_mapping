@@ -113,6 +113,21 @@ def test_detect_pois_drops_destination_markers_and_area_and_line_names(tmp_path:
     assert [d.label for d in found] == ["墨染町", "觀月橋"]  # a drawn symbol keeps an area-named entry
 
 
+def test_detect_pois_drops_spot_heights_even_with_a_symbol(tmp_path: Path) -> None:
+    pois = [
+        {"x": 1, "y": 1, "label": "140.5", "category": "mountain"},
+        {"x": 2, "y": 2, "label": "32.27", "symbol": "□"},
+        {"x": 3, "y": 3, "label": "5,4", "symbol": "・"},
+        {"x": 4, "y": 4, "label": "２４４．６"},
+        {"x": 5, "y": 5, "label": "第三橋"},
+        {"x": 6, "y": 6, "label": None, "symbol": "△"},
+    ]
+    found = detect_pois(
+        Image.new("L", (50, 50)), _sheet(tmp_path / "raw"), _answer({"pois": pois}), ResponseCache(tmp_path), salt=""
+    )
+    assert [d.label for d in found] == ["第三橋", None]  # an unlabelled symbol is still a candidate
+
+
 def test_detect_pois_system_prompt_names_the_sheet_and_its_area(tmp_path: Path) -> None:
     sheet = _sheet(tmp_path / "raw").model_copy(
         update={"georeference": SourceGeoreference(crs="EPSG:3857", bounds_lonlat=(135.6, 35.0, 135.7, 35.1))}

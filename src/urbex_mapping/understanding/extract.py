@@ -13,7 +13,7 @@ inconsistently when asked to (first Kyoto page, 2026-12-08):
   starts with one of a few such characters that practically never begin a name, and doesn't end
   with one, is reversed here. 池蓮 or 川賀鴨 are left alone: 池/川 begin many real names (池田).
 - entries that are plainly not places (至〜 destination markers, area and line names with no
-  symbol) are dropped.
+  symbol) are dropped, and so are bare numbers (spot heights, benchmarks) even with a symbol.
 """
 
 from __future__ import annotations
@@ -54,6 +54,9 @@ _CJK_NAME_FINAL = frozenset("址趾跡陵驛駅校墓峠廳庁署場塲")
 # measured); other languages rely on the prompt's rules until a sheet in them shows the need.
 _NOT_PLACE_PREFIXES = ("至",)
 _NOT_PLACE_SUFFIXES = ("町", "村", "區", "区", "字", "鐵道", "鉄道", "軌道", "線", "街道")
+# Spot heights and benchmarks (140.5, 32.27, 5,4): a number, not a name, even with its dot/△/□ drawn
+# (spike 04: opus returned them as "mountain" POIs, often with a symbol, and all views agreed).
+_NUMBER_ONLY = re.compile(r"[\d０-９]+(?:[.,．，・][\d０-９]+)?")
 
 
 def load_prompt(name: str) -> str:
@@ -211,6 +214,8 @@ def _in_reading_order(detection: CropDetection, *, edition_year: int) -> CropDet
 
 def _is_place(detection: CropDetection) -> bool:
     label = detection.label
+    if label is not None and _NUMBER_ONLY.fullmatch(label.strip()):
+        return False
     if label is None or detection.symbol is not None:
         return True
     # A 至 marker may come back in image order (淀至), so check both ends for it.
