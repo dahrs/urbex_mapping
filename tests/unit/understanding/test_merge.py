@@ -1,7 +1,13 @@
 from __future__ import annotations
 
 from urbex_mapping.understanding.extract import CropDetection
-from urbex_mapping.understanding.merge import PageDetection, infer_legend, merge_detections
+from urbex_mapping.understanding.merge import (
+    PageDetection,
+    draft_readings,
+    group_detections,
+    infer_legend,
+    merge_detections,
+)
 
 
 def _det(
@@ -109,3 +115,21 @@ def test_infer_legend_maps_each_symbol_to_its_commonest_meaning() -> None:
         ("⛩", "shrine", "standard_inferred"),
         ("卍", "temple", "standard_inferred"),
     ]
+
+
+def test_draft_readings_lists_distinct_labels_most_read_first() -> None:
+    group = [
+        _det(0, 0, 0, label="月?南陵"),
+        _det(1, 0, 0, label="月輪南陵"),
+        _det(1, 5, 0, label="月輪南陵"),
+        _det(0, 1, 1),
+    ]
+    assert draft_readings(group) == ["月輪南陵", "月?南陵"]  # unlabelled detections give no draft
+
+
+def test_group_detections_orders_groups_as_merge_numbers_them() -> None:
+    dets = [_det(0, 500, 400, label="下"), _det(1, 502, 401, label="下"), _det(0, 100, 50, label="上")]
+    groups = group_detections(dets)
+    pois = merge_detections(dets, passes=2, id_prefix="x")
+    assert [g[0].detection.label for g in groups] == [p.label_text for p in pois] == ["上", "下"]
+    assert [p.poi_id for p in pois] == ["x-0", "x-1"]

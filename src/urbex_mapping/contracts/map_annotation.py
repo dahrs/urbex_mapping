@@ -125,12 +125,19 @@ class LegendEntry(BaseModel):
     )
 
 
+# One illegible printed character in a label (stage 2 keeps the name's length: ??天皇陵).
+ILLEGIBLE_CHAR = "?"
+
+
 class POICandidate(BaseModel):
     model_config = ConfigDict(frozen=True, extra="forbid")
 
     poi_id: str = Field(description="stable within the annotation: <asset hash[:12]>-<n>")
     pixel_xy: tuple[int, int] = Field(description="full-resolution asset pixels, origin top-left (spec §0)")
-    label_text: str | None = Field(description="exactly as printed, normal reading order")
+    label_text: str | None = Field(
+        description=f"exactly as printed, normal reading order; each {ILLEGIBLE_CHAR!r} stands for one printed "
+        "character that could not be read reliably (??天皇陵: 5 characters, the first 2 illegible)"
+    )
     secondary_label: str | None = Field(
         default=None,
         description="a second printed caption for the same place, in another language or script, as printed "

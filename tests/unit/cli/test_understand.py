@@ -1,15 +1,20 @@
 from __future__ import annotations
 
+import json
+from collections.abc import Sequence
 from pathlib import Path
+from typing import Any
 
 import pytest
 from PIL import Image
 from typer.testing import CliRunner
 
-from tests.fakes import store_raw_asset
+from tests.fakes import FakeLlm, store_raw_asset
+from urbex_mapping.cli import understand
 from urbex_mapping.cli.app import app
 from urbex_mapping.common.config import get_settings
-from urbex_mapping.contracts.raw_map_asset import MANIFEST_NAME
+from urbex_mapping.contracts.map_annotation import MapAnnotation
+from urbex_mapping.contracts.raw_map_asset import MANIFEST_NAME, RawMapAsset
 
 
 @pytest.fixture
@@ -37,3 +42,52 @@ def test_understand_run_dry_run_counts_calls_without_calling(raw_dir: Path) -> N
 def test_understand_run_rejects_unknown_source_ref() -> None:
     result = CliRunner().invoke(app, ["understand", "run", "--source-ref", "nope:1"])
     assert result.exit_code == 2
+
+
+def _store(raw_dir: Path, size: tuple[int, int] = (2000, 500)) -> RawMapAsset:
+    asset = store_raw_asset(raw_dir, Image.new("L", size, 255), source_ref="test:1")
+    (raw_dir / MANIFEST_NAME).write_text(asset.model_dump_json() + "\n", encoding="utf-8")
+    return asset
+
+
+def test_understand_run_dry_run_counts_judge_calls(raw_dir: Path) -> None:
+    _store(raw_dir)
+    result = CliRunner().invoke(app, ["understand", "run", "--dry-run"])
+    assert result.exit_code == 0, result.output
+    # the judge votes twice per tile of the first grid (3 tiles)
+    assert "up to 6 crop call(s) + 0 page-kind call(s) + up to 6 judge call(s)" in result.output
+
+
+def test_understand_run_dry_run_without_judge(raw_dir: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    _store(raw_dir)
+    monkeypatch.setenv("URBEX_UNDERSTANDING_JUDGE", "false")
+    get_settings.cache_clear()
+    result = CliRunner().invoke(app, ["understand", "run", "--dry-run"])
+    assert result.exit_code == 0, result.output
+    assert "judge" not in result.output
+
+
+def test_understand_run_judges_with_the_configured_tie_breaker(raw_dir: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    asset = _store(raw_dir, size=(300, 200))  # one crop per pass
+    made: list[str] = []
+
+    def respond(text: str, images: Sequence[bytes]) -> str:
+        if "numbered red circles" in text:
+            return json.dumps({"decisions": [{"n": 1, "choice": "A", "doubtful": []}]})
+        return json.dumps({"pois": [{"x": 40, "y": 30, "chars": ["某", "寺"], "label": "某寺", "category": "temple"}]})
+
+    def fake_client(name: str, **_: Any) -> FakeLlm:
+        made.append(name)
+        return FakeLlm(respond, model=name)
+
+    monkeypatch.setattr(understand, "ClaudeCli", fake_client)
+    monkeypatch.setenv("URBEX_LLM_TIE_BREAKER_MODEL", "haiku")
+    get_settings.cache_clear()
+    result = CliRunner().invoke(app, ["understand", "run", "--model", "opus"])
+
+    assert result.exit_code == 0, result.output
+    assert made == ["opus", "haiku"]
+    out = get_settings().processed_dir / "understanding" / f"{asset.content_hash}.json"
+    annotation = MapAnnotation.model_validate_json(out.read_text(encoding="utf-8"))
+    assert "/judge:opus+haiku/votes:2" in annotation.stage_version
+    assert [p.label_text for p in annotation.pois] == ["某寺"]

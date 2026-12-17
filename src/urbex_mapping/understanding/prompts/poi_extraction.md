@@ -45,9 +45,16 @@ river, forest or other large area, give one entry at its printed name.
 For each one give:
 - "x", "y": integer pixel position of the symbol's center (or of the feature's printed name if
   there is no symbol), read from the grid.
-- "label": the text printed for it, in its own language and script, in reading order, or null if
-  none. Keep each character's printed form (驛 stays 驛, not 駅; Schloß stays Schloß) and
-  transcribe only what is visible — never complete or "correct" it from what you know.
+- "chars": FIRST, before the label: the printed characters (letters for alphabetic scripts) one by
+  one, in reading order, as a list (["大", "津", "驛"]). Look at each character on its own, from its
+  strokes in the print: write "?" for any character you cannot make out with confidence, even if
+  the rest of the name or a place you know suggests one. [] if there is no label.
+- "label": THEN the whole name, built from "chars" in the same order. You may replace a "?" only
+  when the visible strokes together with the rest of the label make that character certain (a
+  partly hidden 驛 after 大津); keep a "?" for every character you cannot reliably deduce (??驛, or
+  ??? if none is legible), so the label has as many characters as the print. Never fill a "?" from
+  a famous or nearby place you know. Keep each character's printed form (驛 stays 驛, not 駅;
+  Schloß stays Schloß). null if there is no label.
 - "secondary_label": the place's second printed caption (another language or script), exactly as
   printed, or null if none. A place captioned only that way has "label": null.
 - "translation": a short English translation of the label as it is read (null if there is no label,
@@ -62,4 +69,4 @@ For each one give:
 - "symbol": the map symbol if one is drawn (e.g. "卍", "⛩", "文", "∴", "✝"), else null.
 
 Reply with JSON only, no prose and no code fence:
-{{"pois": [{{"x": 0, "y": 0, "label": null, "secondary_label": null, "translation": null, "known_as": null, "category": "temple", "description": "temple symbol", "symbol": "卍"}}]}}
+{{"pois": [{{"x": 0, "y": 0, "chars": [], "label": null, "secondary_label": null, "translation": null, "known_as": null, "category": "temple", "description": "temple symbol", "symbol": "卍"}}]}}

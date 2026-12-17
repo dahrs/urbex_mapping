@@ -51,7 +51,8 @@ missing, including for overlapping regions. Only maps edited in 1936 or earlier 
 
 Needs the [`claude` CLI](https://docs.claude.com/en/docs/claude-code) logged in (`claude login`).
 Calls run on your Claude subscription — no API key or per-token bill, but they use your usage quota
-(Opus at medium effort ≈ 25 s per 1024 px crop, ≈ 20 min per full sheet).
+(Opus at medium effort ≈ 25 s per 1024 px crop; with the judge, about twice the calls of the two
+reading passes alone).
 
 ```bash
 uv run urbex understand run --source ndl --dry-run         # how many LLM calls it would take
@@ -61,8 +62,14 @@ uv run urbex understand run --source ndl                    # everything from ND
 
 One `data/processed/understanding/<image hash>.json` per image: page kind, inferred legend, and POIs
 with pixel position, what is there (type such as temple / factory / river / mountain, plus a
-short description), label as printed, translation, confidence and review status. Model replies are
+short description), label as printed, translation, confidence and review status. A `?` in a label
+stands for one printed character that could not be read reliably (`??天皇陵`). Model replies are
 cached in `data/processed/understanding/llm_cache/`, so re-runs only pay for what changed.
+
+Each name is read twice (two offset crop grids), then a judge re-checks every tile: it picks the
+draft reading that matches the print, or rejects them and marks the doubtful characters as `?`;
+Sonnet breaks split votes. Turn it off with `URBEX_UNDERSTANDING_JUDGE=false`; the tie-breaker
+model is `URBEX_LLM_TIE_BREAKER_MODEL` (default `sonnet`).
 
 ## Environment on the Raspberry Pi (external drive)
 

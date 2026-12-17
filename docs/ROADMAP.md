@@ -163,6 +163,23 @@ implementation time.
   check — a small model, or a big one at low effort, picks the character order that makes the most
   sense — once the rules' misses are measured against it. Rules don't generalise past CJK place
   names, and miss reversals whose first character also starts real names (池蓮, 川賀鴨).
+- **v2 (2026-12-17), against confident misreadings** (spikes 04–06): the model filled characters it
+  could not read from names it knows (朱雀天皇陵 → 明治天皇陵) with every pass agreeing.
+  - Chars-first prompt: each label is read character by character first, `?` for an illegible
+    character, then the name, keeping one `?` per character it cannot reliably deduce.
+  - `understanding/judge.py`: per tile (enlarged ≤1536 px, places numbered), the passes' drafts
+    are shown as options; the judge picks one, or says none/unreadable with the doubted positions
+    (kept as `?`, same length). 2 opus votes, sonnet on a split, nearby readable names only on a
+    draft-vs-unreadable split. A kanji draft wins over a kana one; a modern character form counts
+    as matching the printed one.
+  - Spike 06: misreads 3 → 0 and key places read 16 → 17 of 39; stage 2 ≈ 2× the calls.
+  - Spot heights and benchmarks (bare numbers, also △99.3, +7.5, 9?5) are dropped even with a
+    symbol. Stage 3 must treat `?` as "any one character" (`contracts.map_annotation.ILLEGIBLE_CHAR`)
+    and compare names through `common.cjk.modern_forms` (old and new character forms).
+  - Reading quality falls off a cliff between 2× and 3× shrink (names ~20 px → ~15 px tall, spike
+    04): the NDL scans (~3.5×) are below it; Stanford's 1:25,000 scans are well above.
+  - Not adopted: the zoomed third vote (spike 03: +1 place read at ~2.9× cost); the judge covers
+    most of its gain.
 - Not yet: the agentic crop/zoom loop below (spike §7.3 — v1 is the flat per-crop prompt), the
   review queue, reading a printed legend (the NDL sheets have none; legend is inferred).
 
@@ -275,6 +292,15 @@ A POI starts as neither; stage 3 promotes a few to anchors, and the rest stay ca
    step: it measures the automatic pipeline and sets its acceptance threshold. Stage 3 also
    imports manual pairs (source b) as a per-sheet fallback for sheets that fail the gates.
 
+#### Spike 07 result (2026-12-17): the plan works on a real sheet
+
+`spikes/07_sheet_georef/`: Stanford's 京都東南部 1:25,000 sheet, production stage 2, then steps 2–5
+of the plan above against OSM. 32 anchors from 141 accepted places; fitted vs printed corners:
+**68 m median, 158 m worst**, identical with no corner coordinates (a ~35 km "around Kyoto" prior).
+The judge (92 → 68 m), the common-name rule (118 → 68 m) and `?` wildcards (76 → 68 m) all help.
+A smoothed TPS does not beat the affine on a survey sheet (LOO 107 vs 110 m): affine first, TPS
+only where residuals show real distortion. Next: build `georeference/` from this spike.
+
 ### Stage 4 — Diff / overlay (Spec §4)
 
 - Modern reference POI layer: **OpenStreetMap** (free, and already contains many ruins/historic
@@ -334,7 +360,7 @@ uniform offset from WGS84 that the georeference must absorb (an affine fit shoul
 | mapwarper.h-gis.jp (Japan Map Warper) | robots.txt disallows every map page, image, export and the API (`Disallow: /maps/*`, `/*`); JS-only SPA | **No** — manual browsing only |
 | NDL Digital Collections (dl.ndl.go.jp) | robots allows `/api/iiif/`; NDL Search SRU/OpenSearch API for discovery | **Yes, but tiny**: 281 digitized army topo sheets, only 4 internet-public — 京都近郊 東南/東北/西北/西南部, 1:10,000, 1928, Public Domain Mark, 10 IIIF images each (4094×2807). The other 277 are NDL-premises-only |
 | 今昔マップ on the web (ktgis.net, 谷謙二, Saitama Univ.) | No robots.txt; tile service explicitly offered for external apps (`/kjmapw/kjtilemap/{dataset}/{era}/{z}/{x}/{y}.png`, TMS y-origin SW, z8–16) | **Yes — primary for scale.** Condition: show 「今昔マップ on the web」 on screen; the author asks to be contacted for any public release (kjmap@ktgis.net). Tiles are already aligned to web maps, pre-1937 eras for Tokyo, Chūkyō, Keihanshin, Sapporo, Sendai, Hiroshima, Fukuoka, … No map legend (sheet margins are cropped) |
-| Stanford (purl/stacks IIIF) | robots allows; but discovery (EarthWorks, SearchWorks) is behind a JS bot check | **Not for automated discovery** — usable only with a hand-supplied item list |
+| Stanford (purl/stacks IIIF) | robots allows; EarthWorks/SearchWorks search is behind a JS bot check, but each series' index map is a plain download (`stacks.stanford.edu/file/druid:<index>/index_map.geojson`: every sheet with its IIIF manifest; 1:25,000 Japan 1915–1942 = 1122 sheets) | **Yes (2026-12-14)** — discovery through the index maps. Public domain, ~14600×11200 px scans (≈3.5× NDL's), printed frame lat/lon. Gaihōzu: army maps, pre-1937 survey with later revisions — check each sheet's dates |
 | David Rumsey | Crawl-delay 500 s, exports disallowed | **No** |
 | GSI old-map services (kochizu/mapps.gsi.go.jp) | Hostnames no longer resolve | Re-check for a successor service later |
 

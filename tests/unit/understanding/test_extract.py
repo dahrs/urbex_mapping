@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 from PIL import Image
 
-from tests.fakes import FakeLlm, store_raw_asset
+from tests.fakes import FakeLlm, load_ground_truth, store_raw_asset
 from urbex_mapping.contracts.raw_map_asset import RawMapAsset, SourceGeoreference
 from urbex_mapping.understanding.extract import (
     CropDetection,
@@ -179,3 +179,39 @@ def test_classify_page_sends_a_downscaled_thumbnail(tmp_path: Path) -> None:
 def test_prompt_version_changes_with_prompt_text() -> None:
     assert prompt_version("page_kind") != prompt_version("poi_extraction")
     assert "{width}" in load_prompt("poi_extraction")
+
+
+def test_detect_pois_turns_full_width_question_marks_into_the_illegible_marker(tmp_path: Path) -> None:
+    assert _labels(tmp_path, ["？？天皇陵", "東?寺"]) == ["??天皇陵", "東?寺"]
+
+
+def test_detect_pois_reverses_a_partly_illegible_right_to_left_label(tmp_path: Path) -> None:
+    assert _labels(tmp_path, ["陵皇天？？"]) == ["??天皇陵"]
+
+
+def test_poi_extraction_prompt_asks_for_characters_before_the_label() -> None:
+    prompt = load_prompt("poi_extraction")
+    assert prompt.index('"chars"') < prompt.index('- "label"')
+    assert '"chars": [], "label": null' in prompt  # the JSON example keeps that order
+
+
+def test_prompt_examples_never_name_a_place_on_the_test_fixtures() -> None:
+    # An example name the model is scored on would leak the answer (spike 06 caught 朱雀天皇陵 this way).
+    truth = load_ground_truth("momoyama")
+    names = {p.label for p in truth} | {a for p in truth for a in p.accept} | {"黑石砦址", "黒石砦址"}
+    prompts = "".join(load_prompt(n) for n in ("poi_system", "poi_extraction", "judge"))
+    assert not [n for n in names if n in prompts]
+
+
+@pytest.mark.parametrize("label", ["△99.3", "+7.5", "17.", "26 2", "・２６１・", "9?5", "－3"])
+def test_detect_pois_drops_spot_heights_in_the_shapes_replies_actually_used(tmp_path: Path, label: str) -> None:
+    assert _labels(tmp_path, [label, "第三橋"]) == ["第三橋"]
+
+
+@pytest.mark.parametrize("label", ["四六", "???", "二条", "1号館"])
+def test_detect_pois_keeps_labels_that_are_not_bare_numbers(tmp_path: Path, label: str) -> None:
+    assert _labels(tmp_path, [label]) == [label]
+
+
+def test_detect_pois_drops_spaces_around_illegible_markers_in_cjk_labels_only(tmp_path: Path) -> None:
+    assert _labels(tmp_path, ["宇 ？ 川", "? Mühle"]) == ["宇?川", "? Mühle"]

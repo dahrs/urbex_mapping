@@ -14,13 +14,20 @@ from urbex_mapping.common.claude_cli import LlmClient
 from urbex_mapping.contracts.map_annotation import MapAnnotation, PageKind
 from urbex_mapping.contracts.raw_map_asset import RawMapAsset
 from urbex_mapping.understanding.extract import ResponseCache, classify_page, detect_pois, prompt_version
-from urbex_mapping.understanding.merge import PageDetection, infer_legend, merge_detections
+from urbex_mapping.understanding.judge import Judge
+from urbex_mapping.understanding.merge import (
+    PageDetection,
+    draft_readings,
+    group_detections,
+    infer_legend,
+    merge_groups,
+)
 from urbex_mapping.understanding.tiling import crop_boxes, pass_offset, to_page
 
 log = logging.getLogger(__name__)
 
 STAGE_NAME = "understanding"
-CODE_VERSION = "6"
+CODE_VERSION = "7"
 
 
 @dataclass
@@ -33,15 +40,19 @@ class UnderstandingReport:
 
 
 class Annotator:
-    def __init__(self, llm: LlmClient, cache: ResponseCache, *, passes: int) -> None:
+    def __init__(self, llm: LlmClient, cache: ResponseCache, *, passes: int, judge: Judge | None = None) -> None:
+        """`judge` re-checks the passes' readings of each name (spike 06); None skips it."""
         self._llm = llm
         self._cache = cache
         self._passes = passes
+        self._judge = judge
 
     @property
     def stage_version(self) -> str:
-        prompts = prompt_version("page_kind", "poi_system", "poi_extraction")
-        return f"{STAGE_NAME}@{CODE_VERSION}/prompts:{prompts}/model:{self._llm.model}/passes:{self._passes}"
+        names = ["page_kind", "poi_system", "poi_extraction"] + (["judge"] if self._judge else [])
+        version = f"{STAGE_NAME}@{CODE_VERSION}/prompts:{prompt_version(*names)}/model:{self._llm.model}"
+        version += f"/passes:{self._passes}"
+        return version + (f"/{self._judge.version}" if self._judge else "")
 
     def annotate(self, asset: RawMapAsset, image_path: Path) -> MapAnnotation:
         with Image.open(image_path) as page:
@@ -57,7 +68,11 @@ class Annotator:
                 )
                 for d in detect_pois(page.crop(box), asset, self._llm, self._cache, salt=f"pass{pass_index}")
             ]
-            pois = merge_detections(detections, passes=self._passes, id_prefix=asset.content_hash[:12])
+            groups = group_detections(detections)
+            pois = merge_groups(groups, passes=self._passes, id_prefix=asset.content_hash[:12])
+            if self._judge is not None:
+                drafts = {poi.poi_id: draft_readings(group) for poi, group in zip(pois, groups, strict=True)}
+                pois = self._judge.review(page, asset, pois, drafts)
         return MapAnnotation(
             source_ref=asset.source_ref,
             asset_content_hash=asset.content_hash,

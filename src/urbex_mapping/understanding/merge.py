@@ -71,11 +71,26 @@ def _center(group: list[PageDetection]) -> tuple[float, float]:
     return median(m.page_x for m in group), median(m.page_y for m in group)
 
 
+def group_detections(detections: list[PageDetection], radius_px: int = DEFAULT_RADIUS_PX) -> list[list[PageDetection]]:
+    """One group per place, top to bottom then left to right (the order `merge_groups` numbers them)."""
+    return sorted(_groups(detections, radius_px), key=lambda g: (_center(g)[1], _center(g)[0]))
+
+
+def draft_readings(group: list[PageDetection]) -> list[str]:
+    """The group's distinct labels, most often read first (ties: first read first)."""
+    labels = [m.detection.label for m in group if m.detection.label]
+    return sorted(dict.fromkeys(labels), key=lambda label: -labels.count(label))
+
+
 def merge_detections(
     detections: list[PageDetection], *, passes: int, id_prefix: str, radius_px: int = DEFAULT_RADIUS_PX
 ) -> list[POICandidate]:
+    return merge_groups(group_detections(detections, radius_px), passes=passes, id_prefix=id_prefix)
+
+
+def merge_groups(groups: list[list[PageDetection]], *, passes: int, id_prefix: str) -> list[POICandidate]:
+    """One POICandidate per group, `poi_id` numbered in the groups' order."""
     pois = []
-    groups = sorted(_groups(detections, radius_px), key=lambda g: (_center(g)[1], _center(g)[0]))
     for n, group in enumerate(groups):
         found = [m.detection for m in group]
         label = _most_common([d.label for d in found])

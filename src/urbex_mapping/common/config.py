@@ -41,6 +41,10 @@ class Settings(BaseSettings):
     llm_usage_limit_wait_s: float = Field(default=3600.0, gt=0)
     # Independent crop-grid passes per map; confidence = share of passes that found a POI (spec §2).
     understanding_passes: int = Field(default=2, ge=1)
+    # The judge re-checks each name's draft readings and breaks splits with a second model; it
+    # removed confident misreadings (3 → 0) at ~2× stage 2's calls (spike 06).
+    understanding_judge: bool = True
+    llm_tie_breaker_model: str = "sonnet"
 
     @property
     def raw_dir(self) -> Path:

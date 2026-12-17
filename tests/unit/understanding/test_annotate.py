@@ -10,6 +10,7 @@ from tests.fakes import FakeLlm, store_raw_asset
 from urbex_mapping.contracts.map_annotation import MapAnnotation
 from urbex_mapping.understanding.annotate import Annotator, annotate_assets, annotation_path
 from urbex_mapping.understanding.extract import ResponseCache
+from urbex_mapping.understanding.judge import Judge
 
 ONE_TEMPLE = json.dumps({"pois": [{"x": 40, "y": 30, "label": "某寺", "category": "temple", "symbol": "卍"}]})
 
@@ -69,3 +70,29 @@ def test_annotate_assets_counts_review_items_and_respects_limit(tmp_path: Path) 
         assets, tmp_path, tmp_path / "out", Annotator(llm, ResponseCache(tmp_path / "c"), passes=2), limit=1
     )
     assert (report.annotated, report.pois, report.needs_review) == (1, 1, 1)
+
+
+def test_annotate_with_judge_replaces_a_rejected_reading_and_versions_the_judge(tmp_path: Path) -> None:
+    asset = store_raw_asset(tmp_path, Image.new("L", (300, 200), 255), source_ref="test:1")
+    two_drafts = iter(
+        [
+            json.dumps({"pois": [{"x": 40, "y": 30, "label": "神恭寺", "category": "temple"}]}),
+            json.dumps({"pois": [{"x": 42, "y": 31, "label": "仲恭寺", "category": "temple"}]}),
+        ]
+    )
+
+    def respond(text: str, images: Sequence[bytes]) -> str:
+        if "numbered red circles" in text:
+            return json.dumps({"decisions": [{"n": 1, "choice": "none", "doubtful": [1]}]})
+        return next(two_drafts)
+
+    llm, tie = FakeLlm(respond), FakeLlm(lambda t, i: "", model="tie")
+    cache = ResponseCache(tmp_path / "cache")
+    annotator = Annotator(llm, cache, passes=2, judge=Judge(llm, tie, cache))
+    annotation = annotator.annotate(asset, tmp_path / asset.local_path)
+
+    (poi,) = annotation.pois
+    assert poi.label_text == "?恭寺"  # the judge doubts the first character; the drafts disagree there too
+    assert sum("numbered red circles" in c for c in llm.calls) == 2 and tie.calls == []
+    assert "/judge:fake-model+tie/votes:2" in annotation.stage_version
+    assert "judge" not in Annotator(llm, cache, passes=2).stage_version
