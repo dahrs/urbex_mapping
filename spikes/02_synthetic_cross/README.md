@@ -96,3 +96,7 @@ area names / 至〜 markers / line names 16 → 0; review share unchanged at 69%
 the acceptance bars were lowered to the g runs' worst (see tests/acceptance/test_understanding.py).
 Tagging the × maps as a modern sheet made opus write 黑 as 黒 (4 of 6), so they stay tagged as the
 1928 sheet whose area they show.
+
+> Note (2026-12-17): the acceptance tests no longer replay `reply_*_pass*.txt`; they replay
+> `replies_<fixture>_opus-medium.json`, recorded by `tests/acceptance/record_understanding_replies.py`
+> with the chars-first prompt and the judge.

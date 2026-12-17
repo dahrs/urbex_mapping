@@ -135,7 +135,7 @@ def _per_place_image(page: Image.Image, poi: POICandidate) -> bytes:
     big = window.resize((round(window.width * scale), round(window.height * scale)), Image.Resampling.LANCZOS)
     cx, cy, r = (x - left) * scale, (y - top) * scale, 28
     ImageDraw.Draw(big).ellipse((cx - r, cy - r, cx + r, cy + r), outline=(230, 0, 0), width=4)
-    return extract._png(big)
+    return extract.png_bytes(big)
 
 
 def _batched_image(page: Image.Image, places: list[POICandidate]) -> bytes:
@@ -147,7 +147,7 @@ def _batched_image(page: Image.Image, places: list[POICandidate]) -> bytes:
         cx, cy, r = poi.pixel_xy[0] * scale, poi.pixel_xy[1] * scale, 22
         draw.ellipse((cx - r, cy - r, cx + r, cy + r), outline=(230, 0, 0), width=3)
         draw.text((cx + r + 2, cy - r - 24), str(n), fill=(230, 0, 0), font=font, stroke_width=3, stroke_fill="white")
-    return extract._png(big)
+    return extract.png_bytes(big)
 
 
 def _context(poi: POICandidate, readable: list[POICandidate]) -> list[str]:
@@ -208,7 +208,7 @@ def judge_per_place(
         def ask(llm: LlmClient, salt: str, context: str = "", image: bytes = image, opts: list[str] = opts) -> Decision:
             text = PER_PLACE.format(options=_option_lines(opts), context=context, rules=_RULES)
             return cache.get_or_ask(
-                llm, text, image, lambda t: Decision.model_validate(extract._json_object(t)), salt, system=system
+                llm, text, image, lambda t: Decision.model_validate(extract.parse_json_object(t)), salt, system=system
             )
 
         votes = [ask(opus, f"o{i}") for i in range(2)]
@@ -249,7 +249,7 @@ def judge_batched(
         text = BATCHED.format(options="\n".join(lines), context="\n".join(context_lines), rules=_RULES)
 
         def parse(t: str) -> dict[str, Decision]:
-            got = {d.n: d for d in _Batch.model_validate(extract._json_object(t)).decisions}
+            got = {d.n: d for d in _Batch.model_validate(extract.parse_json_object(t)).decisions}
             if set(got) != set(range(1, len(subset) + 1)):
                 raise ValueError(f"decisions for {sorted(got)}, expected 1..{len(subset)}")
             return {subset[n - 1].poi_id: d for n, d in got.items()}

@@ -45,3 +45,12 @@ almost always that close.
   (code version 6). The table above predates that filter.
 
 Small sample: 13 key places, one run per level, OSM-derived reference. Directions only.
+
+> Replay note (2026-12-17): run with stage 2 prompts up to code version 6. Stage 2 has since moved to
+> the chars-first prompt (spike 06), which changes the cache keys: re-running this spike now asks
+> the model again instead of replaying these results.
+
+> Correction (2026-12-17, spike 07): the frame used here is wrong. The printed corners are
+> 135°45′10.4″–135°52′40.4″ E (not 135°45′–135°52.5′), and the map corners sit inside the thick border
+> (TL ≈ 2271,1280 full-scan px, not 2000,1096). Projected OSM points were ~200–260 m east of the truth;
+> the 350 m matching radius absorbed most of it, but the reference here is coarser than it looked.

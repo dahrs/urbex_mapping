@@ -90,3 +90,8 @@ Verdict: chars-first prompt + batched option judge. Stage 2 cost ≈ 2× today (
 + 2 judge calls per crop, plus a few tie/context calls).
 
 Small sample (one run per step, 9 pages); directions, not rates.
+
+> Correction (2026-12-17, spike 07): the frame used here is wrong. The printed corners are
+> 135°45′10.4″–135°52′40.4″ E (not 135°45′–135°52.5′), and the map corners sit inside the thick border
+> (TL ≈ 2271,1280 full-scan px, not 2000,1096). Projected OSM points were ~200–260 m east of the truth;
+> the 350 m matching radius absorbed most of it, but the reference here is coarser than it looked.

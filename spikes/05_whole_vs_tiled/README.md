@@ -31,3 +31,7 @@ medium effort, B only (2 passes, both must agree).
   are noise at this sample size.
 - The 1200 px whole image also misread 朱雀天皇陵 (as 仁明天皇陵), so the confident misreadings from
   spike 04 are not specific to tiling.
+
+> Replay note (2026-12-17): run with stage 2 prompts up to code version 6. Stage 2 has since moved to
+> the chars-first prompt (spike 06), which changes the cache keys: re-running this spike now asks
+> the model again instead of replaying these results.

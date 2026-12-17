@@ -113,8 +113,13 @@ class Verdict(BaseModel):
             raise ValueError(f"unknown verdict {self.verdict!r}")
 
 
+# The production prompt when this spike ran (stage 2 code v6); production has since adopted
+# chars-first, so both arms load this copy to replay their cached replies.
+BASE_PROMPT = (Path(__file__).parent / "poi_extraction_v6.md").read_text(encoding="utf-8")
+
+
 def chars_prompt() -> str:
-    base = extract.load_prompt("poi_extraction")
+    base = BASE_PROMPT
     assert _OLD_LABEL_BULLET in base and _OLD_EXAMPLE in base, "production prompt changed; update spike 06"
     return base.replace(_OLD_LABEL_BULLET, _NEW_LABEL_BULLETS).replace(_OLD_EXAMPLE, _NEW_EXAMPLE)
 
@@ -122,13 +127,25 @@ def chars_prompt() -> str:
 def detect_chars_first(
     page: Image.Image, sheet: RawMapAsset, llm: LlmClient, cache: ResponseCache, *, salt: str
 ) -> list[CropDetection]:
-    """extract.detect_pois with the chars-first prompt (same post-processing)."""
-    prompt = chars_prompt().format(width=page.width, height=page.height)
+    return _detect(chars_prompt(), page, sheet, llm, cache, salt=salt)
+
+
+def detect_baseline(
+    page: Image.Image, sheet: RawMapAsset, llm: LlmClient, cache: ResponseCache, *, salt: str
+) -> list[CropDetection]:
+    return _detect(BASE_PROMPT, page, sheet, llm, cache, salt=salt)
+
+
+def _detect(
+    template: str, page: Image.Image, sheet: RawMapAsset, llm: LlmClient, cache: ResponseCache, *, salt: str
+) -> list[CropDetection]:
+    """extract.detect_pois with a given prompt (same post-processing)."""
+    prompt = template.format(width=page.width, height=page.height)
     detections = cache.get_or_ask(
         llm,
         prompt,
-        extract._png(draw_grid(page)),
-        lambda t: extract._CropReply.model_validate(extract._json_object(t)).pois,
+        extract.png_bytes(draw_grid(page)),
+        lambda t: extract._CropReply.model_validate(extract.parse_json_object(t)).pois,
         salt,
         system=extract.poi_system_prompt(sheet),
     )
@@ -144,7 +161,7 @@ def detect_chars_first(
 def whole(
     page: Image.Image, asset: RawMapAsset, llm: LlmClient, cache: ResponseCache, *, chars: bool
 ) -> list[POICandidate]:
-    detect = detect_chars_first if chars else extract.detect_pois
+    detect = detect_chars_first if chars else detect_baseline
     dets = [
         PageDetection(p, 0, d.x, d.y, d) for p in range(2) for d in detect(page, asset, llm, cache, salt=f"pass{p}")
     ]
@@ -178,7 +195,7 @@ def judge_view(page: Image.Image, poi: POICandidate) -> bytes:
     big = window.resize((round(window.width * scale), round(window.height * scale)), Image.Resampling.LANCZOS)
     cx, cy, r = (x - left) * scale, (y - top) * scale, 28
     ImageDraw.Draw(big).ellipse((cx - r, cy - r, cx + r, cy + r), outline=(230, 0, 0), width=4)
-    return extract._png(big)
+    return extract.png_bytes(big)
 
 
 def ask_judge(
@@ -188,7 +205,7 @@ def ask_judge(
         llm,
         JUDGE_PROMPT.format(label=label, context=context),
         image,
-        lambda t: Verdict.model_validate(extract._json_object(t)),
+        lambda t: Verdict.model_validate(extract.parse_json_object(t)),
         salt,
         system=extract.poi_system_prompt(sheet),
     )

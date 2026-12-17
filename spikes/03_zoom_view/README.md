@@ -49,3 +49,7 @@ The zoom view adds evidence that a repeated pass does not: +1 place read per run
 Use it only as a vote, never alone, with the "all views agree" acceptance rule. Labels should come
 from the native passes, with Z only filling in when they have none. The sample is small (7 places
 × 3 runs), so this should be confirmed on more hand-labelled crops before paying 2.9× on every page.
+
+> Replay note (2026-12-17): run with stage 2 prompts up to code version 6. Stage 2 has since moved to
+> the chars-first prompt (spike 06), which changes the cache keys: re-running this spike now asks
+> the model again instead of replaying these results.
