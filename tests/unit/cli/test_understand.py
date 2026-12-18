@@ -91,3 +91,33 @@ def test_understand_run_judges_with_the_configured_tie_breaker(raw_dir: Path, mo
     annotation = MapAnnotation.model_validate_json(out.read_text(encoding="utf-8"))
     assert "/judge:opus+haiku/votes:2" in annotation.stage_version
     assert [p.label_text for p in annotation.pois] == ["某寺"]
+
+
+def test_next_time_is_today_if_ahead_else_tomorrow() -> None:
+    from datetime import datetime
+
+    now = datetime(2026, 12, 17, 22, 30)
+    assert understand.next_time("23:00", now) == datetime(2026, 12, 17, 23, 0)
+    assert understand.next_time("07:00", now) == datetime(2026, 12, 18, 7, 0)
+
+
+@pytest.mark.usefixtures("raw_dir")
+def test_understand_run_rejects_a_malformed_until() -> None:
+    _store(get_settings().raw_dir)
+    result = CliRunner().invoke(app, ["understand", "run", "--until", "7am"])
+    assert result.exit_code == 2
+    assert "HH:MM" in result.output
+
+
+def test_understand_run_stops_cleanly_at_the_deadline(raw_dir: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    from urbex_mapping.common.claude_cli import DeadlineReached
+
+    _store(raw_dir)
+
+    def stop(*args: Any, **kwargs: Any) -> None:
+        raise DeadlineReached("stopping before 2026-12-18 07:00")
+
+    monkeypatch.setattr(understand, "annotate_assets", stop)
+    result = CliRunner().invoke(app, ["understand", "run", "--until", "07:00"])
+    assert result.exit_code == 0, result.output
+    assert "Stopped at 07:00" in result.output and "resume" in result.output

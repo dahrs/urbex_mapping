@@ -1,11 +1,13 @@
 """Detections from all crops and passes → one POICandidate per place, with cross-check confidence (spec §2).
 
-Two detections are linked when they're within `radius_px` and agree on label, secondary label, category or symbol,
-or — whatever they say — when they're closer than one map symbol is wide (two readings of the same
-mark), unless one crop listed both. Each connected group is one place (order-independent, unlike
+Two detections are linked when they're within `radius_px` and agree on label (`readings_agree`: old/new
+character forms and "?" count as agreeing), secondary label, category or symbol, or — whatever they say —
+when they're closer than one map symbol is wide (two readings of the same mark), unless one crop listed
+both. Each connected group is one place (order-independent, unlike
 greedy clustering). Confidence is the share of passes that found the place: crops of one pass
 overlap, so a place seen twice in one pass still counts once. Below 1.0, or with the passes
-disagreeing on what kind of place it is (`ICON_GROUPS`), it goes to review — never dropped.
+disagreeing on what kind of place it is (`ICON_GROUPS`; "other" is no opinion, so other vs temple is not a
+disagreement — spike 09), it goes to review — never dropped.
 """
 
 from __future__ import annotations
@@ -14,7 +16,8 @@ from collections import Counter
 from dataclasses import dataclass
 from statistics import median
 
-from urbex_mapping.contracts.map_annotation import ICON_GROUPS, LegendEntry, POICandidate
+from urbex_mapping.common.cjk import readings_agree
+from urbex_mapping.contracts.map_annotation import ICON_GROUPS, ILLEGIBLE_CHAR, LegendEntry, POICandidate
 from urbex_mapping.understanding.extract import CropDetection
 
 ACCEPT_CONFIDENCE = 1.0
@@ -39,7 +42,9 @@ def _linked(a: PageDetection, b: PageDetection, radius_px: int) -> bool:
     if distance_sq > radius_px**2:
         return False
     da, db = a.detection, b.detection
-    shared = ((da.label, db.label), (da.secondary_label, db.secondary_label), (da.symbol, db.symbol))
+    if da.label and db.label and readings_agree(da.label, db.label):
+        return True
+    shared = ((da.secondary_label, db.secondary_label), (da.symbol, db.symbol))
     if any(mine is not None and mine == theirs for mine, theirs in shared):
         return True
     if da.category == db.category:
@@ -93,11 +98,11 @@ def merge_groups(groups: list[list[PageDetection]], *, passes: int, id_prefix: s
     pois = []
     for n, group in enumerate(groups):
         found = [m.detection for m in group]
-        label = _most_common([d.label for d in found])
+        label = _most_legible(_most_common_all([d.label for d in found]))
         # Translation/modern name come from a detection that read the chosen label, so they describe it.
         source = next((d for d in found if d.label == label), found[0])
         confidence = len({m.pass_index for m in group}) / passes
-        agreed = len({ICON_GROUPS[d.category] for d in found}) == 1
+        agreed = len({ICON_GROUPS[d.category] for d in found} - {"other"}) <= 1
         cx, cy = _center(group)
         pois.append(
             POICandidate(
@@ -129,3 +134,15 @@ def infer_legend(pois: list[POICandidate]) -> list[LegendEntry]:
 def _most_common[T](values: list[T | None]) -> T | None:
     present = [v for v in values if v is not None]
     return Counter(present).most_common(1)[0][0] if present else None
+
+
+def _most_common_all[T](values: list[T | None]) -> list[T]:
+    """Every value tied for most common, in first-seen order."""
+    counts = Counter(v for v in values if v is not None)
+    top = max(counts.values(), default=0)
+    return [v for v, n in counts.items() if n == top]
+
+
+def _most_legible(labels: list[str]) -> str | None:
+    """Of tied readings, the one with the fewest illegible characters (月輪南陵 over 月?南陵)."""
+    return min(labels, key=lambda label: label.count(ILLEGIBLE_CHAR), default=None)

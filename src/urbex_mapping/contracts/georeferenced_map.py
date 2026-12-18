@@ -1,0 +1,65 @@
+"""Stage 3's output (spec §3): one GeoreferencedMap per MapAnnotation, at `<processed>/georeference/<hash>.json`."""
+
+from __future__ import annotations
+
+from datetime import datetime
+from typing import Literal
+
+from pydantic import BaseModel, ConfigDict, Field
+
+TransformKind = Literal["affine", "source_provided", "none"]
+# ok: enough anchors, low leave-one-out error. low_confidence: a fit exists but fails a gate — stage 4 must
+# not claim anything missing from it. unverified: adopted from the source, never checked. failed: no fit.
+Quality = Literal["ok", "low_confidence", "unverified", "failed"]
+LonLat = tuple[float, float]
+
+
+class ControlPoint(BaseModel):
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+    old_pixel_xy: tuple[float, float] = Field(description="full-resolution asset pixels (spec §0)")
+    modern_lonlat: LonLat = Field(description="WGS84 (lon, lat) of the matched modern feature")
+    source: Literal["poi_name", "manual"]
+    from_poi_id: str | None = Field(description="the §2 POI it came from; stage 4 reports it as control_point")
+    modern_ref: str | None = Field(description="e.g. osm:node/123")
+    modern_name: str | None
+    holdout_error_m: float = Field(ge=0, description="distance from the fit without this point to the point (LOO)")
+
+
+class RejectedCandidate(BaseModel):
+    """A name that proposed a control point but was not accepted (ROADMAP stage 3 plan, step 3)."""
+
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+    poi_id: str
+    label: str
+    reason: Literal["no_fit", "outside_fit"]
+    candidates: int = Field(ge=1, description="modern features its name matched")
+
+
+class WarpedPOI(BaseModel):
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+    poi_id: str
+    lonlat: LonLat
+    uncertainty_radius_m: float = Field(gt=0)
+
+
+class GeoreferencedMap(BaseModel):
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+    source_ref: str
+    asset_content_hash: str
+    annotation_content_hash: str = Field(description="sha256 of the MapAnnotation file it was built from")
+    transform_kind: TransformKind
+    pixel_to_lonlat: tuple[float, float, float, float, float, float] | None = Field(
+        description="affine (a, b, c, d, e, f): lon = a·x + b·y + c, lat = d·x + e·y + f; None when there is no fit"
+    )
+    control_points: list[ControlPoint]
+    rejected_candidates: list[RejectedCandidate]
+    holdout_error_m_p90: float | None = Field(description="90th percentile of the control points' LOO errors")
+    quality: Quality
+    quality_reasons: list[str]
+    pois_modern: list[WarpedPOI]
+    georeferenced_at: datetime
+    stage_version: str

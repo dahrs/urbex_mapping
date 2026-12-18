@@ -14,6 +14,7 @@ import subprocess
 import tempfile
 import time
 from collections.abc import Callable, Sequence
+from datetime import datetime
 from typing import Any, Literal, Protocol
 
 from pydantic import BaseModel
@@ -50,6 +51,19 @@ def _run(cmd: list[str], stdin: str, timeout_s: float) -> subprocess.CompletedPr
     )
 
 
+class DeadlineReached(Exception):  # noqa: N818 — a planned stop, not an error
+    """A run's `--until` time came: no further call is made (cached replies still replay)."""
+
+
+def media_type(image: bytes) -> str:
+    """PNG or JPEG, from the file's magic bytes (the API rejects a block whose declared type is wrong)."""
+    if image.startswith(b"\x89PNG"):
+        return "image/png"
+    if image.startswith(b"\xff\xd8"):
+        return "image/jpeg"
+    raise ValueError("image is neither PNG nor JPEG")
+
+
 class ClaudeCli:
     def __init__(
         self,
@@ -61,7 +75,10 @@ class ClaudeCli:
         max_usage_limit_waits: int = 24,
         runner: Runner = _run,
         sleep: Callable[[float], None] = time.sleep,
+        deadline: datetime | None = None,
+        now: Callable[[], datetime] = datetime.now,
     ) -> None:
+        """`deadline` (local time): no call starts after it, and no usage-limit wait runs past it."""
         self._model = model
         self._effort = effort
         self._timeout_s = timeout_s
@@ -69,6 +86,8 @@ class ClaudeCli:
         self._max_usage_limit_waits = max_usage_limit_waits
         self._runner = runner
         self._sleep = sleep
+        self._deadline = deadline
+        self._now = now
 
     @property
     def model(self) -> str:
@@ -76,14 +95,15 @@ class ClaudeCli:
         return self._model if self._effort is None else f"{self._model}/effort:{self._effort}"
 
     def ask(self, text: str, images: Sequence[bytes] = (), *, system: str | None = None) -> ClaudeReply:
-        """One stateless call. `images` are PNG bytes, sent before the text; `system` is appended to the
-        CLI's system prompt."""
+        """One stateless call. `images` are PNG or JPEG bytes, sent before the text; `system` is appended to
+        the CLI's system prompt. Raises DeadlineReached instead of starting after the deadline."""
+        self._check_deadline(0)
         content: list[dict[str, Any]] = [
             {
                 "type": "image",
-                "source": {"type": "base64", "media_type": "image/png", "data": base64.b64encode(png).decode()},
+                "source": {"type": "base64", "media_type": media_type(image), "data": base64.b64encode(image).decode()},
             }
-            for png in images
+            for image in images
         ]
         content.append({"type": "text", "text": text})
         stdin = json.dumps({"type": "user", "message": {"role": "user", "content": content}}) + "\n"
@@ -112,6 +132,7 @@ class ClaudeCli:
             message = str((result or {}).get("result") or "") + " " + proc.stderr
             # A failure with no message at all has so far always been a quota cut-off, not a bug.
             if not message.strip() or any(m in message.lower() for m in _USAGE_LIMIT_MARKERS):
+                self._check_deadline(self._usage_limit_wait_s)
                 log.warning(
                     "claude usage limit/overload, retrying in %.0f s: %s", self._usage_limit_wait_s, message[:200]
                 )
@@ -119,6 +140,10 @@ class ClaudeCli:
                 continue
             raise RuntimeError(f"claude -p failed (exit {proc.returncode}): {message.strip()[:500]}")
         raise RuntimeError(f"claude usage limit still hit after {self._max_usage_limit_waits} waits")
+
+    def _check_deadline(self, wait_s: float) -> None:
+        if self._deadline is not None and self._now().timestamp() + wait_s >= self._deadline.timestamp():
+            raise DeadlineReached(f"stopping before {self._deadline:%Y-%m-%d %H:%M}")
 
 
 def _result_event(stdout: str) -> dict[str, Any] | None:
@@ -129,3 +154,12 @@ def _result_event(stdout: str) -> dict[str, Any] | None:
         if event.get("type") == "result":
             return event
     return None
+
+
+def parse_json_object(text: str) -> dict[str, Any]:
+    """The outermost {...} in the reply — tolerates a stray code fence or sentence around it."""
+    start, end = text.find("{"), text.rfind("}")
+    if start < 0 or end < start:
+        raise ValueError(f"no JSON object in LLM reply: {text[:200]!r}")
+    parsed: dict[str, Any] = json.loads(text[start : end + 1])
+    return parsed

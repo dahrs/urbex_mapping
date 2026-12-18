@@ -1,0 +1,134 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "Id": 0,
+    "Sheet_ID": "旭川近傍 12",
+    "label": "旭川近傍 12",
+    "call_short": "G7960 S25 .J3",
+    "call_num": "G7960 S25 .J3 1-12",
+    "recid": "jd094qj9665",
+    "websiteUrl": "https://purl.stanford.edu/jd094qj9665",
+    "title": "二万五千分一地形圖 旭川近傍",
+    "ckey": 10561302,
+    "available": true,
+    "iiifUrl": "https://purl.stanford.edu/jd094qj9665/iiif/manifest"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       142.377778,
+       43.5
+      ],
+      [
+       142.502778,
+       43.5
+      ],
+      [
+       142.502778,
+       43.5833334
+      ],
+      [
+       142.377778,
+       43.5833334
+      ],
+      [
+       142.377778,
+       43.5
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "Id": 0,
+    "Sheet_ID": "京都近傍 8",
+    "label": "京都近傍 8",
+    "call_short": "0",
+    "call_num": "0",
+    "recid": "0",
+    "websiteUrl": "0",
+    "title": "0",
+    "ckey": 0,
+    "available": false,
+    "iiifUrl": "0"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       135.752778,
+       34.833333
+      ],
+      [
+       135.877778,
+       34.833333
+      ],
+      [
+       135.877778,
+       34.9166665
+      ],
+      [
+       135.752778,
+       34.9166665
+      ],
+      [
+       135.752778,
+       34.833333
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "Id": 0,
+    "Sheet_ID": "京都近傍 7",
+    "label": "京都近傍 7",
+    "call_short": "G7960 S25 .J3",
+    "call_num": "G7960 S25 .J3 44-7",
+    "recid": "xk687yp0207",
+    "websiteUrl": "https://purl.stanford.edu/xk687yp0207",
+    "title": "二万五千分一地形圖 京都近傍",
+    "ckey": 10561302,
+    "available": true,
+    "iiifUrl": "https://purl.stanford.edu/xk687yp0207/iiif/manifest"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       135.752778,
+       34.9166665
+      ],
+      [
+       135.877778,
+       34.9166665
+      ],
+      [
+       135.877778,
+       35.0
+      ],
+      [
+       135.752778,
+       35.0
+      ],
+      [
+       135.752778,
+       34.9166665
+      ]
+     ]
+    ]
+   }
+  }
+ ]
+}

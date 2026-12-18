@@ -58,3 +58,9 @@ def test_settings_raw_dir_is_under_data_dir(clean_env: pytest.MonkeyPatch) -> No
 
 def test_get_settings_returns_cached_instance() -> None:
     assert get_settings() is get_settings()
+
+
+def test_settings_reject_a_malformed_georef_prior(monkeypatch: pytest.MonkeyPatch, fresh_settings: None) -> None:
+    monkeypatch.setenv("URBEX_GEOREF_PRIOR_BBOX", "135.6,34.8,136.0")
+    with pytest.raises(ValidationError, match="bbox"):
+        Settings(_env_file=None)

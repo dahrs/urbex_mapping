@@ -133,3 +133,43 @@ def test_group_detections_orders_groups_as_merge_numbers_them() -> None:
     pois = merge_detections(dets, passes=2, id_prefix="x")
     assert [g[0].detection.label for g in groups] == [p.label_text for p in pois] == ["上", "下"]
     assert [p.poi_id for p in pois] == ["x-0", "x-1"]
+
+
+def test_merge_detections_other_on_one_side_is_not_a_disagreement() -> None:
+    # Spike 09: 45 of the sheet's places were in review only because one pass said "other".
+    pois = merge_detections(
+        [_det(0, 100, 100, "temple", "毘沙門堂"), _det(1, 104, 100, "other", "毘沙門堂")], passes=2, id_prefix="p"
+    )
+    assert (pois[0].icon_class, pois[0].review_status) == ("temple", "auto_accepted")
+
+
+def test_merge_detections_two_real_kinds_plus_other_still_disagree() -> None:
+    dets = [
+        _det(0, 100, 100, "temple", "東山"),
+        _det(1, 104, 100, "mountain", "東山"),
+        _det(1, 102, 100, "other", "東山"),
+    ]
+    assert merge_detections(dets, passes=2, id_prefix="p")[0].review_status == "needs_review"
+
+
+def test_merge_detections_links_readings_differing_in_form_or_illegible_characters() -> None:
+    # Different categories and 40 px apart: only the readings can link them.
+    for a, b in (("稻荷神社", "稲荷神社"), ("月?南陵", "月輪南陵")):
+        pois = merge_detections(
+            [_det(0, 100, 100, "shrine", a), _det(1, 140, 100, "other", b)], passes=2, id_prefix="p"
+        )
+        assert len(pois) == 1, (a, b)
+
+
+def test_merge_detections_does_not_link_an_all_illegible_reading_to_any_name() -> None:
+    pois = merge_detections(
+        [_det(0, 100, 100, "temple", "??"), _det(1, 140, 100, "school", "東山")], passes=2, id_prefix="p"
+    )
+    assert len(pois) == 2
+
+
+def test_merge_detections_tied_readings_keep_the_most_legible() -> None:
+    pois = merge_detections(
+        [_det(0, 100, 100, label="月?南陵"), _det(1, 104, 100, label="月輪南陵")], passes=2, id_prefix="p"
+    )
+    assert pois[0].label_text == "月輪南陵"

@@ -12,6 +12,7 @@ import sys
 import typer
 from pydantic import ValidationError
 
+from urbex_mapping.cli.georef import georef_app
 from urbex_mapping.cli.retrieve import retrieve_app
 from urbex_mapping.cli.understand import understand_app
 from urbex_mapping.common.config import get_settings
@@ -23,6 +24,7 @@ log = logging.getLogger(__name__)
 app = typer.Typer(no_args_is_help=True, pretty_exceptions_enable=False, add_completion=False)
 app.add_typer(retrieve_app, name="retrieve")
 app.add_typer(understand_app, name="understand")
+app.add_typer(georef_app, name="georef")
 
 
 @app.callback()

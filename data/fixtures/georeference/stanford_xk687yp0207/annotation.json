@@ -1,0 +1,7685 @@
+{
+ "source_ref": "stanford:xk687yp0207:half",
+ "asset_content_hash": "3e50bfc3b47e56a70f1d5d770b01644d2be2e1e76bf1fd4fc13d4f8be248a97f",
+ "page_kind": "map",
+ "legend": [
+  {
+   "symbol": "+",
+   "meaning": "other",
+   "origin": "standard_inferred"
+  },
+  {
+   "symbol": ".",
+   "meaning": "mountain",
+   "origin": "standard_inferred"
+  },
+  {
+   "symbol": "·",
+   "meaning": "mountain",
+   "origin": "standard_inferred"
+  },
+  {
+   "symbol": "∴",
+   "meaning": "ruins",
+   "origin": "standard_inferred"
+  },
+  {
+   "symbol": "⊕",
+   "meaning": "other",
+   "origin": "standard_inferred"
+  },
+  {
+   "symbol": "⊥",
+   "meaning": "cemetery",
+   "origin": "standard_inferred"
+  },
+  {
+   "symbol": "⌃",
+   "meaning": "mountain",
+   "origin": "standard_inferred"
+  },
+  {
+   "symbol": "■",
+   "meaning": "building",
+   "origin": "standard_inferred"
+  },
+  {
+   "symbol": "△",
+   "meaning": "mountain",
+   "origin": "standard_inferred"
+  },
+  {
+   "symbol": "○",
+   "meaning": "other",
+   "origin": "standard_inferred"
+  },
+  {
+   "symbol": "◎",
+   "meaning": "other",
+   "origin": "standard_inferred"
+  },
+  {
+   "symbol": "☼",
+   "meaning": "factory",
+   "origin": "standard_inferred"
+  },
+  {
+   "symbol": "⚒",
+   "meaning": "mine",
+   "origin": "standard_inferred"
+  },
+  {
+   "symbol": "⛩",
+   "meaning": "shrine",
+   "origin": "standard_inferred"
+  },
+  {
+   "symbol": "〒",
+   "meaning": "post_office",
+   "origin": "standard_inferred"
+  },
+  {
+   "symbol": "・",
+   "meaning": "mountain",
+   "origin": "standard_inferred"
+  },
+  {
+   "symbol": "卍",
+   "meaning": "temple",
+   "origin": "standard_inferred"
+  },
+  {
+   "symbol": "文",
+   "meaning": "school",
+   "origin": "standard_inferred"
+  }
+ ],
+ "pois": [
+  {
+   "poi_id": "3e50bfc3b47e-0",
+   "pixel_xy": [
+    5712,
+    638
+   ],
+   "label_text": "おほつ",
+   "secondary_label": null,
+   "label_translation": "Ōtsu",
+   "known_as": "大津",
+   "icon_class": "other",
+   "description": "right-to-left marginal place name along the sheet edge",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-1",
+   "pixel_xy": [
+    2485,
+    661
+   ],
+   "label_text": "圓山公園",
+   "secondary_label": null,
+   "label_translation": "Maruyama Park",
+   "known_as": "Maruyama Park",
+   "icon_class": "park",
+   "description": "park area with paths and trees on hillside east of the city",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-2",
+   "pixel_xy": [
+    2638,
+    664
+   ],
+   "label_text": "??山",
+   "secondary_label": null,
+   "label_translation": "?? Mountain",
+   "known_as": null,
+   "icon_class": "mountain",
+   "description": "name printed along a ridge at the left edge of the hills",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-3",
+   "pixel_xy": [
+    1896,
+    668
+   ],
+   "label_text": "?寺",
+   "secondary_label": null,
+   "label_translation": "? temple",
+   "known_as": null,
+   "icon_class": "temple",
+   "description": "temple compound in built-up block",
+   "symbol": "卍",
+   "confidence": 1.0,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-4",
+   "pixel_xy": [
+    1436,
+    672
+   ],
+   "label_text": "綾小路",
+   "secondary_label": null,
+   "label_translation": "Ayanokōji street",
+   "known_as": null,
+   "icon_class": "other",
+   "description": "street name label",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-5",
+   "pixel_xy": [
+    3616,
+    682
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "mountain",
+   "description": "spot height 202.3 m on hilltop",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-6",
+   "pixel_xy": [
+    2067,
+    688
+   ],
+   "label_text": "???",
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "other",
+   "description": "small framed label beside a building along the north-south street",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-7",
+   "pixel_xy": [
+    5897,
+    698
+   ],
+   "label_text": "はほうづ",
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "other",
+   "description": "kana place name along railway corridor",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-8",
+   "pixel_xy": [
+    6086,
+    700
+   ],
+   "label_text": "お??",
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "other",
+   "description": "small kana label among buildings beside the railway",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-9",
+   "pixel_xy": [
+    2740,
+    704
+   ],
+   "label_text": "將軍塚",
+   "secondary_label": null,
+   "label_translation": "General's mound",
+   "known_as": "Shōgunzuka",
+   "icon_class": "monument",
+   "description": "mound on the ridge top, name printed right-to-left",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-10",
+   "pixel_xy": [
+    2842,
+    712
+   ],
+   "label_text": "將軍塚",
+   "secondary_label": null,
+   "label_translation": "Shogun's Mound",
+   "known_as": "将軍塚",
+   "icon_class": "tomb",
+   "description": "label on a hilltop above Kyoto, right-to-left horizontal print",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-11",
+   "pixel_xy": [
+    4463,
+    719
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "mountain",
+   "description": "triangulation point with height 304.0 m",
+   "symbol": "△",
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-12",
+   "pixel_xy": [
+    2590,
+    720
+   ],
+   "label_text": "東大谷",
+   "secondary_label": null,
+   "label_translation": "Higashi Ōtani",
+   "known_as": "Higashi Ōtani Mausoleum / cemetery",
+   "icon_class": "cemetery",
+   "description": "walled compound with buildings and graveyard on hill slope",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-13",
+   "pixel_xy": [
+    1203,
+    723
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "temple",
+   "description": "small symbol in a walled block among city blocks",
+   "symbol": "卍",
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-14",
+   "pixel_xy": [
+    6360,
+    732
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "shrine",
+   "description": "torii symbol beside path",
+   "symbol": "⛩",
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-15",
+   "pixel_xy": [
+    6102,
+    735
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "shrine",
+   "description": "torii symbol at foot of hills",
+   "symbol": "⛩",
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-16",
+   "pixel_xy": [
+    4128,
+    737
+   ],
+   "label_text": "毘沙門堂",
+   "secondary_label": null,
+   "label_translation": "Bishamon Hall",
+   "known_as": "Bishamon-dō, Yamashina",
+   "icon_class": "temple",
+   "description": "walled temple compound with several buildings on hillside",
+   "symbol": "卍",
+   "confidence": 1.0,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-17",
+   "pixel_xy": [
+    6243,
+    743
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "other",
+   "description": "small enclosed symbol on hillock north of hills",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-18",
+   "pixel_xy": [
+    1887,
+    755
+   ],
+   "label_text": "??通",
+   "secondary_label": null,
+   "label_translation": "?? street",
+   "known_as": null,
+   "icon_class": "other",
+   "description": "vertical street name label along a north-south thoroughfare",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-19",
+   "pixel_xy": [
+    6128,
+    759
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "temple",
+   "description": "temple symbol below road",
+   "symbol": "卍",
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-20",
+   "pixel_xy": [
+    5744,
+    760
+   ],
+   "label_text": "??????",
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "other",
+   "description": "vertical kana label along hillside path",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-21",
+   "pixel_xy": [
+    3436,
+    765
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "temple",
+   "description": "small temple symbol on hillside among contours",
+   "symbol": "卍",
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-22",
+   "pixel_xy": [
+    1606,
+    775
+   ],
+   "label_text": "?光寺",
+   "secondary_label": null,
+   "label_translation": "? Light Temple",
+   "known_as": null,
+   "icon_class": "temple",
+   "description": "temple name printed among dense city blocks",
+   "symbol": "卍",
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-23",
+   "pixel_xy": [
+    2648,
+    775
+   ],
+   "label_text": "東山",
+   "secondary_label": null,
+   "label_translation": "Eastern Mountains",
+   "known_as": "Higashiyama",
+   "icon_class": "mountain",
+   "description": "widely spaced name across contoured hill range on the east edge",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-24",
+   "pixel_xy": [
+    2193,
+    778
+   ],
+   "label_text": "?寺",
+   "secondary_label": null,
+   "label_translation": "? temple",
+   "known_as": null,
+   "icon_class": "temple",
+   "description": "temple label at left edge",
+   "symbol": "卍",
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-25",
+   "pixel_xy": [
+    1951,
+    782
+   ],
+   "label_text": "鴨賀川",
+   "secondary_label": null,
+   "label_translation": "Kamo River",
+   "known_as": "鴨川 (Kamo River)",
+   "icon_class": "river",
+   "description": "broad river running north-south through the crop",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-26",
+   "pixel_xy": [
+    3881,
+    782
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "mountain",
+   "description": "triangulation point 255.0 m",
+   "symbol": "△",
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-27",
+   "pixel_xy": [
+    4986,
+    782
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "mountain",
+   "description": "elevation point 216.3 m on ridge",
+   "symbol": "・",
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-28",
+   "pixel_xy": [
+    5363,
+    785
+   ],
+   "label_text": "???",
+   "secondary_label": null,
+   "label_translation": "?? Mountain",
+   "known_as": null,
+   "icon_class": "mountain",
+   "description": "triangulation point with height 350 on ridge",
+   "symbol": "△",
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-29",
+   "pixel_xy": [
+    1810,
+    790
+   ],
+   "label_text": "文",
+   "secondary_label": null,
+   "label_translation": "school",
+   "known_as": null,
+   "icon_class": "school",
+   "description": "school symbol in dense city block",
+   "symbol": "文",
+   "confidence": 1.0,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-30",
+   "pixel_xy": [
+    2511,
+    793
+   ],
+   "label_text": "高臺寺",
+   "secondary_label": null,
+   "label_translation": "Kōdai-ji Temple",
+   "known_as": "Kōdai-ji",
+   "icon_class": "temple",
+   "description": "temple compound with several buildings at foot of hills",
+   "symbol": "卍",
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-31",
+   "pixel_xy": [
+    1222,
+    800
+   ],
+   "label_text": "堀川",
+   "secondary_label": null,
+   "label_translation": "Hori River",
+   "known_as": "Horikawa, Kyoto",
+   "icon_class": "river",
+   "description": "vertical name along a watercourse through the city blocks",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-32",
+   "pixel_xy": [
+    5520,
+    823
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "mountain",
+   "description": "spot height 294.2 on hill",
+   "symbol": "⌃",
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-33",
+   "pixel_xy": [
+    2818,
+    840
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "mountain",
+   "description": "triangulation point with height 225.1 m",
+   "symbol": "△",
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-34",
+   "pixel_xy": [
+    1836,
+    848
+   ],
+   "label_text": "?園",
+   "secondary_label": null,
+   "label_translation": "? garden",
+   "known_as": null,
+   "icon_class": "other",
+   "description": "label in western city blocks",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-35",
+   "pixel_xy": [
+    4304,
+    850
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "mountain",
+   "description": "spot height 256.6 on hill",
+   "symbol": "·",
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-36",
+   "pixel_xy": [
+    1979,
+    862
+   ],
+   "label_text": "五條大橋",
+   "secondary_label": null,
+   "label_translation": "Gojō Great Bridge",
+   "known_as": "Gojō Ōhashi",
+   "icon_class": "bridge",
+   "description": "bridge over the river",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-37",
+   "pixel_xy": [
+    5652,
+    866
+   ],
+   "label_text": "大谷",
+   "secondary_label": null,
+   "label_translation": "Ōtani",
+   "known_as": "Ōtani, Kyoto",
+   "icon_class": "other",
+   "description": "vertically printed settlement name beside houses along a valley road",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-38",
+   "pixel_xy": [
+    3131,
+    868
+   ],
+   "label_text": "日岡",
+   "secondary_label": null,
+   "label_translation": "Hinooka (sun hill)",
+   "known_as": "日岡 (Yamashina, Kyoto)",
+   "icon_class": "other",
+   "description": "place name over a low ridge with built-up area below",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-39",
+   "pixel_xy": [
+    2086,
+    872
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "post_office",
+   "description": "post office symbol",
+   "symbol": "〒",
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-40",
+   "pixel_xy": [
+    2677,
+    884
+   ],
+   "label_text": "東山",
+   "secondary_label": null,
+   "label_translation": "Eastern Mountains",
+   "known_as": "東山",
+   "icon_class": "mountain",
+   "description": "vertical range name down the left edge of the hill country",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-41",
+   "pixel_xy": [
+    1258,
+    898
+   ],
+   "label_text": "文",
+   "secondary_label": null,
+   "label_translation": "school",
+   "known_as": null,
+   "icon_class": "school",
+   "description": "school symbol in a city block",
+   "symbol": "文",
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-42",
+   "pixel_xy": [
+    4144,
+    900
+   ],
+   "label_text": "???",
+   "secondary_label": null,
+   "label_translation": "Anshō Temple",
+   "known_as": "Anshō-ji, Yamashina",
+   "icon_class": "temple",
+   "description": "temple buildings in valley beside stream",
+   "symbol": "卍",
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-43",
+   "pixel_xy": [
+    1423,
+    902
+   ],
+   "label_text": "文",
+   "secondary_label": null,
+   "label_translation": "school",
+   "known_as": null,
+   "icon_class": "school",
+   "description": "school symbol in a city block",
+   "symbol": "文",
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-44",
+   "pixel_xy": [
+    1993,
+    907
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "temple",
+   "description": "temple symbol east of river",
+   "symbol": "卍",
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-45",
+   "pixel_xy": [
+    1911,
+    924
+   ],
+   "label_text": "四條大橋",
+   "secondary_label": null,
+   "label_translation": "Shijō great bridge",
+   "known_as": "Shijō Ōhashi",
+   "icon_class": "bridge",
+   "description": "vertical label at bridge over Kamo river",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-46",
+   "pixel_xy": [
+    5814,
+    937
+   ],
+   "label_text": "?原",
+   "secondary_label": null,
+   "label_translation": "? plain",
+   "known_as": null,
+   "icon_class": "other",
+   "description": "place name beside stream in valley",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-47",
+   "pixel_xy": [
+    1598,
+    948
+   ],
+   "label_text": "3?5",
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "other",
+   "description": "spot height figure printed in the street grid",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-48",
+   "pixel_xy": [
+    2088,
+    950
+   ],
+   "label_text": "?寺",
+   "secondary_label": null,
+   "label_translation": "? temple",
+   "known_as": null,
+   "icon_class": "temple",
+   "description": "temple buildings in city block",
+   "symbol": "卍",
+   "confidence": 1.0,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-49",
+   "pixel_xy": [
+    3625,
+    954
+   ],
+   "label_text": "天智天皇陵",
+   "secondary_label": null,
+   "label_translation": "Mausoleum of Emperor Tenji",
+   "known_as": "Tomb of Emperor Tenji (Yamashina Misasagi)",
+   "icon_class": "tomb",
+   "description": "large wooded enclosure with approach path, name printed right-to-left",
+   "symbol": "∴",
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-50",
+   "pixel_xy": [
+    2198,
+    959
+   ],
+   "label_text": "?波羅",
+   "secondary_label": null,
+   "label_translation": "?-hara",
+   "known_as": "Rokuhara area",
+   "icon_class": "other",
+   "description": "name printed among dense blocks",
+   "symbol": "⛩",
+   "confidence": 1.0,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-51",
+   "pixel_xy": [
+    2301,
+    960
+   ],
+   "label_text": "?山",
+   "secondary_label": null,
+   "label_translation": "? hill",
+   "known_as": null,
+   "icon_class": "temple",
+   "description": "label beside building compound",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-52",
+   "pixel_xy": [
+    3956,
+    985
+   ],
+   "label_text": "神",
+   "secondary_label": null,
+   "label_translation": "shrine",
+   "known_as": null,
+   "icon_class": "temple",
+   "description": "shrine label at foot of slope, partly cut by crop edge",
+   "symbol": "卍",
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-53",
+   "pixel_xy": [
+    3305,
+    986
+   ],
+   "label_text": "?61.3",
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "mountain",
+   "description": "spot height beside built-up area at crop edge",
+   "symbol": "・",
+   "confidence": 1.0,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-54",
+   "pixel_xy": [
+    4757,
+    991
+   ],
+   "label_text": "茶臼",
+   "secondary_label": null,
+   "label_translation": "Chausu (tea mortar)",
+   "known_as": null,
+   "icon_class": "mountain",
+   "description": "vertical name label on hill slope",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-55",
+   "pixel_xy": [
+    1502,
+    1007
+   ],
+   "label_text": "通",
+   "secondary_label": null,
+   "label_translation": "street",
+   "known_as": null,
+   "icon_class": "other",
+   "description": "street label",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-56",
+   "pixel_xy": [
+    5979,
+    1012
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "mountain",
+   "description": "spot height 275.3",
+   "symbol": "⌃",
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-57",
+   "pixel_xy": [
+    5720,
+    1015
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "other",
+   "description": "spot height 150.35 near valley floor",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-58",
+   "pixel_xy": [
+    4176,
+    1017
+   ],
+   "label_text": "??",
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "building",
+   "description": "small building group in the hills with partly legible vertical label",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-59",
+   "pixel_xy": [
+    2127,
+    1032
+   ],
+   "label_text": "次",
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "other",
+   "description": "vertical label in dense block",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-60",
+   "pixel_xy": [
+    5623,
+    1034
+   ],
+   "label_text": "社",
+   "secondary_label": null,
+   "label_translation": "shrine",
+   "known_as": null,
+   "icon_class": "shrine",
+   "description": "shrine symbol with label on valley slope",
+   "symbol": "⛩",
+   "confidence": 1.0,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-61",
+   "pixel_xy": [
+    3934,
+    1037
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "other",
+   "description": "small circular compound symbol on hillside",
+   "symbol": "◎",
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-62",
+   "pixel_xy": [
+    4292,
+    1040
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "mountain",
+   "description": "elevation point 215.1 m on spur",
+   "symbol": "·",
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-63",
+   "pixel_xy": [
+    5302,
+    1047
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "mountain",
+   "description": "triangulation point, height 307.8 m",
+   "symbol": "△",
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-64",
+   "pixel_xy": [
+    2098,
+    1049
+   ],
+   "label_text": "城",
+   "secondary_label": null,
+   "label_translation": "castle",
+   "known_as": null,
+   "icon_class": "castle_site",
+   "description": "label within walled compound",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-65",
+   "pixel_xy": [
+    2685,
+    1056
+   ],
+   "label_text": "清水寺",
+   "secondary_label": null,
+   "label_translation": "Kiyomizu-dera temple",
+   "known_as": "Kiyomizu-dera",
+   "icon_class": "temple",
+   "description": "vertical temple name on hillside",
+   "symbol": "卍",
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-66",
+   "pixel_xy": [
+    3525,
+    1064
+   ],
+   "label_text": "御廟野",
+   "secondary_label": null,
+   "label_translation": "Gobyōno",
+   "known_as": "Gobyōno (Tenchi-tennō-ryō area)",
+   "icon_class": "other",
+   "description": "large vertical place name east of hills",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-67",
+   "pixel_xy": [
+    4888,
+    1067
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "mountain",
+   "description": "elevation point 021.? at right edge on hillside",
+   "symbol": "·",
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-68",
+   "pixel_xy": [
+    3425,
+    1084
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "building",
+   "description": "walled compound with buildings",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-69",
+   "pixel_xy": [
+    5730,
+    1084
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "temple",
+   "description": "unlabelled temple symbol at right edge of crop",
+   "symbol": "卍",
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-70",
+   "pixel_xy": [
+    5832,
+    1086
+   ],
+   "label_text": "大津市",
+   "secondary_label": null,
+   "label_translation": "Ōtsu City",
+   "known_as": "Ōtsu",
+   "icon_class": "other",
+   "description": "widely spaced horizontal name across the hills",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-71",
+   "pixel_xy": [
+    1648,
+    1087
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "pond",
+   "description": "small pond/oval feature in block",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-72",
+   "pixel_xy": [
+    5512,
+    1092
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "shrine",
+   "description": "unlabelled torii symbol near valley road",
+   "symbol": "⛩",
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-73",
+   "pixel_xy": [
+    1211,
+    1094
+   ],
+   "label_text": "本圀寺",
+   "secondary_label": null,
+   "label_translation": "Honkoku-ji Temple",
+   "known_as": "本圀寺",
+   "icon_class": "temple",
+   "description": "temple compound in city block, vertical label",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-74",
+   "pixel_xy": [
+    5536,
+    1094
+   ],
+   "label_text": "大人",
+   "secondary_label": null,
+   "label_translation": "?",
+   "known_as": null,
+   "icon_class": "other",
+   "description": "two large characters of a spaced place name beside road in valley",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-75",
+   "pixel_xy": [
+    2890,
+    1096
+   ],
+   "label_text": "稚兒池",
+   "secondary_label": null,
+   "label_translation": "Chigo pond",
+   "known_as": null,
+   "icon_class": "pond",
+   "description": "small pond with vertical name label",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-76",
+   "pixel_xy": [
+    4658,
+    1110
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "mountain",
+   "description": "elevation point 85.4 m beside railway in valley",
+   "symbol": "·",
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-77",
+   "pixel_xy": [
+    2996,
+    1124
+   ],
+   "label_text": "花山山",
+   "secondary_label": null,
+   "label_translation": "Mt. Kazan",
+   "known_as": "Kazanyama",
+   "icon_class": "mountain",
+   "description": "horizontal right-to-left mountain name above spot height 221.3",
+   "symbol": "・",
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-78",
+   "pixel_xy": [
+    2332,
+    1128
+   ],
+   "label_text": "大西谷",
+   "secondary_label": null,
+   "label_translation": "Onishi valley",
+   "known_as": null,
+   "icon_class": "other",
+   "description": "valley name among hill contours",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-79",
+   "pixel_xy": [
+    2807,
+    1162
+   ],
+   "label_text": "清水山",
+   "secondary_label": null,
+   "label_translation": "Mt. Kiyomizu",
+   "known_as": "Kiyomizuyama",
+   "icon_class": "mountain",
+   "description": "vertical mountain name beside triangulation point",
+   "symbol": "△",
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-80",
+   "pixel_xy": [
+    4178,
+    1187
+   ],
+   "label_text": "東海道",
+   "secondary_label": null,
+   "label_translation": "Tōkaidō",
+   "known_as": null,
+   "icon_class": "other",
+   "description": "vertical label beside highway at level crossing",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-81",
+   "pixel_xy": [
+    2086,
+    1200
+   ],
+   "label_text": "大佛",
+   "secondary_label": null,
+   "label_translation": "Great Buddha",
+   "known_as": "Hōkō-ji Daibutsu site",
+   "icon_class": "temple",
+   "description": "label with temple symbol in walled compound",
+   "symbol": "卍",
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-82",
+   "pixel_xy": [
+    1858,
+    1214
+   ],
+   "label_text": "五條大橋",
+   "secondary_label": null,
+   "label_translation": "Gojō great bridge",
+   "known_as": "Gojō Ōhashi",
+   "icon_class": "bridge",
+   "description": "vertical label at bridge over Kamo river",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-83",
+   "pixel_xy": [
+    4101,
+    1214
+   ],
+   "label_text": "??驛",
+   "secondary_label": null,
+   "label_translation": "? Station",
+   "known_as": "Yamashina Station",
+   "icon_class": "station",
+   "description": "station with sidings and platform on the main railway line",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-84",
+   "pixel_xy": [
+    1879,
+    1222
+   ],
+   "label_text": "町正",
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "other",
+   "description": "vertical street label west of river",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-85",
+   "pixel_xy": [
+    1490,
+    1236
+   ],
+   "label_text": "東本願寺",
+   "secondary_label": null,
+   "label_translation": "Higashi Hongan-ji Temple",
+   "known_as": "東本願寺",
+   "icon_class": "temple",
+   "description": "large walled temple compound with two great halls",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-86",
+   "pixel_xy": [
+    6079,
+    1237
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "mountain",
+   "description": "triangulation point, height 355.7 m",
+   "symbol": "△",
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-87",
+   "pixel_xy": [
+    1346,
+    1240
+   ],
+   "label_text": "文",
+   "secondary_label": null,
+   "label_translation": "school",
+   "known_as": null,
+   "icon_class": "school",
+   "description": "school symbol in a city block",
+   "symbol": "文",
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-88",
+   "pixel_xy": [
+    3738,
+    1246
+   ],
+   "label_text": "御陵",
+   "secondary_label": null,
+   "label_translation": "Imperial mausoleum (Misasagi)",
+   "known_as": "Misasagi Station (Keishin line)",
+   "icon_class": "station",
+   "description": "stop on the electric tramway beside the road, name printed right-to-left",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-89",
+   "pixel_xy": [
+    1690,
+    1249
+   ],
+   "label_text": "??敎?",
+   "secondary_label": null,
+   "label_translation": "religious institution",
+   "known_as": null,
+   "icon_class": "church",
+   "description": "walled compound east of Higashi Hongan-ji",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-90",
+   "pixel_xy": [
+    2543,
+    1252
+   ],
+   "label_text": "清閑寺",
+   "secondary_label": null,
+   "label_translation": "Takio temple",
+   "known_as": null,
+   "icon_class": "temple",
+   "description": "right-to-left horizontal label at hillside temple",
+   "symbol": "卍",
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-91",
+   "pixel_xy": [
+    4630,
+    1252
+   ],
+   "label_text": "木幡",
+   "secondary_label": null,
+   "label_translation": "Kohata",
+   "known_as": "Kohata",
+   "icon_class": "other",
+   "description": "place name beside road and railway",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-92",
+   "pixel_xy": [
+    2010,
+    1254
+   ],
+   "label_text": "本塚",
+   "secondary_label": null,
+   "label_translation": "mound",
+   "known_as": "Mimizuka",
+   "icon_class": "monument",
+   "description": "vertical label beside small mound enclosure",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-93",
+   "pixel_xy": [
+    3449,
+    1260
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "other",
+   "description": "spot height 12.0 beside railway embankment",
+   "symbol": "・",
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-94",
+   "pixel_xy": [
+    1686,
+    1272
+   ],
+   "label_text": "相敎部",
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "building",
+   "description": "labelled compound east of Higashi Hongan-ji",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-95",
+   "pixel_xy": [
+    4963,
+    1274
+   ],
+   "label_text": "追分",
+   "secondary_label": null,
+   "label_translation": "Oiwake (road fork)",
+   "known_as": "Oiwake",
+   "icon_class": "other",
+   "description": "place name at road fork",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-96",
+   "pixel_xy": [
+    2774,
+    1278
+   ],
+   "label_text": "高倉天皇陵",
+   "secondary_label": null,
+   "label_translation": "Mausoleum of Emperor Takakura",
+   "known_as": "Takakura-tennō-ryō",
+   "icon_class": "tomb",
+   "description": "imperial mausoleum enclosure on hill slope",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-97",
+   "pixel_xy": [
+    1381,
+    1287
+   ],
+   "label_text": "下",
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "other",
+   "description": "large character at left edge",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-98",
+   "pixel_xy": [
+    2128,
+    1297
+   ],
+   "label_text": "博物館",
+   "secondary_label": null,
+   "label_translation": "museum",
+   "known_as": "Kyoto National Museum",
+   "icon_class": "building",
+   "description": "right-to-left label over large museum building",
+   "symbol": "⛩",
+   "confidence": 1.0,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-99",
+   "pixel_xy": [
+    2473,
+    1310
+   ],
+   "label_text": "新?山",
+   "secondary_label": null,
+   "label_translation": "Shin? mountain",
+   "known_as": null,
+   "icon_class": "mountain",
+   "description": "label on wooded hill",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-100",
+   "pixel_xy": [
+    4305,
+    1311
+   ],
+   "label_text": "四ノ宮",
+   "secondary_label": null,
+   "label_translation": "Shinomiya",
+   "known_as": "四ノ宮 (Yamashina)",
+   "icon_class": "other",
+   "description": "name along built-up strip south of highway",
+   "symbol": "⊕",
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-101",
+   "pixel_xy": [
+    1870,
+    1323
+   ],
+   "label_text": "七條大橋",
+   "secondary_label": null,
+   "label_translation": "Shichijō Great Bridge",
+   "known_as": "七条大橋",
+   "icon_class": "bridge",
+   "description": "bridge over river at right edge",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-102",
+   "pixel_xy": [
+    4793,
+    1330
+   ],
+   "label_text": "東",
+   "secondary_label": null,
+   "label_translation": "east",
+   "known_as": null,
+   "icon_class": "other",
+   "description": "single character label near road junction",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-103",
+   "pixel_xy": [
+    2251,
+    1331
+   ],
+   "label_text": "妙法院",
+   "secondary_label": null,
+   "label_translation": "Myōhō-in temple",
+   "known_as": "Myōhō-in",
+   "icon_class": "temple",
+   "description": "right-to-left label at temple compound",
+   "symbol": "卍",
+   "confidence": 1.0,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-104",
+   "pixel_xy": [
+    2832,
+    1331
+   ],
+   "label_text": "谷",
+   "secondary_label": null,
+   "label_translation": "valley",
+   "known_as": null,
+   "icon_class": "other",
+   "description": "valley name on ridge",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-105",
+   "pixel_xy": [
+    2350,
+    1332
+   ],
+   "label_text": "日吉神社",
+   "secondary_label": null,
+   "label_translation": "Hiyoshi",
+   "known_as": null,
+   "icon_class": "shrine",
+   "description": "vertical label beside shrine",
+   "symbol": "⛩",
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-106",
+   "pixel_xy": [
+    2800,
+    1336
+   ],
+   "label_text": "清閑寺",
+   "secondary_label": null,
+   "label_translation": "Seikan-ji temple",
+   "known_as": "Seikan-ji",
+   "icon_class": "temple",
+   "description": "temple compound label on wooded slope",
+   "symbol": "卍",
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-107",
+   "pixel_xy": [
+    4036,
+    1336
+   ],
+   "label_text": "竹鼻",
+   "secondary_label": null,
+   "label_translation": "Takehana",
+   "known_as": null,
+   "icon_class": "other",
+   "description": "name over built-up block at lower left",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-108",
+   "pixel_xy": [
+    1208,
+    1340
+   ],
+   "label_text": "大谷本廟",
+   "secondary_label": null,
+   "label_translation": "Ōtani Mausoleum",
+   "known_as": "大谷本廟",
+   "icon_class": "tomb",
+   "description": "compound label beside temple block",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-109",
+   "pixel_xy": [
+    1226,
+    1344
+   ],
+   "label_text": "西本願寺",
+   "secondary_label": null,
+   "label_translation": "Nishi Hongan-ji Temple",
+   "known_as": "西本願寺",
+   "icon_class": "temple",
+   "description": "large walled temple compound with halls",
+   "symbol": "卍",
+   "confidence": 1.0,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-110",
+   "pixel_xy": [
+    2832,
+    1351
+   ],
+   "label_text": "?橋",
+   "secondary_label": null,
+   "label_translation": "? bridge",
+   "known_as": null,
+   "icon_class": "bridge",
+   "description": "label near road crossing on ridge path",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-111",
+   "pixel_xy": [
+    5520,
+    1353
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "mountain",
+   "description": "triangulation point, height 330.3 m",
+   "symbol": "△",
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-112",
+   "pixel_xy": [
+    2346,
+    1376
+   ],
+   "label_text": "址",
+   "secondary_label": null,
+   "label_translation": "site/ruins",
+   "known_as": null,
+   "icon_class": "ruins",
+   "description": "site marker label",
+   "symbol": "∴",
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-113",
+   "pixel_xy": [
+    3575,
+    1389
+   ],
+   "label_text": "奥子",
+   "secondary_label": null,
+   "label_translation": "Okugo (partial)",
+   "known_as": null,
+   "icon_class": "other",
+   "description": "vertical name at right edge",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-114",
+   "pixel_xy": [
+    2646,
+    1402
+   ],
+   "label_text": "阿彌陀峯",
+   "secondary_label": null,
+   "label_translation": "Amida Peak",
+   "known_as": "Amidagamine",
+   "icon_class": "mountain",
+   "description": "peak name with height 193.0",
+   "symbol": "△",
+   "confidence": 1.0,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-115",
+   "pixel_xy": [
+    1396,
+    1409
+   ],
+   "label_text": "京",
+   "secondary_label": null,
+   "label_translation": "Kyō (Kyōto Station)",
+   "known_as": "京都駅",
+   "icon_class": "other",
+   "description": "large railway station yard with platforms",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-116",
+   "pixel_xy": [
+    2652,
+    1434
+   ],
+   "label_text": "公?墓",
+   "secondary_label": null,
+   "label_translation": "public cemetery",
+   "known_as": null,
+   "icon_class": "cemetery",
+   "description": "cemetery symbol with label on slope",
+   "symbol": "⊥",
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-117",
+   "pixel_xy": [
+    2694,
+    1436
+   ],
+   "label_text": "公園",
+   "secondary_label": null,
+   "label_translation": "park",
+   "known_as": null,
+   "icon_class": "park",
+   "description": "park label on hillside",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-118",
+   "pixel_xy": [
+    3213,
+    1442
+   ],
+   "label_text": "北花山",
+   "secondary_label": null,
+   "label_translation": "Kita-Kazan",
+   "known_as": "Kita-Kazan, Yamashina",
+   "icon_class": "other",
+   "description": "horizontal right-to-left settlement name",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-119",
+   "pixel_xy": [
+    2073,
+    1454
+   ],
+   "label_text": "皇室",
+   "secondary_label": null,
+   "label_translation": "imperial household",
+   "known_as": null,
+   "icon_class": "temple",
+   "description": "label beside walled compound west of museum",
+   "symbol": "卍",
+   "confidence": 1.0,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-120",
+   "pixel_xy": [
+    1496,
+    1456
+   ],
+   "label_text": "?路",
+   "secondary_label": null,
+   "label_translation": "? road",
+   "known_as": null,
+   "icon_class": "other",
+   "description": "street name in city blocks",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-121",
+   "pixel_xy": [
+    1620,
+    1456
+   ],
+   "label_text": "小?",
+   "secondary_label": null,
+   "label_translation": "Ko?",
+   "known_as": null,
+   "icon_class": "other",
+   "description": "street name fragment",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-122",
+   "pixel_xy": [
+    1849,
+    1456
+   ],
+   "label_text": "塩小路橋",
+   "secondary_label": null,
+   "label_translation": "Shiokōji Bridge",
+   "known_as": null,
+   "icon_class": "other",
+   "description": "bridge label at right margin",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-123",
+   "pixel_xy": [
+    2128,
+    1461
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "shrine",
+   "description": "shrine symbol near the mausoleum",
+   "symbol": "⛩",
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-124",
+   "pixel_xy": [
+    2826,
+    1462
+   ],
+   "label_text": "???",
+   "secondary_label": null,
+   "label_translation": "Mt. Ichijō",
+   "known_as": null,
+   "icon_class": "mountain",
+   "description": "vertical mountain name on ridge",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-125",
+   "pixel_xy": [
+    2188,
+    1469
+   ],
+   "label_text": "後白河天皇陵",
+   "secondary_label": null,
+   "label_translation": "Emperor Go-Shirakawa hall",
+   "known_as": "Hōjū-ji / Go-Shirakawa mausoleum",
+   "icon_class": "tomb",
+   "description": "right-to-left label with imperial mausoleum enclosure",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-126",
+   "pixel_xy": [
+    4567,
+    1472
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "tomb",
+   "description": "oval walled enclosure, imperial tomb symbol in fields",
+   "symbol": "⛩",
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-127",
+   "pixel_xy": [
+    4146,
+    1486
+   ],
+   "label_text": "山科",
+   "secondary_label": null,
+   "label_translation": "Yamashina",
+   "known_as": "Yamashina",
+   "icon_class": "other",
+   "description": "large spaced area name across fields",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-128",
+   "pixel_xy": [
+    4664,
+    1496
+   ],
+   "label_text": "??",
+   "secondary_label": null,
+   "label_translation": "Kitano",
+   "known_as": null,
+   "icon_class": "other",
+   "description": "vertical place name at hamlet",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-129",
+   "pixel_xy": [
+    1820,
+    1514
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": "Kamo River",
+   "icon_class": "river",
+   "description": "wide river channel running north-south at left",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-130",
+   "pixel_xy": [
+    2000,
+    1514
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "other",
+   "description": "spot height 61.5",
+   "symbol": "·",
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-131",
+   "pixel_xy": [
+    1547,
+    1524
+   ],
+   "label_text": "きやうと",
+   "secondary_label": null,
+   "label_translation": "Kyōto (kana reading)",
+   "known_as": "京都駅",
+   "icon_class": "station",
+   "description": "kana reading beside Kyōto station",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-132",
+   "pixel_xy": [
+    1316,
+    1526
+   ],
+   "label_text": "?島",
+   "secondary_label": null,
+   "label_translation": "?jima",
+   "known_as": null,
+   "icon_class": "other",
+   "description": "name at left edge",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-133",
+   "pixel_xy": [
+    3286,
+    1538
+   ],
+   "label_text": "遍照墓",
+   "secondary_label": null,
+   "label_translation": "tomb",
+   "known_as": null,
+   "icon_class": "tomb",
+   "description": "small enclosure with label among fields",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-134",
+   "pixel_xy": [
+    2271,
+    1576
+   ],
+   "label_text": "今熊野",
+   "secondary_label": null,
+   "label_translation": "Imakumano",
+   "known_as": "Imakumano",
+   "icon_class": "other",
+   "description": "right-to-left name in built-up area",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-135",
+   "pixel_xy": [
+    2806,
+    1580
+   ],
+   "label_text": "小?場",
+   "secondary_label": null,
+   "label_translation": "small ground",
+   "known_as": null,
+   "icon_class": "other",
+   "description": "small cleared site label on hillside",
+   "symbol": "卍",
+   "confidence": 1.0,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-136",
+   "pixel_xy": [
+    4835,
+    1584
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "building",
+   "description": "cluster of buildings along village street",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-137",
+   "pixel_xy": [
+    4348,
+    1590
+   ],
+   "label_text": "音羽",
+   "secondary_label": null,
+   "label_translation": "Otowa",
+   "known_as": "Otowa",
+   "icon_class": "other",
+   "description": "vertical place name at left edge",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-138",
+   "pixel_xy": [
+    1315,
+    1606
+   ],
+   "label_text": "??橋",
+   "secondary_label": null,
+   "label_translation": "?? Bridge",
+   "known_as": null,
+   "icon_class": "bridge",
+   "description": "bridge over railway/canal",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-139",
+   "pixel_xy": [
+    2122,
+    1608
+   ],
+   "label_text": "大谷中學",
+   "secondary_label": null,
+   "label_translation": "Ōtani middle school",
+   "known_as": "Ōtani Middle School",
+   "icon_class": "school",
+   "description": "vertical label with school buildings",
+   "symbol": "文",
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-140",
+   "pixel_xy": [
+    5676,
+    1614
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "other",
+   "description": "spot height 496 m on ridge path",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-141",
+   "pixel_xy": [
+    3743,
+    1621
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "shrine",
+   "description": "small shrine symbol among buildings",
+   "symbol": "⛩",
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-142",
+   "pixel_xy": [
+    4188,
+    1626
+   ],
+   "label_text": "出下",
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "other",
+   "description": "place name west of Otowa",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-143",
+   "pixel_xy": [
+    5437,
+    1633
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "mountain",
+   "description": "triangulation point, height 421.3 m",
+   "symbol": "△",
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-144",
+   "pixel_xy": [
+    6016,
+    1637
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "mountain",
+   "description": "triangulation point, height 451.5 m",
+   "symbol": "△",
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-145",
+   "pixel_xy": [
+    4726,
+    1644
+   ],
+   "label_text": "羽",
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "other",
+   "description": "single character of a place name at right",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-146",
+   "pixel_xy": [
+    4663,
+    1657
+   ],
+   "label_text": "音羽川",
+   "secondary_label": null,
+   "label_translation": "Otowa River",
+   "known_as": "Otowa-gawa",
+   "icon_class": "river",
+   "description": "spaced river name along watercourse",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-147",
+   "pixel_xy": [
+    2310,
+    1661
+   ],
+   "label_text": "神社",
+   "secondary_label": null,
+   "label_translation": "shrine",
+   "known_as": null,
+   "icon_class": "shrine",
+   "description": "shrine symbol with label at edge of town",
+   "symbol": "⛩",
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-148",
+   "pixel_xy": [
+    3477,
+    1664
+   ],
+   "label_text": "東",
+   "secondary_label": null,
+   "label_translation": "east",
+   "known_as": null,
+   "icon_class": "other",
+   "description": "large vertical place name",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-149",
+   "pixel_xy": [
+    2350,
+    1674
+   ],
+   "label_text": "鳥?",
+   "secondary_label": null,
+   "label_translation": "Tori?",
+   "known_as": null,
+   "icon_class": "other",
+   "description": "small label beside road",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-150",
+   "pixel_xy": [
+    2822,
+    1684
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "mountain",
+   "description": "spot height 188.2 m on ridge",
+   "symbol": "・",
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-151",
+   "pixel_xy": [
+    1388,
+    1686
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "factory",
+   "description": "factory symbol in city block",
+   "symbol": "☼",
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-152",
+   "pixel_xy": [
+    1200,
+    1691
+   ],
+   "label_text": "西九條",
+   "secondary_label": null,
+   "label_translation": "Nishi-Kujō",
+   "known_as": null,
+   "icon_class": "other",
+   "description": "vertical place name in built-up area",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-153",
+   "pixel_xy": [
+    2026,
+    1706
+   ],
+   "label_text": "?橋",
+   "secondary_label": null,
+   "label_translation": "? bridge",
+   "known_as": null,
+   "icon_class": "bridge",
+   "description": "bridge over the canal/river",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-154",
+   "pixel_xy": [
+    2201,
+    1706
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "temple",
+   "description": "temple symbol east of the railway",
+   "symbol": "卍",
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-155",
+   "pixel_xy": [
+    3219,
+    1714
+   ],
+   "label_text": "上花山",
+   "secondary_label": null,
+   "label_translation": "Kami-Kazan",
+   "known_as": null,
+   "icon_class": "other",
+   "description": "vertical settlement name along stream",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-156",
+   "pixel_xy": [
+    3404,
+    1716
+   ],
+   "label_text": "安祥寺",
+   "secondary_label": null,
+   "label_translation": "Anshō-ji temple",
+   "known_as": "Anshō-ji",
+   "icon_class": "temple",
+   "description": "temple name in vertical column among fields",
+   "symbol": "卍",
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-157",
+   "pixel_xy": [
+    3471,
+    1739
+   ],
+   "label_text": "東山",
+   "secondary_label": null,
+   "label_translation": "Eastern Mountains",
+   "known_as": "Higashiyama",
+   "icon_class": "mountain",
+   "description": "widely spaced vertical range name along left edge",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-158",
+   "pixel_xy": [
+    1318,
+    1743
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "factory",
+   "description": "factory symbol at left edge",
+   "symbol": "☼",
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-159",
+   "pixel_xy": [
+    2378,
+    1743
+   ],
+   "label_text": "陵",
+   "secondary_label": null,
+   "label_translation": "imperial tomb",
+   "known_as": null,
+   "icon_class": "tomb",
+   "description": "vertical label at enclosed mausoleum on hill",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-160",
+   "pixel_xy": [
+    1462,
+    1772
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "factory",
+   "description": "factory symbol in blocks",
+   "symbol": "☼",
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-161",
+   "pixel_xy": [
+    1544,
+    1776
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "factory",
+   "description": "factory symbol west of the river",
+   "symbol": "☼",
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-162",
+   "pixel_xy": [
+    1758,
+    1791
+   ],
+   "label_text": "?川",
+   "secondary_label": null,
+   "label_translation": "? River",
+   "known_as": "鴨川",
+   "icon_class": "river",
+   "description": "river channel at right edge",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-163",
+   "pixel_xy": [
+    1871,
+    1796
+   ],
+   "label_text": "東山橋",
+   "secondary_label": null,
+   "label_translation": "Higashiyama Bridge",
+   "known_as": null,
+   "icon_class": "bridge",
+   "description": "bridge over the river on the west edge",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-164",
+   "pixel_xy": [
+    1660,
+    1798
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "temple",
+   "description": "temple symbol near the river bank",
+   "symbol": "卍",
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-165",
+   "pixel_xy": [
+    2238,
+    1801
+   ],
+   "label_text": "東?田",
+   "secondary_label": null,
+   "label_translation": "Higashi-Hayashida",
+   "known_as": null,
+   "icon_class": "other",
+   "description": "right-to-left name in village",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-166",
+   "pixel_xy": [
+    3472,
+    1804
+   ],
+   "label_text": "山川",
+   "secondary_label": null,
+   "label_translation": "Yamakawa",
+   "known_as": null,
+   "icon_class": "other",
+   "description": "vertical names at lower right",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-167",
+   "pixel_xy": [
+    1305,
+    1809
+   ],
+   "label_text": "?王門",
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "other",
+   "description": "name printed over dense built-up block",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-168",
+   "pixel_xy": [
+    2797,
+    1829
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "mountain",
+   "description": "spot height 123.0 m at bottom edge",
+   "symbol": "・",
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-169",
+   "pixel_xy": [
+    1658,
+    1833
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "factory",
+   "description": "factory symbol among blocks",
+   "symbol": "☼",
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-170",
+   "pixel_xy": [
+    3352,
+    1840
+   ],
+   "label_text": "川田",
+   "secondary_label": null,
+   "label_translation": "Tado",
+   "known_as": null,
+   "icon_class": "other",
+   "description": "vertical name near bottom edge",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-171",
+   "pixel_xy": [
+    2485,
+    1841
+   ],
+   "label_text": "後堀河天皇陵",
+   "secondary_label": null,
+   "label_translation": "Emperor Go-Horikawa",
+   "known_as": "Go-Horikawa mausoleum",
+   "icon_class": "tomb",
+   "description": "vertical imperial mausoleum label on hillside",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-172",
+   "pixel_xy": [
+    4812,
+    1843
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "mountain",
+   "description": "triangulation point △ with height 112.9 near left edge",
+   "symbol": "△",
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-173",
+   "pixel_xy": [
+    1313,
+    1888
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "mountain",
+   "description": "triangulation/height point marker in built-up area",
+   "symbol": "△",
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-174",
+   "pixel_xy": [
+    1930,
+    1891
+   ],
+   "label_text": "御所内",
+   "secondary_label": null,
+   "label_translation": "Goshonouchi",
+   "known_as": null,
+   "icon_class": "other",
+   "description": "vertical name east of the river",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-175",
+   "pixel_xy": [
+    4351,
+    1901
+   ],
+   "label_text": "大塚",
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "other",
+   "description": "place name in cultivated valley at left edge",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-176",
+   "pixel_xy": [
+    4058,
+    1902
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "mountain",
+   "description": "triangulation point marked △51.0 in open fields",
+   "symbol": "△",
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-177",
+   "pixel_xy": [
+    1654,
+    1926
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "school",
+   "description": "school symbol in block",
+   "symbol": "文",
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-178",
+   "pixel_xy": [
+    3968,
+    1926
+   ],
+   "label_text": "東野",
+   "secondary_label": null,
+   "label_translation": "Higashino",
+   "known_as": "Higashino, Yamashina",
+   "icon_class": "other",
+   "description": "place name at left over built-up area",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-179",
+   "pixel_xy": [
+    4101,
+    1926
+   ],
+   "label_text": "拓殖",
+   "secondary_label": null,
+   "label_translation": "colonization",
+   "known_as": null,
+   "icon_class": "other",
+   "description": "name beside institutional compound",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-180",
+   "pixel_xy": [
+    1653,
+    1939
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "factory",
+   "description": "factory symbol east of Higashi-Kujō",
+   "symbol": "☼",
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-181",
+   "pixel_xy": [
+    1564,
+    1946
+   ],
+   "label_text": "東九條",
+   "secondary_label": null,
+   "label_translation": "Higashi-Kujō",
+   "known_as": "Higashikujō",
+   "icon_class": "other",
+   "description": "large spaced vertical area name",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-182",
+   "pixel_xy": [
+    2526,
+    1954
+   ],
+   "label_text": "泉涌寺",
+   "secondary_label": null,
+   "label_translation": "Sennyū-ji Temple",
+   "known_as": "泉涌寺",
+   "icon_class": "temple",
+   "description": "large temple compound with several halls in a valley",
+   "symbol": "卍",
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-183",
+   "pixel_xy": [
+    2589,
+    1961
+   ],
+   "label_text": "英照皇太后陵",
+   "secondary_label": null,
+   "label_translation": "Mausoleum of Empress Dowager Eishō",
+   "known_as": null,
+   "icon_class": "tomb",
+   "description": "mausoleum enclosure east of Sennyūji",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-184",
+   "pixel_xy": [
+    3282,
+    1966
+   ],
+   "label_text": "??稻荷",
+   "secondary_label": null,
+   "label_translation": "Kazan Inari (shrine)",
+   "known_as": "花山稲荷神社",
+   "icon_class": "shrine",
+   "description": "vertical shrine label beside buildings on hillside path",
+   "symbol": "⛩",
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-185",
+   "pixel_xy": [
+    6136,
+    1986
+   ],
+   "label_text": "??",
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "other",
+   "description": "small dark symbol with illegible two-character label on a ridge slope",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-186",
+   "pixel_xy": [
+    2140,
+    1994
+   ],
+   "label_text": "通天橋",
+   "secondary_label": null,
+   "label_translation": "Tsūten Bridge",
+   "known_as": "東福寺通天橋",
+   "icon_class": "bridge",
+   "description": "covered bridge in the temple ravine",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-187",
+   "pixel_xy": [
+    5578,
+    2014
+   ],
+   "label_text": "音羽山",
+   "secondary_label": null,
+   "label_translation": "?? Mountain",
+   "known_as": null,
+   "icon_class": "mountain",
+   "description": "mountain name printed right-to-left across the ridge above a triangulation point",
+   "symbol": "△",
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-188",
+   "pixel_xy": [
+    2198,
+    2020
+   ],
+   "label_text": "東福寺",
+   "secondary_label": null,
+   "label_translation": "Tōfuku-ji Temple",
+   "known_as": "東福寺",
+   "icon_class": "temple",
+   "description": "large temple compound with many halls and sub-temples",
+   "symbol": "卍",
+   "confidence": 1.0,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-189",
+   "pixel_xy": [
+    2483,
+    2020
+   ],
+   "label_text": "月?陵",
+   "secondary_label": null,
+   "label_translation": "? mausoleum",
+   "known_as": "月輪陵",
+   "icon_class": "tomb",
+   "description": "enclosed mausoleum ground beside the temple",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-190",
+   "pixel_xy": [
+    5153,
+    2054
+   ],
+   "label_text": "?岩",
+   "secondary_label": null,
+   "label_translation": "? rock",
+   "known_as": null,
+   "icon_class": "other",
+   "description": "rock-name label on steep rocky slope",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-191",
+   "pixel_xy": [
+    1641,
+    2061
+   ],
+   "label_text": "札辻",
+   "secondary_label": null,
+   "label_translation": "Fudanotsuji",
+   "known_as": null,
+   "icon_class": "other",
+   "description": "vertical name at a crossroads",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-192",
+   "pixel_xy": [
+    4082,
+    2070
+   ],
+   "label_text": "刑務所",
+   "secondary_label": null,
+   "label_translation": "prison",
+   "known_as": "Kyoto Prison (Yamashina)",
+   "icon_class": "government",
+   "description": "large hatched walled rectangular compound with buildings, label printed vertically to its right at about (655,350)",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-193",
+   "pixel_xy": [
+    4182,
+    2070
+   ],
+   "label_text": "ゴルフ場",
+   "secondary_label": null,
+   "label_translation": "golf links",
+   "known_as": null,
+   "icon_class": "park",
+   "description": "vertical label over open grassy ground east of the prison",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-194",
+   "pixel_xy": [
+    6136,
+    2093
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "mine",
+   "description": "square framed symbol on a hillside, apparently a mine or quarry mark",
+   "symbol": "⚒",
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-195",
+   "pixel_xy": [
+    4286,
+    2125
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "other",
+   "description": "spot height 51.0 on the road/railway corridor",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-196",
+   "pixel_xy": [
+    1450,
+    2139
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "factory",
+   "description": "factory symbol among fields",
+   "symbol": "☼",
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-197",
+   "pixel_xy": [
+    3022,
+    2161
+   ],
+   "label_text": "?池",
+   "secondary_label": null,
+   "label_translation": "? pond",
+   "known_as": null,
+   "icon_class": "pond",
+   "description": "small pond with label near settlement",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-198",
+   "pixel_xy": [
+    3712,
+    2170
+   ],
+   "label_text": "???",
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "other",
+   "description": "spot height marker near the road junction",
+   "symbol": "+",
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-199",
+   "pixel_xy": [
+    1566,
+    2176
+   ],
+   "label_text": "石田",
+   "secondary_label": null,
+   "label_translation": "Ishida",
+   "known_as": null,
+   "icon_class": "other",
+   "description": "vertical name over fields and houses",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-200",
+   "pixel_xy": [
+    1692,
+    2179
+   ],
+   "label_text": "柳?",
+   "secondary_label": null,
+   "label_translation": "Yanagi?",
+   "known_as": null,
+   "icon_class": "other",
+   "description": "vertical name near the river bank",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-201",
+   "pixel_xy": [
+    1849,
+    2183
+   ],
+   "label_text": "高松",
+   "secondary_label": null,
+   "label_translation": "Takamatsu",
+   "known_as": null,
+   "icon_class": "other",
+   "description": "vertical name beside the river",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-202",
+   "pixel_xy": [
+    1356,
+    2186
+   ],
+   "label_text": "?通",
+   "secondary_label": null,
+   "label_translation": "? street",
+   "known_as": null,
+   "icon_class": "other",
+   "description": "street name at left edge",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-203",
+   "pixel_xy": [
+    2210,
+    2186
+   ],
+   "label_text": "?南殿",
+   "secondary_label": null,
+   "label_translation": "? southern hall",
+   "known_as": null,
+   "icon_class": "other",
+   "description": "vertical name at right edge",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-204",
+   "pixel_xy": [
+    2277,
+    2192
+   ],
+   "label_text": "仲恭天皇陵",
+   "secondary_label": null,
+   "label_translation": "Mausoleum of Emperor Chūkyō",
+   "known_as": "九條陵",
+   "icon_class": "tomb",
+   "description": "mausoleum enclosure on a spur, benchmark 81.5 nearby",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-205",
+   "pixel_xy": [
+    4928,
+    2194
+   ],
+   "label_text": "?音?",
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "mountain",
+   "description": "mountain name beside elevation point 408 m on ridge",
+   "symbol": "△",
+   "confidence": 1.0,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-206",
+   "pixel_xy": [
+    2254,
+    2195
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "mountain",
+   "description": "spot height 81.5 m on hill",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-207",
+   "pixel_xy": [
+    3544,
+    2235
+   ],
+   "label_text": "醍醐野",
+   "secondary_label": null,
+   "label_translation": "Daigo field",
+   "known_as": "Daigo, Kyoto",
+   "icon_class": "other",
+   "description": "vertically printed area name among fields",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-208",
+   "pixel_xy": [
+    3132,
+    2241
+   ],
+   "label_text": "西野山",
+   "secondary_label": null,
+   "label_translation": "Nishinoyama",
+   "known_as": null,
+   "icon_class": "other",
+   "description": "vertical spaced name at right edge over settlement",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-209",
+   "pixel_xy": [
+    3926,
+    2253
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "other",
+   "description": "spot height 38.7 in open fields",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-210",
+   "pixel_xy": [
+    2091,
+    2271
+   ],
+   "label_text": "福?",
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "other",
+   "description": "name printed vertically over built-up area by the railway",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-211",
+   "pixel_xy": [
+    1281,
+    2275
+   ],
+   "label_text": "屠畜場",
+   "secondary_label": null,
+   "label_translation": "slaughterhouse",
+   "known_as": null,
+   "icon_class": "factory",
+   "description": "label beside a walled compound of long sheds west of the fields, printed right-to-left",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-212",
+   "pixel_xy": [
+    3642,
+    2288
+   ],
+   "label_text": "田村麻呂墓",
+   "secondary_label": null,
+   "label_translation": "Tamuramaro's tomb",
+   "known_as": "Tomb of Sakanoue no Tamuramaro, Kurisuno",
+   "icon_class": "tomb",
+   "description": "vertical label beside a small fenced mound enclosure on the hillside",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-213",
+   "pixel_xy": [
+    4276,
+    2296
+   ],
+   "label_text": "大",
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "other",
+   "description": "place name cut by bottom edge",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-214",
+   "pixel_xy": [
+    5899,
+    2298
+   ],
+   "label_text": "471.?",
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "mountain",
+   "description": "spot height on a spur east of the main ridge",
+   "symbol": "·",
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-215",
+   "pixel_xy": [
+    3652,
+    2310
+   ],
+   "label_text": "見麻田",
+   "secondary_label": null,
+   "label_translation": "Mioda",
+   "known_as": null,
+   "icon_class": "other",
+   "description": "name beside a cluster of buildings",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-216",
+   "pixel_xy": [
+    4573,
+    2328
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "mountain",
+   "description": "spot height marked on ridge about 330 m",
+   "symbol": "·",
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-217",
+   "pixel_xy": [
+    6238,
+    2338
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "building",
+   "description": "solid black rectangular compound symbol in the uplands",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-218",
+   "pixel_xy": [
+    1697,
+    2340
+   ],
+   "label_text": "???",
+   "secondary_label": null,
+   "label_translation": "iron-built bridge",
+   "known_as": null,
+   "icon_class": "bridge",
+   "description": "bridge carrying the road over the river channel, label printed right-to-left",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-219",
+   "pixel_xy": [
+    5672,
+    2375
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "mountain",
+   "description": "triangulation point 464 m near right edge",
+   "symbol": "△",
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-220",
+   "pixel_xy": [
+    3651,
+    2390
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "building",
+   "description": "dark walled compound with buildings beside road",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-221",
+   "pixel_xy": [
+    3054,
+    2405
+   ],
+   "label_text": "大石良雄宅跡",
+   "secondary_label": null,
+   "label_translation": "Site of Ōishi Yoshio's residence",
+   "known_as": "大石良雄隠棲地 (Yamashina)",
+   "icon_class": "ruins",
+   "description": "historic site label, horizontal right-to-left, beside a small compound",
+   "symbol": "∴",
+   "confidence": 1.0,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-222",
+   "pixel_xy": [
+    6275,
+    2405
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "mountain",
+   "description": "spot height 363.0 m on a wooded spur",
+   "symbol": ".",
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-223",
+   "pixel_xy": [
+    5328,
+    2410
+   ],
+   "label_text": "???",
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "other",
+   "description": "small symbol with vertical name beside a valley head on the western slope",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-224",
+   "pixel_xy": [
+    2163,
+    2415
+   ],
+   "label_text": "土開",
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "other",
+   "description": "name beside the path climbing into the hills",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-225",
+   "pixel_xy": [
+    2036,
+    2422
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "mountain",
+   "description": "spot height 32.27 with benchmark symbol",
+   "symbol": "△",
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-226",
+   "pixel_xy": [
+    3830,
+    2426
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "building",
+   "description": "small isolated black building symbol in fields",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-227",
+   "pixel_xy": [
+    5012,
+    2466
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "mountain",
+   "description": "summit triangulation point 468.7 m",
+   "symbol": "△",
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-228",
+   "pixel_xy": [
+    4744,
+    2472
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "other",
+   "description": "small marked site symbol on forested slope",
+   "symbol": "卍",
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-229",
+   "pixel_xy": [
+    2042,
+    2486
+   ],
+   "label_text": "稻荷",
+   "secondary_label": null,
+   "label_translation": "Inari",
+   "known_as": "稲荷駅",
+   "icon_class": "station",
+   "description": "station buildings along the railway line",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-230",
+   "pixel_xy": [
+    2626,
+    2520
+   ],
+   "label_text": "稻荷山",
+   "secondary_label": null,
+   "label_translation": "Mount Inari",
+   "known_as": "稲荷山",
+   "icon_class": "mountain",
+   "description": "summit with triangulation point, height 233.x m",
+   "symbol": "△",
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-231",
+   "pixel_xy": [
+    2168,
+    2542
+   ],
+   "label_text": "稻荷神社",
+   "secondary_label": null,
+   "label_translation": "Inari Shrine",
+   "known_as": "伏見稲荷大社",
+   "icon_class": "shrine",
+   "description": "large shrine compound with torii at the hill foot",
+   "symbol": "⛩",
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-232",
+   "pixel_xy": [
+    1718,
+    2572
+   ],
+   "label_text": "鴨川",
+   "secondary_label": null,
+   "label_translation": "Kamo River",
+   "known_as": "鴨川 (Kamo River)",
+   "icon_class": "river",
+   "description": "name printed vertically along the broad embanked river running down the right side",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-233",
+   "pixel_xy": [
+    1517,
+    2574
+   ],
+   "label_text": "槇島",
+   "secondary_label": null,
+   "label_translation": "Makishima",
+   "known_as": null,
+   "icon_class": "other",
+   "description": "settlement name west of river",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-234",
+   "pixel_xy": [
+    3598,
+    2585
+   ],
+   "label_text": "安祥寺川",
+   "secondary_label": null,
+   "label_translation": "Anshōji River",
+   "known_as": "Anshōji-gawa",
+   "icon_class": "river",
+   "description": "widely spaced name printed along a stream running down the lower-left valley",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-235",
+   "pixel_xy": [
+    3679,
+    2618
+   ],
+   "label_text": "????",
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "other",
+   "description": "partly cut vertical label at top edge",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-236",
+   "pixel_xy": [
+    4188,
+    2624
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "pond",
+   "description": "small unnamed pond in a hollow among contours",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-237",
+   "pixel_xy": [
+    1959,
+    2630
+   ],
+   "label_text": "京",
+   "secondary_label": null,
+   "label_translation": "capital",
+   "known_as": null,
+   "icon_class": "other",
+   "description": "character of vertical name along rail line",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-238",
+   "pixel_xy": [
+    4382,
+    2644
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "pond",
+   "description": "small round unnamed pond on the hill slope",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-239",
+   "pixel_xy": [
+    2310,
+    2672
+   ],
+   "label_text": "七面山",
+   "secondary_label": null,
+   "label_translation": "Mount Shichimen",
+   "known_as": null,
+   "icon_class": "mountain",
+   "description": "hill with spot height 101.8",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-240",
+   "pixel_xy": [
+    6266,
+    2690
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "building",
+   "description": "small square building symbol beside a mountain path",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-241",
+   "pixel_xy": [
+    2842,
+    2712
+   ],
+   "label_text": "巾",
+   "secondary_label": null,
+   "label_translation": "(fragment)",
+   "known_as": null,
+   "icon_class": "other",
+   "description": "large widely-spaced character of an area name on wooded ridge",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-242",
+   "pixel_xy": [
+    5800,
+    2715
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "mountain",
+   "description": "spot height 532.9 m on a ridge top",
+   "symbol": ".",
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-243",
+   "pixel_xy": [
+    2138,
+    2728
+   ],
+   "label_text": "極樂寺",
+   "secondary_label": null,
+   "label_translation": "Gokuraku-ji temple",
+   "known_as": null,
+   "icon_class": "temple",
+   "description": "temple compound at foot of hills",
+   "symbol": "卍",
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-244",
+   "pixel_xy": [
+    2418,
+    2736
+   ],
+   "label_text": "極樂寺",
+   "secondary_label": null,
+   "label_translation": "Gokuraku-ji Temple",
+   "known_as": null,
+   "icon_class": "temple",
+   "description": "temple at the bottom edge of the crop",
+   "symbol": "卍",
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-245",
+   "pixel_xy": [
+    1574,
+    2740
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "mountain",
+   "description": "spot height 20.5 m",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-246",
+   "pixel_xy": [
+    3075,
+    2760
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "mountain",
+   "description": "spot height 183.2 m on hill top",
+   "symbol": ".",
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-247",
+   "pixel_xy": [
+    2275,
+    2766
+   ],
+   "label_text": "寶塔寺",
+   "secondary_label": null,
+   "label_translation": "Hōtō-ji temple",
+   "known_as": "宝塔寺",
+   "icon_class": "temple",
+   "description": "temple compound on hillside",
+   "symbol": "卍",
+   "confidence": 1.0,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-248",
+   "pixel_xy": [
+    1536,
+    2777
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "factory",
+   "description": "factory symbol among buildings north of the tramway",
+   "symbol": "☼",
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-249",
+   "pixel_xy": [
+    3454,
+    2785
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "mountain",
+   "description": "spot height 72.0 on hill summit",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-250",
+   "pixel_xy": [
+    4356,
+    2788
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "pond",
+   "description": "small pond beside a track",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-251",
+   "pixel_xy": [
+    4004,
+    2818
+   ],
+   "label_text": "小野",
+   "secondary_label": null,
+   "label_translation": "Ono",
+   "known_as": "Ono, Yamashina",
+   "icon_class": "other",
+   "description": "vertical place name over scattered buildings and ponds",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-252",
+   "pixel_xy": [
+    2009,
+    2832
+   ],
+   "label_text": "琵琶湖疏水",
+   "secondary_label": null,
+   "label_translation": "Lake Biwa Canal",
+   "known_as": "琵琶湖疏水",
+   "icon_class": "river",
+   "description": "canal running north-south through the town",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-253",
+   "pixel_xy": [
+    6550,
+    2851
+   ],
+   "label_text": "瀬田",
+   "secondary_label": null,
+   "label_translation": "Seta",
+   "known_as": "Seta, Ōtsu",
+   "icon_class": "other",
+   "description": "large area name printed vertically in the right map margin strip",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-254",
+   "pixel_xy": [
+    2063,
+    2872
+   ],
+   "label_text": "直違橋",
+   "secondary_label": null,
+   "label_translation": "Sujikai-bashi bridge",
+   "known_as": "直違橋",
+   "icon_class": "bridge",
+   "description": "bridge over the canal on the main street",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-255",
+   "pixel_xy": [
+    3609,
+    2872
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "temple",
+   "description": "temple symbol in built-up area",
+   "symbol": "卍",
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-256",
+   "pixel_xy": [
+    2266,
+    2882
+   ],
+   "label_text": "深草北陵",
+   "secondary_label": null,
+   "label_translation": "Fukakusa North Imperial Mausoleum",
+   "known_as": "深草北陵",
+   "icon_class": "other",
+   "description": "walled mausoleum enclosure at hill foot",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-257",
+   "pixel_xy": [
+    2752,
+    2882
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "pond",
+   "description": "small dark elongated pond in valley",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-258",
+   "pixel_xy": [
+    4880,
+    2897
+   ],
+   "label_text": "高塚山",
+   "secondary_label": null,
+   "label_translation": "Takatsuka Mountain",
+   "known_as": "高塚山 (Kyoto)",
+   "icon_class": "mountain",
+   "description": "summit name beside triangulation point 485.1 m",
+   "symbol": "△",
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-259",
+   "pixel_xy": [
+    2259,
+    2915
+   ],
+   "label_text": "坊",
+   "secondary_label": null,
+   "label_translation": "priest's lodging",
+   "known_as": null,
+   "icon_class": "temple",
+   "description": "label among buildings",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-260",
+   "pixel_xy": [
+    3700,
+    2924
+   ],
+   "label_text": "勸修寺",
+   "secondary_label": null,
+   "label_translation": "Kanshū-ji temple",
+   "known_as": "Kanshūji",
+   "icon_class": "temple",
+   "description": "large temple compound with buildings and pond, vertical label",
+   "symbol": "卍",
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-261",
+   "pixel_xy": [
+    2638,
+    2932
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "pond",
+   "description": "small closed pond outline on upland",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-262",
+   "pixel_xy": [
+    3987,
+    2940
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "building",
+   "description": "large walled compound with buildings at right edge",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-263",
+   "pixel_xy": [
+    2018,
+    2950
+   ],
+   "label_text": "硫",
+   "secondary_label": null,
+   "label_translation": "sulphur",
+   "known_as": null,
+   "icon_class": "factory",
+   "description": "character of vertical label beside rail",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-264",
+   "pixel_xy": [
+    5735,
+    2950
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "mountain",
+   "description": "spot height 590 m on ridge",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-265",
+   "pixel_xy": [
+    3944,
+    2951
+   ],
+   "label_text": "??",
+   "secondary_label": null,
+   "label_translation": "Nara",
+   "known_as": null,
+   "icon_class": "other",
+   "description": "vertical name beside walled compound",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-266",
+   "pixel_xy": [
+    4040,
+    2956
+   ],
+   "label_text": "隨心院",
+   "secondary_label": null,
+   "label_translation": "Zuishin-in temple",
+   "known_as": "Zuishin-in",
+   "icon_class": "temple",
+   "description": "walled temple compound with several buildings",
+   "symbol": "卍",
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-267",
+   "pixel_xy": [
+    2076,
+    2960
+   ],
+   "label_text": "本",
+   "secondary_label": null,
+   "label_translation": "main",
+   "known_as": null,
+   "icon_class": "other",
+   "description": "character of vertical name in town",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-268",
+   "pixel_xy": [
+    6016,
+    2993
+   ],
+   "label_text": "千頭嶽",
+   "secondary_label": null,
+   "label_translation": "Jūmyō Peak",
+   "known_as": null,
+   "icon_class": "mountain",
+   "description": "spaced mountain name printed across the eastern ridge",
+   "symbol": ".",
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-269",
+   "pixel_xy": [
+    4204,
+    2994
+   ],
+   "label_text": "醍醐天皇陵",
+   "secondary_label": null,
+   "label_translation": "Mausoleum of Emperor Daigo",
+   "known_as": "Daigo Tennō-ryō",
+   "icon_class": "tomb",
+   "description": "imperial mausoleum enclosure on hillside, horizontal right-to-left label",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-270",
+   "pixel_xy": [
+    3120,
+    3005
+   ],
+   "label_text": "野",
+   "secondary_label": null,
+   "label_translation": "field",
+   "known_as": null,
+   "icon_class": "other",
+   "description": "isolated character of a place name above roadside hamlet",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-271",
+   "pixel_xy": [
+    5840,
+    3006
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "mountain",
+   "description": "triangulation point 602.0 m",
+   "symbol": "△",
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-272",
+   "pixel_xy": [
+    2700,
+    3012
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "pond",
+   "description": "elongated pond in valley floor",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-273",
+   "pixel_xy": [
+    1812,
+    3034
+   ],
+   "label_text": "鴨?午砲台",
+   "secondary_label": null,
+   "label_translation": "Kamo (?) noon-gun battery",
+   "known_as": null,
+   "icon_class": "military",
+   "description": "vertical label beside walled enclosure east of the railway",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-274",
+   "pixel_xy": [
+    5364,
+    3048
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "mountain",
+   "description": "triangulation point 619 m",
+   "symbol": "△",
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-275",
+   "pixel_xy": [
+    2018,
+    3054
+   ],
+   "label_text": "水",
+   "secondary_label": null,
+   "label_translation": "water",
+   "known_as": null,
+   "icon_class": "other",
+   "description": "character of vertical label",
+   "symbol": "卍",
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-276",
+   "pixel_xy": [
+    2388,
+    3054
+   ],
+   "label_text": "明治天皇陵",
+   "secondary_label": null,
+   "label_translation": "Emperor ?-mei mausoleum",
+   "known_as": "仁明天皇陵",
+   "icon_class": "tomb",
+   "description": "fenced imperial tomb enclosure in the hills",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-277",
+   "pixel_xy": [
+    1414,
+    3100
+   ],
+   "label_text": "大",
+   "secondary_label": null,
+   "label_translation": "great",
+   "known_as": null,
+   "icon_class": "other",
+   "description": "character of name at bottom left",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-278",
+   "pixel_xy": [
+    1634,
+    3102
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "other",
+   "description": "triangulation point marked △25.1",
+   "symbol": "△",
+   "confidence": 1.0,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-279",
+   "pixel_xy": [
+    3614,
+    3103
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "mountain",
+   "description": "elevation point 112.8 m",
+   "symbol": "△",
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-280",
+   "pixel_xy": [
+    1953,
+    3134
+   ],
+   "label_text": "驛",
+   "secondary_label": null,
+   "label_translation": "station",
+   "known_as": null,
+   "icon_class": "station",
+   "description": "station label beside railway",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-281",
+   "pixel_xy": [
+    2229,
+    3135
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "mountain",
+   "description": "spot height 35.6 m",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-282",
+   "pixel_xy": [
+    2476,
+    3152
+   ],
+   "label_text": "谷口",
+   "secondary_label": null,
+   "label_translation": "valley mouth",
+   "known_as": null,
+   "icon_class": "other",
+   "description": "small settlement at the mouth of a valley",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-283",
+   "pixel_xy": [
+    1227,
+    3154
+   ],
+   "label_text": "西竹田",
+   "secondary_label": null,
+   "label_translation": "Nishi-Takeda",
+   "known_as": null,
+   "icon_class": "other",
+   "description": "place name over built-up village area",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-284",
+   "pixel_xy": [
+    4361,
+    3157
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "mountain",
+   "description": "elevation point 140.5 m",
+   "symbol": "△",
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-285",
+   "pixel_xy": [
+    1416,
+    3174
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "school",
+   "description": "school symbol in open field area",
+   "symbol": "文",
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-286",
+   "pixel_xy": [
+    2651,
+    3176
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "mountain",
+   "description": "spot height 105.8 m",
+   "symbol": ".",
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-287",
+   "pixel_xy": [
+    4258,
+    3193
+   ],
+   "label_text": "朱雀天皇陵",
+   "secondary_label": null,
+   "label_translation": "Mausoleum of Emperor Suzaku",
+   "known_as": "Suzaku Tennō-ryō",
+   "icon_class": "tomb",
+   "description": "imperial mausoleum enclosure, horizontal right-to-left label",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-288",
+   "pixel_xy": [
+    1600,
+    3202
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "temple",
+   "description": "temple symbol in a small walled compound east of the railway",
+   "symbol": "卍",
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-289",
+   "pixel_xy": [
+    3333,
+    3213
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "mountain",
+   "description": "spot height 129.5 m on hill",
+   "symbol": ".",
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-290",
+   "pixel_xy": [
+    3752,
+    3223
+   ],
+   "label_text": "山科川",
+   "secondary_label": null,
+   "label_translation": "Yamashina River",
+   "known_as": "Yamashina-gawa",
+   "icon_class": "river",
+   "description": "river name printed vertically along watercourse",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-291",
+   "pixel_xy": [
+    1143,
+    3250
+   ],
+   "label_text": "白河天皇陵",
+   "secondary_label": null,
+   "label_translation": "Mausoleum of Emperor Shirakawa",
+   "known_as": "Emperor Shirakawa's tomb (Fushimi, Kyoto)",
+   "icon_class": "tomb",
+   "description": "enclosed tree-covered mound with vertical label",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-292",
+   "pixel_xy": [
+    1337,
+    3269
+   ],
+   "label_text": "竹田",
+   "secondary_label": null,
+   "label_translation": "Takeda",
+   "known_as": "Takeda, Fushimi",
+   "icon_class": "other",
+   "description": "place name beside built-up area",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-293",
+   "pixel_xy": [
+    3980,
+    3273
+   ],
+   "label_text": "中山",
+   "secondary_label": null,
+   "label_translation": "Nakayama",
+   "known_as": null,
+   "icon_class": "mountain",
+   "description": "vertical name on low hill",
+   "symbol": "△",
+   "confidence": 1.0,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-294",
+   "pixel_xy": [
+    2048,
+    3286
+   ],
+   "label_text": "藤森神社",
+   "secondary_label": null,
+   "label_translation": "Fujinomori Shrine",
+   "known_as": "藤森神社",
+   "icon_class": "shrine",
+   "description": "wooded shrine precinct with buildings",
+   "symbol": "⛩",
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-295",
+   "pixel_xy": [
+    1542,
+    3289
+   ],
+   "label_text": "東竹田",
+   "secondary_label": null,
+   "label_translation": "East Takeda",
+   "known_as": null,
+   "icon_class": "other",
+   "description": "vertical place name in fields",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-296",
+   "pixel_xy": [
+    3012,
+    3307
+   ],
+   "label_text": "大岩山",
+   "secondary_label": null,
+   "label_translation": "Oiwa Mountain",
+   "known_as": "Mt. Oiwa",
+   "icon_class": "mountain",
+   "description": "mountain name beside spot height 184.2 m",
+   "symbol": ".",
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-297",
+   "pixel_xy": [
+    3046,
+    3309
+   ],
+   "label_text": "大",
+   "secondary_label": null,
+   "label_translation": "great",
+   "known_as": null,
+   "icon_class": "other",
+   "description": "fragment of name at left edge of crop",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-298",
+   "pixel_xy": [
+    1923,
+    3314
+   ],
+   "label_text": "七瀨川",
+   "secondary_label": null,
+   "label_translation": "Nanase River",
+   "known_as": "七瀬川",
+   "icon_class": "river",
+   "description": "spaced vertical river name along stream",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-299",
+   "pixel_xy": [
+    2580,
+    3314
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "pond",
+   "description": "small elongated pond in valley",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-300",
+   "pixel_xy": [
+    4172,
+    3328
+   ],
+   "label_text": "三寶院",
+   "secondary_label": null,
+   "label_translation": "? -hōin temple",
+   "known_as": "Sanbō-in, Daigo-ji",
+   "icon_class": "temple",
+   "description": "walled temple compound with garden pond",
+   "symbol": "卍",
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-301",
+   "pixel_xy": [
+    4424,
+    3354
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "mountain",
+   "description": "elevation point 132.0 m",
+   "symbol": "△",
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-302",
+   "pixel_xy": [
+    2711,
+    3374
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "pond",
+   "description": "small pond among contours",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-303",
+   "pixel_xy": [
+    2850,
+    3380
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "pond",
+   "description": "small pond on hillside",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-304",
+   "pixel_xy": [
+    1289,
+    3380
+   ],
+   "label_text": "??天皇陵",
+   "secondary_label": null,
+   "label_translation": "Mausoleum of Emperor Toba",
+   "known_as": "Emperor Toba's tomb",
+   "icon_class": "tomb",
+   "description": "walled grove south of the hamlet, vertical label",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-305",
+   "pixel_xy": [
+    1509,
+    3382
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "factory",
+   "description": "factory symbol beside buildings at the road junction",
+   "symbol": "☼",
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-306",
+   "pixel_xy": [
+    2576,
+    3396
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "pond",
+   "description": "small elongated pond in valley",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-307",
+   "pixel_xy": [
+    3511,
+    3397
+   ],
+   "label_text": "北小栗栖",
+   "secondary_label": null,
+   "label_translation": "Nishi-kurisu",
+   "known_as": null,
+   "icon_class": "other",
+   "description": "name at village at left edge",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-308",
+   "pixel_xy": [
+    1318,
+    3399
+   ],
+   "label_text": "大??",
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "other",
+   "description": "partly cut vertical label at left edge",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-309",
+   "pixel_xy": [
+    1914,
+    3400
+   ],
+   "label_text": "池",
+   "secondary_label": null,
+   "label_translation": "pond",
+   "known_as": null,
+   "icon_class": "pond",
+   "description": "small pond west of the road",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-310",
+   "pixel_xy": [
+    3948,
+    3408
+   ],
+   "label_text": "醍醐",
+   "secondary_label": null,
+   "label_translation": "Daigo",
+   "known_as": "Daigo",
+   "icon_class": "other",
+   "description": "large vertical place name",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-311",
+   "pixel_xy": [
+    2022,
+    3419
+   ],
+   "label_text": "玄番",
+   "secondary_label": null,
+   "label_translation": "Genba",
+   "known_as": null,
+   "icon_class": "other",
+   "description": "vertical place label",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-312",
+   "pixel_xy": [
+    5005,
+    3428
+   ],
+   "label_text": "橫嶺峠",
+   "secondary_label": null,
+   "label_translation": "Yokomine Pass",
+   "known_as": "横嶺峠",
+   "icon_class": "pass",
+   "description": "pass name on ridge where a track crosses",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-313",
+   "pixel_xy": [
+    1952,
+    3437
+   ],
+   "label_text": "八幡",
+   "secondary_label": null,
+   "label_translation": "Hachiman shrine",
+   "known_as": null,
+   "icon_class": "shrine",
+   "description": "shrine precinct beside a pond",
+   "symbol": "⛩",
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-314",
+   "pixel_xy": [
+    6401,
+    3448
+   ],
+   "label_text": "陀?",
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "other",
+   "description": "vertical place name printed on a ridge among dense contours",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-315",
+   "pixel_xy": [
+    1614,
+    3456
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "factory",
+   "description": "factory symbol in fields",
+   "symbol": "☼",
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-316",
+   "pixel_xy": [
+    4383,
+    3470
+   ],
+   "label_text": "堂",
+   "secondary_label": null,
+   "label_translation": "hall",
+   "known_as": null,
+   "icon_class": "temple",
+   "description": "label of a hall at the top edge of the crop",
+   "symbol": "卍",
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-317",
+   "pixel_xy": [
+    2460,
+    3489
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "mountain",
+   "description": "spot height 104.1 on hill",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-318",
+   "pixel_xy": [
+    1589,
+    3498
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "other",
+   "description": "spot height 19.9",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-319",
+   "pixel_xy": [
+    1316,
+    3541
+   ],
+   "label_text": "加賀屋敷",
+   "secondary_label": null,
+   "label_translation": "Kaga mansion (estate)",
+   "known_as": null,
+   "icon_class": "other",
+   "description": "vertical label over a gridded walled compound",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-320",
+   "pixel_xy": [
+    3346,
+    3559
+   ],
+   "label_text": "南小栗栖",
+   "secondary_label": null,
+   "label_translation": "Minami-Oguruso (south Oguruso)",
+   "known_as": null,
+   "icon_class": "other",
+   "description": "settlement name printed right-to-left over village",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-321",
+   "pixel_xy": [
+    4955,
+    3562
+   ],
+   "label_text": "醍醐山",
+   "secondary_label": null,
+   "label_translation": "Mt. Daigo",
+   "known_as": "Daigo-yama",
+   "icon_class": "mountain",
+   "description": "vertical mountain name on the summit ridge",
+   "symbol": "△",
+   "confidence": 1.0,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-322",
+   "pixel_xy": [
+    2118,
+    3564
+   ],
+   "label_text": "八島",
+   "secondary_label": null,
+   "label_translation": "Yashima",
+   "known_as": null,
+   "icon_class": "other",
+   "description": "place label right of road",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-323",
+   "pixel_xy": [
+    2216,
+    3564
+   ],
+   "label_text": "大?",
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "other",
+   "description": "vertical label near right edge",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-324",
+   "pixel_xy": [
+    5616,
+    3582
+   ],
+   "label_text": "??",
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "other",
+   "description": "two-character place name at the bottom edge of the crop",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-325",
+   "pixel_xy": [
+    1599,
+    3584
+   ],
+   "label_text": "しみず",
+   "secondary_label": null,
+   "label_translation": "Shimizu",
+   "known_as": null,
+   "icon_class": "other",
+   "description": "kana place label",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-326",
+   "pixel_xy": [
+    1959,
+    3594
+   ],
+   "label_text": "中島田",
+   "secondary_label": null,
+   "label_translation": "Nakashimada",
+   "known_as": null,
+   "icon_class": "other",
+   "description": "vertical place name beside road",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-327",
+   "pixel_xy": [
+    4912,
+    3600
+   ],
+   "label_text": "???",
+   "secondary_label": null,
+   "label_translation": "Jundei hall (?)",
+   "known_as": null,
+   "icon_class": "temple",
+   "description": "vertical label at lower edge beside temple compound",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-328",
+   "pixel_xy": [
+    1406,
+    3622
+   ],
+   "label_text": "????",
+   "secondary_label": null,
+   "label_translation": "Hōbako (place name)",
+   "known_as": null,
+   "icon_class": "other",
+   "description": "small right-to-left kana label among fields",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-329",
+   "pixel_xy": [
+    4480,
+    3632
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "mountain",
+   "description": "spot height 244.6 m on a ridge",
+   "symbol": "·",
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-330",
+   "pixel_xy": [
+    3282,
+    3636
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "building",
+   "description": "small walled enclosure with building on hillside edge",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-331",
+   "pixel_xy": [
+    1826,
+    3654
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "factory",
+   "description": "factory symbol in built-up block",
+   "symbol": "☼",
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-332",
+   "pixel_xy": [
+    5840,
+    3665
+   ],
+   "label_text": "久保谷",
+   "secondary_label": null,
+   "label_translation": "Kubo valley",
+   "known_as": null,
+   "icon_class": "other",
+   "description": "vertical valley name along a stream in the hills",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-333",
+   "pixel_xy": [
+    5018,
+    3669
+   ],
+   "label_text": "理源大師",
+   "secondary_label": null,
+   "label_translation": "Rigen Daishi (memorial)",
+   "known_as": "理源大師廟 (上醍醐)",
+   "icon_class": "monument",
+   "description": "label beside small structure near summit",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-334",
+   "pixel_xy": [
+    2162,
+    3674
+   ],
+   "label_text": "停",
+   "secondary_label": null,
+   "label_translation": "stop",
+   "known_as": null,
+   "icon_class": "station",
+   "description": "tram/bus stop marker on road",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-335",
+   "pixel_xy": [
+    3065,
+    3679
+   ],
+   "label_text": "伏見",
+   "secondary_label": null,
+   "label_translation": "Fushimi",
+   "known_as": "Fushimi",
+   "icon_class": "mountain",
+   "description": "widely spaced right-to-left name across wooded hills",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-336",
+   "pixel_xy": [
+    2832,
+    3684
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "building",
+   "description": "solid square walled building symbol on hilltop",
+   "symbol": "■",
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-337",
+   "pixel_xy": [
+    5032,
+    3686
+   ],
+   "label_text": "開?大師堂",
+   "secondary_label": null,
+   "label_translation": "hall of the founding great master",
+   "known_as": null,
+   "icon_class": "temple",
+   "description": "vertical label beside hilltop buildings",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-338",
+   "pixel_xy": [
+    6352,
+    3700
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "mountain",
+   "description": "triangulation/height point marked 308.3 on a wooded hill",
+   "symbol": "△",
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-339",
+   "pixel_xy": [
+    4093,
+    3702
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "pond",
+   "description": "small oval pond in fields",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-340",
+   "pixel_xy": [
+    4975,
+    3714
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "mountain",
+   "description": "spot height 450.2 m",
+   "symbol": "·",
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-341",
+   "pixel_xy": [
+    2590,
+    3718
+   ],
+   "label_text": "?峠",
+   "secondary_label": null,
+   "label_translation": "? pass",
+   "known_as": null,
+   "icon_class": "pass",
+   "description": "road crossing a saddle between contour-marked hills, marked with pass character",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-342",
+   "pixel_xy": [
+    1956,
+    3742
+   ],
+   "label_text": "上眞",
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "other",
+   "description": "vertical place label",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-343",
+   "pixel_xy": [
+    5076,
+    3751
+   ],
+   "label_text": "醍醐?川",
+   "secondary_label": null,
+   "label_translation": "Daigo ? river",
+   "known_as": null,
+   "icon_class": "river",
+   "description": "horizontal right-to-left name along a stream on the east slope",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-344",
+   "pixel_xy": [
+    4068,
+    3776
+   ],
+   "label_text": "?觀音寺",
+   "secondary_label": null,
+   "label_translation": "? Kannon Temple",
+   "known_as": null,
+   "icon_class": "temple",
+   "description": "temple name beside walled compound with buildings on hill foot",
+   "symbol": "卍",
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-345",
+   "pixel_xy": [
+    1641,
+    3794
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "school",
+   "description": "school symbol in dense town block",
+   "symbol": "文",
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-346",
+   "pixel_xy": [
+    3120,
+    3794
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "mountain",
+   "description": "spot height 121.3",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-347",
+   "pixel_xy": [
+    2236,
+    3804
+   ],
+   "label_text": "町太郎",
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "other",
+   "description": "place label on slope at right",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-348",
+   "pixel_xy": [
+    1586,
+    3814
+   ],
+   "label_text": "??",
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "other",
+   "description": "small label beside school",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-349",
+   "pixel_xy": [
+    4964,
+    3832
+   ],
+   "label_text": "醍醐山國有林",
+   "secondary_label": null,
+   "label_translation": "Mt. Daigo national forest",
+   "known_as": null,
+   "icon_class": "forest",
+   "description": "widely spaced right-to-left area name across the hills",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-350",
+   "pixel_xy": [
+    1871,
+    3835
+   ],
+   "label_text": "???",
+   "secondary_label": null,
+   "label_translation": "girls' school",
+   "known_as": null,
+   "icon_class": "school",
+   "description": "vertical label beside a built-up block of school buildings",
+   "symbol": "文",
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-351",
+   "pixel_xy": [
+    1302,
+    3844
+   ],
+   "label_text": "+3.6",
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "other",
+   "description": "spot height +3.6 m",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-352",
+   "pixel_xy": [
+    2804,
+    3844
+   ],
+   "label_text": "桃陽園",
+   "secondary_label": null,
+   "label_translation": "Tōyō-en (Peach-sun garden institution)",
+   "known_as": "桃陽病院 (Tōyō sanatorium), Fushimi",
+   "icon_class": "building",
+   "description": "named compound among hillside contours, buildings along a road",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-353",
+   "pixel_xy": [
+    2178,
+    3880
+   ],
+   "label_text": "桓武天皇陵",
+   "secondary_label": null,
+   "label_translation": "Mausoleum of Emperor Kanmu",
+   "known_as": "Emperor Kanmu's tomb (Fushimi, Kyoto)",
+   "icon_class": "tomb",
+   "description": "vertical label above a walled rectangular tomb enclosure with approach path",
+   "symbol": "⛩",
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-354",
+   "pixel_xy": [
+    1731,
+    3888
+   ],
+   "label_text": "新",
+   "secondary_label": null,
+   "label_translation": "new",
+   "known_as": null,
+   "icon_class": "other",
+   "description": "label fragment in dense town block",
+   "symbol": "◎",
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-355",
+   "pixel_xy": [
+    3828,
+    3896
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "building",
+   "description": "large black walled building block beside road",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-356",
+   "pixel_xy": [
+    4040,
+    3929
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "pond",
+   "description": "small pond among terraced fields",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-357",
+   "pixel_xy": [
+    5415,
+    3929
+   ],
+   "label_text": "黑山",
+   "secondary_label": null,
+   "label_translation": "Black mountain",
+   "known_as": null,
+   "icon_class": "mountain",
+   "description": "vertical mountain name on a ridge west of the valley",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-358",
+   "pixel_xy": [
+    1367,
+    3933
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "factory",
+   "description": "factory sun symbol in open ground",
+   "symbol": "☼",
+   "confidence": 1.0,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-359",
+   "pixel_xy": [
+    1304,
+    3936
+   ],
+   "label_text": "高",
+   "secondary_label": null,
+   "label_translation": "Taka-",
+   "known_as": null,
+   "icon_class": "other",
+   "description": "partial place name at crop edge",
+   "symbol": "⊕",
+   "confidence": 1.0,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-360",
+   "pixel_xy": [
+    6175,
+    3936
+   ],
+   "label_text": "山?",
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "mountain",
+   "description": "vertical name cut by the right edge of the crop",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-361",
+   "pixel_xy": [
+    1469,
+    3949
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "factory",
+   "description": "factory symbol in town block",
+   "symbol": "☼",
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-362",
+   "pixel_xy": [
+    6191,
+    3954
+   ],
+   "label_text": "山??",
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "other",
+   "description": "vertical name along a valley road in the lower centre",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-363",
+   "pixel_xy": [
+    3586,
+    3964
+   ],
+   "label_text": "石田",
+   "secondary_label": null,
+   "label_translation": "Ishida",
+   "known_as": null,
+   "icon_class": "other",
+   "description": "spaced name printed over settlement west of the hills",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-364",
+   "pixel_xy": [
+    3876,
+    3969
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "temple",
+   "description": "temple symbol at edge of settlement",
+   "symbol": "卍",
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-365",
+   "pixel_xy": [
+    4491,
+    3969
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "mountain",
+   "description": "spot height 346.0 m on a ridge",
+   "symbol": "·",
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-366",
+   "pixel_xy": [
+    3936,
+    3978
+   ],
+   "label_text": "菅?",
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "other",
+   "description": "vertical name among fields east of the road",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-367",
+   "pixel_xy": [
+    2918,
+    4010
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "mountain",
+   "description": "spot height 51.0 near bottom edge",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-368",
+   "pixel_xy": [
+    6062,
+    4026
+   ],
+   "label_text": "東笠取",
+   "secondary_label": null,
+   "label_translation": "East Kasatori",
+   "known_as": "Higashi-Kasatori, Uji",
+   "icon_class": "other",
+   "description": "place name beside scattered houses on a ridge",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-369",
+   "pixel_xy": [
+    2443,
+    4048
+   ],
+   "label_text": "伏見桃山陵",
+   "secondary_label": null,
+   "label_translation": "Fushimi Momoyama Mausoleum",
+   "known_as": "Tomb of Emperor Meiji",
+   "icon_class": "tomb",
+   "description": "vertical label above a large walled tomb compound on the hilltop",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-370",
+   "pixel_xy": [
+    2548,
+    4053
+   ],
+   "label_text": "伏見桃山東陵",
+   "secondary_label": null,
+   "label_translation": "Fushimi Momoyama East Mausoleum",
+   "known_as": "Tomb of Empress Shōken",
+   "icon_class": "tomb",
+   "description": "vertical label above a walled tomb compound east of the main mausoleum",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-371",
+   "pixel_xy": [
+    5846,
+    4056
+   ],
+   "label_text": "稻曲",
+   "secondary_label": null,
+   "label_translation": "Inamagari",
+   "known_as": null,
+   "icon_class": "other",
+   "description": "vertical name among houses at a road junction",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-372",
+   "pixel_xy": [
+    1564,
+    4060
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "other",
+   "description": "circular symbol (town office/landmark) in block",
+   "symbol": "○",
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-373",
+   "pixel_xy": [
+    1476,
+    4061
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "factory",
+   "description": "factory symbol in dense built-up block",
+   "symbol": "☼",
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-374",
+   "pixel_xy": [
+    1981,
+    4062
+   ],
+   "label_text": "中學校",
+   "secondary_label": null,
+   "label_translation": "middle school",
+   "known_as": null,
+   "icon_class": "school",
+   "description": "vertical label beside a large rectangular school compound",
+   "symbol": "文",
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-375",
+   "pixel_xy": [
+    1297,
+    4072
+   ],
+   "label_text": "高瀬川",
+   "secondary_label": null,
+   "label_translation": "Takase River",
+   "known_as": "高瀬川",
+   "icon_class": "river",
+   "description": "canal name printed vertically along watercourse",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-376",
+   "pixel_xy": [
+    1593,
+    4074
+   ],
+   "label_text": "??橋",
+   "secondary_label": null,
+   "label_translation": "?? bridge",
+   "known_as": null,
+   "icon_class": "bridge",
+   "description": "bridge over canal in town, name printed right-to-left",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-377",
+   "pixel_xy": [
+    1071,
+    4086
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "other",
+   "description": "spot height 12.5 in fields",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-378",
+   "pixel_xy": [
+    3188,
+    4122
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "pond",
+   "description": "irregular branching pond/reservoir outlines in the fields",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-379",
+   "pixel_xy": [
+    2321,
+    4142
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "mountain",
+   "description": "triangulation/elevation point with spot height on a low hill",
+   "symbol": "△",
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-380",
+   "pixel_xy": [
+    5254,
+    4144
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "mountain",
+   "description": "triangulation point 476.1 m",
+   "symbol": "△",
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-381",
+   "pixel_xy": [
+    1758,
+    4152
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "other",
+   "description": "benchmark elevation 26.80",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-382",
+   "pixel_xy": [
+    4053,
+    4156
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "shrine",
+   "description": "small shrine symbol in open ground east of village",
+   "symbol": "⛩",
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-383",
+   "pixel_xy": [
+    2906,
+    4180
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "temple",
+   "description": "Buddhist temple symbol beside road at hill foot",
+   "symbol": "卍",
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-384",
+   "pixel_xy": [
+    2771,
+    4186
+   ],
+   "label_text": "伊懷親王墓",
+   "secondary_label": null,
+   "label_translation": "Tomb of Imperial Prince I-kai",
+   "known_as": "伊豫親王墓",
+   "icon_class": "tomb",
+   "description": "fenced imperial tomb enclosure on a low spur",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-385",
+   "pixel_xy": [
+    1852,
+    4196
+   ],
+   "label_text": "御香宮",
+   "secondary_label": null,
+   "label_translation": "Gokō Shrine",
+   "known_as": "御香宮神社",
+   "icon_class": "shrine",
+   "description": "shrine name at right edge",
+   "symbol": "⛩",
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-386",
+   "pixel_xy": [
+    3998,
+    4208
+   ],
+   "label_text": "日野",
+   "secondary_label": null,
+   "label_translation": "Hino",
+   "known_as": null,
+   "icon_class": "other",
+   "description": "vertical name at village in valley",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-387",
+   "pixel_xy": [
+    3906,
+    4218
+   ],
+   "label_text": "日???",
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "temple",
+   "description": "vertical label beside walled compound",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-388",
+   "pixel_xy": [
+    1520,
+    4220
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "post_office",
+   "description": "post office symbol in town block",
+   "symbol": "〒",
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-389",
+   "pixel_xy": [
+    6346,
+    4224
+   ],
+   "label_text": "??",
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "other",
+   "description": "two partly cut-off characters of a vertical label at the sheet edge",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-390",
+   "pixel_xy": [
+    1944,
+    4234
+   ],
+   "label_text": "??宮",
+   "secondary_label": null,
+   "label_translation": "?? shrine",
+   "known_as": "Gokōnomiya Shrine (probable)",
+   "icon_class": "shrine",
+   "description": "vertical label within a walled compound in the built-up area",
+   "symbol": "⛩",
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-391",
+   "pixel_xy": [
+    5580,
+    4243
+   ],
+   "label_text": "西笠取",
+   "secondary_label": null,
+   "label_translation": "West Kasatori",
+   "known_as": "Nishi-Kasatori, Uji",
+   "icon_class": "other",
+   "description": "vertical place name along the valley road",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-392",
+   "pixel_xy": [
+    2786,
+    4244
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "other",
+   "description": "spot height 45.2 beside railway",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-393",
+   "pixel_xy": [
+    3160,
+    4258
+   ],
+   "label_text": "池",
+   "secondary_label": null,
+   "label_translation": "pond",
+   "known_as": null,
+   "icon_class": "pond",
+   "description": "label on irregular pond among contoured low hills",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-394",
+   "pixel_xy": [
+    3070,
+    4271
+   ],
+   "label_text": "?城",
+   "secondary_label": null,
+   "label_translation": "? castle",
+   "known_as": null,
+   "icon_class": "castle_site",
+   "description": "partly legible vertical label on hill at right edge",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-395",
+   "pixel_xy": [
+    6004,
+    4274
+   ],
+   "label_text": "笠取山",
+   "secondary_label": null,
+   "label_translation": "Mt. Kasatori",
+   "known_as": "Kasatoriyama",
+   "icon_class": "mountain",
+   "description": "vertical mountain name on the eastern heights",
+   "symbol": "△",
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-396",
+   "pixel_xy": [
+    1640,
+    4280
+   ],
+   "label_text": "商業學校",
+   "secondary_label": null,
+   "label_translation": "commercial school",
+   "known_as": null,
+   "icon_class": "school",
+   "description": "right-to-left label over school compound",
+   "symbol": "文",
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-397",
+   "pixel_xy": [
+    3116,
+    4282
+   ],
+   "label_text": "?地藏",
+   "secondary_label": null,
+   "label_translation": "? Jizō",
+   "known_as": null,
+   "icon_class": "other",
+   "description": "name printed in the flat area north of the railway",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-398",
+   "pixel_xy": [
+    3624,
+    4301
+   ],
+   "label_text": "85?",
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "mountain",
+   "description": "triangulation point with height on hill summit",
+   "symbol": "△",
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-399",
+   "pixel_xy": [
+    3041,
+    4307
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "station",
+   "description": "dark platform-like buildings where two rail lines meet",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-400",
+   "pixel_xy": [
+    1659,
+    4311
+   ],
+   "label_text": "大",
+   "secondary_label": null,
+   "label_translation": "big",
+   "known_as": null,
+   "icon_class": "other",
+   "description": "partial label in town block",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-401",
+   "pixel_xy": [
+    1366,
+    4328
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "factory",
+   "description": "factory sun symbol west of town",
+   "symbol": "☼",
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-402",
+   "pixel_xy": [
+    2278,
+    4344
+   ],
+   "label_text": "乃木神社",
+   "secondary_label": null,
+   "label_translation": "Nogi Shrine",
+   "known_as": "Nogi Jinja, Fushimi",
+   "icon_class": "shrine",
+   "description": "horizontal right-to-left label beside a shrine compound south of the tombs",
+   "symbol": "⛩",
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-403",
+   "pixel_xy": [
+    1396,
+    4350
+   ],
+   "label_text": "琵琶湖疏水",
+   "secondary_label": null,
+   "label_translation": "Lake Biwa Canal",
+   "known_as": "琵琶湖疏水",
+   "icon_class": "river",
+   "description": "canal name printed vertically along waterway",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-404",
+   "pixel_xy": [
+    2935,
+    4350
+   ],
+   "label_text": "宇",
+   "secondary_label": null,
+   "label_translation": "part of 宇治 (Uji)",
+   "known_as": null,
+   "icon_class": "other",
+   "description": "widely spaced area name character",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-405",
+   "pixel_xy": [
+    2608,
+    4354
+   ],
+   "label_text": "伏見?阪",
+   "secondary_label": null,
+   "label_translation": "Fushimi (Keihan) station",
+   "known_as": "京阪伏見桃山駅",
+   "icon_class": "station",
+   "description": "station buildings on railway line at edge of town",
+   "symbol": "⛩",
+   "confidence": 1.0,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-406",
+   "pixel_xy": [
+    2820,
+    4364
+   ],
+   "label_text": "治",
+   "secondary_label": null,
+   "label_translation": "part of 宇治 (Uji)",
+   "known_as": null,
+   "icon_class": "other",
+   "description": "widely spaced area name character",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-407",
+   "pixel_xy": [
+    3766,
+    4368
+   ],
+   "label_text": "御倉山",
+   "secondary_label": null,
+   "label_translation": "? Kura Mountain",
+   "known_as": null,
+   "icon_class": "mountain",
+   "description": "mountain name printed vertically over contoured ridge",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-408",
+   "pixel_xy": [
+    4585,
+    4370
+   ],
+   "label_text": "?水峠",
+   "secondary_label": null,
+   "label_translation": "? water pass",
+   "known_as": null,
+   "icon_class": "pass",
+   "description": "vertical pass name on a saddle with a track crossing",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-409",
+   "pixel_xy": [
+    5737,
+    4380
+   ],
+   "label_text": "辻山",
+   "secondary_label": null,
+   "label_translation": "Tsuji-yama (crossroads mountain)",
+   "known_as": null,
+   "icon_class": "mountain",
+   "description": "vertical place name on ridge in upper map area",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-410",
+   "pixel_xy": [
+    2651,
+    4388
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "building",
+   "description": "small walled compound with building",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-411",
+   "pixel_xy": [
+    5814,
+    4406
+   ],
+   "label_text": "?取山",
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "mountain",
+   "description": "widely spaced mountain name across the lower slopes",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-412",
+   "pixel_xy": [
+    5725,
+    4416
+   ],
+   "label_text": "?出",
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "other",
+   "description": "vertical place name at right edge beside stream",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-413",
+   "pixel_xy": [
+    4608,
+    4418
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "mountain",
+   "description": "spot height about 532 m beside the pass",
+   "symbol": "·",
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-414",
+   "pixel_xy": [
+    2580,
+    4443
+   ],
+   "label_text": "リントハス",
+   "secondary_label": null,
+   "label_translation": "(unclear katakana label)",
+   "known_as": null,
+   "icon_class": "other",
+   "description": "vertical katakana label along road",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-415",
+   "pixel_xy": [
+    3005,
+    4443
+   ],
+   "label_text": "???",
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "other",
+   "description": "small vertical kana label beside road",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-416",
+   "pixel_xy": [
+    4218,
+    4446
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "mountain",
+   "description": "summit elevation point 207.5 m in hills",
+   "symbol": "・",
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-417",
+   "pixel_xy": [
+    1733,
+    4461
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "government",
+   "description": "circular symbol marking an office in the town",
+   "symbol": "◎",
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-418",
+   "pixel_xy": [
+    2772,
+    4463
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "other",
+   "description": "spot height 7.5 on flat ground",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-419",
+   "pixel_xy": [
+    2025,
+    4468
+   ],
+   "label_text": "大光明寺陵",
+   "secondary_label": null,
+   "label_translation": "Daikōmyōji Imperial Mausoleum",
+   "known_as": "大光明寺陵 (Momoyama)",
+   "icon_class": "tomb",
+   "description": "fenced mausoleum enclosure on wooded rise",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-420",
+   "pixel_xy": [
+    5660,
+    4522
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "mountain",
+   "description": "spot height 147.1 beside stream valley",
+   "symbol": "△",
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-421",
+   "pixel_xy": [
+    2387,
+    4548
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "factory",
+   "description": "large walled compound with multiple buildings beside river",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-422",
+   "pixel_xy": [
+    4822,
+    4550
+   ],
+   "label_text": "上炭山",
+   "secondary_label": null,
+   "label_translation": "Upper Sumiyama",
+   "known_as": "Kami-Sumiyama",
+   "icon_class": "other",
+   "description": "vertical settlement name beside hillside path",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-423",
+   "pixel_xy": [
+    1305,
+    4560
+   ],
+   "label_text": "三栖",
+   "secondary_label": null,
+   "label_translation": "Misu",
+   "known_as": "Misu, Fushimi",
+   "icon_class": "other",
+   "description": "vertical place label beside built-up area west of canal",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-424",
+   "pixel_xy": [
+    1779,
+    4560
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "other",
+   "description": "spot height 21.8 beside road",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-425",
+   "pixel_xy": [
+    1330,
+    4583
+   ],
+   "label_text": "???",
+   "secondary_label": null,
+   "label_translation": "Higo Bridge",
+   "known_as": null,
+   "icon_class": "bridge",
+   "description": "bridge label along canal crossing",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-426",
+   "pixel_xy": [
+    5202,
+    4586
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "mountain",
+   "description": "triangulation point 407.1 m",
+   "symbol": "△",
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-427",
+   "pixel_xy": [
+    1766,
+    4588
+   ],
+   "label_text": "豊後橋",
+   "secondary_label": null,
+   "label_translation": "Bungo bridge",
+   "known_as": "観月橋 (Kangetsu-kyō)",
+   "icon_class": "bridge",
+   "description": "road bridge over the Uji river, name printed right-to-left",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-428",
+   "pixel_xy": [
+    2258,
+    4588
+   ],
+   "label_text": "山科川",
+   "secondary_label": null,
+   "label_translation": "Yamashina River",
+   "known_as": "山科川",
+   "icon_class": "river",
+   "description": "tributary flowing south into the Uji River",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-429",
+   "pixel_xy": [
+    2092,
+    4599
+   ],
+   "label_text": "宇治川",
+   "secondary_label": null,
+   "label_translation": "Uji River",
+   "known_as": "宇治川",
+   "icon_class": "river",
+   "description": "wide embanked river crossing the sheet, name spaced along channel",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-430",
+   "pixel_xy": [
+    3493,
+    4607
+   ],
+   "label_text": "宇",
+   "secondary_label": null,
+   "label_translation": "part of a widely spaced name",
+   "known_as": null,
+   "icon_class": "river",
+   "description": "first character of a widely spaced river name at left edge",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-431",
+   "pixel_xy": [
+    5956,
+    4613
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "mountain",
+   "description": "spot height 323.8 on ridge",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-432",
+   "pixel_xy": [
+    2653,
+    4626
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "pond",
+   "description": "small unlabelled pond west of the paddy flats",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-433",
+   "pixel_xy": [
+    2950,
+    4630
+   ],
+   "label_text": "木幡",
+   "secondary_label": null,
+   "label_translation": "Kohata",
+   "known_as": null,
+   "icon_class": "other",
+   "description": "name on hill slope above pond",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-434",
+   "pixel_xy": [
+    1934,
+    4636
+   ],
+   "label_text": "觀月橋",
+   "secondary_label": null,
+   "label_translation": "Kangetsu Bridge",
+   "known_as": "観月橋",
+   "icon_class": "river",
+   "description": "road bridge across the Uji River",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-435",
+   "pixel_xy": [
+    3880,
+    4640
+   ],
+   "label_text": "京都?病院",
+   "secondary_label": null,
+   "label_translation": "Kyoto ? Hospital",
+   "known_as": null,
+   "icon_class": "hospital",
+   "description": "walled compound with several buildings on a spur, right-to-left label",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-436",
+   "pixel_xy": [
+    2085,
+    4647
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "pond",
+   "description": "small closed water body shown by contour ring north of the marshland",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-437",
+   "pixel_xy": [
+    2948,
+    4666
+   ],
+   "label_text": "木幡池",
+   "secondary_label": null,
+   "label_translation": "Kohata Pond",
+   "known_as": "木幡池",
+   "icon_class": "pond",
+   "description": "large irregular pond in a hollow ringed by contours, name printed vertically across it",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-438",
+   "pixel_xy": [
+    3900,
+    4668
+   ],
+   "label_text": "平尾山",
+   "secondary_label": null,
+   "label_translation": "Mt. Hirao",
+   "known_as": null,
+   "icon_class": "mountain",
+   "description": "hill name beside the hospital compound, right-to-left label",
+   "symbol": "・",
+   "confidence": 1.0,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-439",
+   "pixel_xy": [
+    2740,
+    4672
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "pond",
+   "description": "small elongated unlabelled pond among marsh symbols",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-440",
+   "pixel_xy": [
+    4812,
+    4674
+   ],
+   "label_text": "??",
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "other",
+   "description": "partly cut vertical name at left edge",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-441",
+   "pixel_xy": [
+    4903,
+    4675
+   ],
+   "label_text": "宇治山",
+   "secondary_label": null,
+   "label_translation": "Ujiyama (Uji mountains)",
+   "known_as": null,
+   "icon_class": "mountain",
+   "description": "widely spaced area name across hills",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-442",
+   "pixel_xy": [
+    5000,
+    4683
+   ],
+   "label_text": "宇",
+   "secondary_label": null,
+   "label_translation": "first character of a widely spaced area name",
+   "known_as": null,
+   "icon_class": "other",
+   "description": "large widely spaced area name over hills",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-443",
+   "pixel_xy": [
+    2296,
+    4685
+   ],
+   "label_text": "下島",
+   "secondary_label": null,
+   "label_translation": "Lower island",
+   "known_as": null,
+   "icon_class": "other",
+   "description": "place name in riverside marsh area",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-444",
+   "pixel_xy": [
+    4516,
+    4688
+   ],
+   "label_text": "3?5.2",
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "mountain",
+   "description": "triangulation point on hill summit",
+   "symbol": "△",
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-445",
+   "pixel_xy": [
+    1287,
+    4690
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "other",
+   "description": "small building symbol by road west of canal",
+   "symbol": "☼",
+   "confidence": 1.0,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-446",
+   "pixel_xy": [
+    1570,
+    4692
+   ],
+   "label_text": "矢倉島",
+   "secondary_label": null,
+   "label_translation": "Yagura-jima",
+   "known_as": null,
+   "icon_class": "other",
+   "description": "right-to-left horizontal name on island between river channels",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-447",
+   "pixel_xy": [
+    1852,
+    4695
+   ],
+   "label_text": "戸",
+   "secondary_label": null,
+   "label_translation": "gate/door (fragment)",
+   "known_as": null,
+   "icon_class": "other",
+   "description": "partial label fragment near river bank",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-448",
+   "pixel_xy": [
+    3060,
+    4714
+   ],
+   "label_text": "だに",
+   "secondary_label": null,
+   "label_translation": "tobacco (monopoly shop)",
+   "known_as": null,
+   "icon_class": "other",
+   "description": "tobacco shop mark beside buildings",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-449",
+   "pixel_xy": [
+    1990,
+    4721
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "school",
+   "description": "school symbol in built-up area",
+   "symbol": "文",
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-450",
+   "pixel_xy": [
+    5663,
+    4734
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "shrine",
+   "description": "small symbol beside buildings on a saddle along the ridge track",
+   "symbol": "⛩",
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-451",
+   "pixel_xy": [
+    4593,
+    4736
+   ],
+   "label_text": "天下?",
+   "secondary_label": null,
+   "label_translation": "Tenga-? (under heaven)",
+   "known_as": null,
+   "icon_class": "other",
+   "description": "vertical name along ridge track",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-452",
+   "pixel_xy": [
+    5661,
+    4763
+   ],
+   "label_text": "下庄",
+   "secondary_label": null,
+   "label_translation": "Shimoshō (lower manor)",
+   "known_as": null,
+   "icon_class": "other",
+   "description": "vertical name beside houses along valley road",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-453",
+   "pixel_xy": [
+    3233,
+    4765
+   ],
+   "label_text": "たばこ",
+   "secondary_label": null,
+   "label_translation": "tobacco (monopoly shop)",
+   "known_as": null,
+   "icon_class": "other",
+   "description": "tobacco shop mark in village street",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-454",
+   "pixel_xy": [
+    4884,
+    4792
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "mountain",
+   "description": "triangulation point 327.3 m",
+   "symbol": "△",
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-455",
+   "pixel_xy": [
+    1960,
+    4795
+   ],
+   "label_text": "向島",
+   "secondary_label": null,
+   "label_translation": "Mukaijima",
+   "known_as": "Mukaijima, Fushimi",
+   "icon_class": "other",
+   "description": "widely spaced vertical place name over fields",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-456",
+   "pixel_xy": [
+    2683,
+    4797
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "other",
+   "description": "small black square symbol beside road near river bank",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-457",
+   "pixel_xy": [
+    3109,
+    4800
+   ],
+   "label_text": "木幡",
+   "secondary_label": null,
+   "label_translation": "Kohata",
+   "known_as": null,
+   "icon_class": "other",
+   "description": "vertical place name at right edge",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-458",
+   "pixel_xy": [
+    1350,
+    4804
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "other",
+   "description": "spot height 15.0 marked with small square on levee",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-459",
+   "pixel_xy": [
+    1222,
+    4815
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": "Yodo/Uji River",
+   "icon_class": "river",
+   "description": "broad unnamed river channel with levees and sandbars crossing the frame",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-460",
+   "pixel_xy": [
+    3250,
+    4816
+   ],
+   "label_text": "御拜所",
+   "secondary_label": null,
+   "label_translation": "imperial worship place",
+   "known_as": null,
+   "icon_class": "shrine",
+   "description": "small walled enclosure beside the imperial tombs",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-461",
+   "pixel_xy": [
+    1301,
+    4820
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "pond",
+   "description": "small oval pond beside the levee",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-462",
+   "pixel_xy": [
+    3347,
+    4833
+   ],
+   "label_text": "宇治陵",
+   "secondary_label": null,
+   "label_translation": "Uji Imperial Mausolea",
+   "known_as": "Uji-no-misasagi",
+   "icon_class": "tomb",
+   "description": "tomb enclosures on wooded slope",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-463",
+   "pixel_xy": [
+    1766,
+    4840
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "factory",
+   "description": "walled compound with buildings and chimney east of river",
+   "symbol": "☼",
+   "confidence": 1.0,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-464",
+   "pixel_xy": [
+    3428,
+    4857
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "pond",
+   "description": "small elongated pond among contours",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-465",
+   "pixel_xy": [
+    3555,
+    4883
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "pond",
+   "description": "small unlabelled pond in the eastern hills",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-466",
+   "pixel_xy": [
+    1164,
+    4890
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "pond",
+   "description": "marshy pond with vegetation marks inside embankment loop",
+   "symbol": "☼",
+   "confidence": 1.0,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-467",
+   "pixel_xy": [
+    4162,
+    4892
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "mountain",
+   "description": "summit elevation point 191.3 m in hills",
+   "symbol": "△",
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-468",
+   "pixel_xy": [
+    1924,
+    4915
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "other",
+   "description": "benchmark height 12.6 beside pond/embankment",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-469",
+   "pixel_xy": [
+    1996,
+    4915
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "pond",
+   "description": "irregular pond with embankments inside the wooded enclosure",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-470",
+   "pixel_xy": [
+    5933,
+    4919
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "mountain",
+   "description": "triangulation point △318.7",
+   "symbol": "△",
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-471",
+   "pixel_xy": [
+    2461,
+    4930
+   ],
+   "label_text": null,
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "other",
+   "description": "spot height 11.6 in fields",
+   "symbol": null,
+   "confidence": 0.5,
+   "review_status": "needs_review"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-472",
+   "pixel_xy": [
+    2068,
+    4935
+   ],
+   "label_text": "??",
+   "secondary_label": null,
+   "label_translation": null,
+   "known_as": null,
+   "icon_class": "other",
+   "description": "label beside contoured mound with enclosure",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  },
+  {
+   "poi_id": "3e50bfc3b47e-473",
+   "pixel_xy": [
+    2621,
+    4935
+   ],
+   "label_text": "上島",
+   "secondary_label": null,
+   "label_translation": "Upper island",
+   "known_as": null,
+   "icon_class": "other",
+   "description": "place name on riverbank",
+   "symbol": null,
+   "confidence": 1.0,
+   "review_status": "auto_accepted"
+  }
+ ],
+ "annotated_at": "2026-12-17T09:48:28.829365Z",
+ "stage_version": "understanding@7/prompts:e5736266/model:opus/effort:medium/passes:2/judge:opus/effort:medium+sonnet/effort:medium/votes:2"
+}

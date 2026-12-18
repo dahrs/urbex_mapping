@@ -59,7 +59,8 @@ PRIORS = {
     "corners": None,  # computed from the frame + 2 km
     "region": (34.80, 135.60, 35.15, 136.00),
 }
-OVERPASS = ("https://overpass-api.de/api/interpreter", "https://overpass.private.coffee/api/interpreter")
+# overpass-api.de's robots.txt disallows /api/ (checked after these results were cached): mirrors that allow it.
+OVERPASS = ("https://overpass.private.coffee/api/interpreter", "https://overpass.kumi.systems/api/interpreter")
 INLIER_M = 250.0  # labels sit beside their feature: ~40–200 m off (spike 04)
 SEED = 7
 HYPOTHESES = 4000

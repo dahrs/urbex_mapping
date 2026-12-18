@@ -17,8 +17,9 @@ docs/               SPEC.md · ROADMAP.md
 ```
 
 Status: stage 1 (retrieval) works for the Kyoto pilot — pre-1937 Japanese army survey maps from
-the National Diet Library and 今昔マップ on the web. Stage 2 (POI extraction) built, first Kyoto
-runs in progress. Stages 3–4 not started.
+the National Diet Library, 今昔マップ on the web and Stanford Libraries. Stage 2 (POI extraction) and
+stage 3 (georeferencing a sheet from its own names) built; one full Stanford sheet run end to end
+(68 m median error). Stage 4 (diff) previewed in `spikes/08_lost_candidates/`, not built.
 
 ## Setup
 
@@ -40,12 +41,20 @@ uv run urbex retrieve ndl                                   # all internet-publi
 uv run urbex retrieve konjaku --dataset keihansin \
     --bbox 135.70,34.93,135.82,35.07 --dry-run              # how many tiles/hours a region would take
 uv run urbex retrieve konjaku --dataset keihansin --bbox 135.70,34.93,135.82,35.07
+uv run urbex retrieve stanford --bbox 135.60,34.80,136.00,35.15 --dry-run  # which scanned sheets cover it
+uv run urbex retrieve stanford --bbox 135.60,34.80,136.00,35.15
 ```
 
 Images land in `data/raw/images/`, described one per line in `data/raw/manifest.jsonl`; Konjaku's
 raw tiles are cached in `data/raw/cache/konjaku/`. Re-running a command only downloads what's
 missing, including for overlapping regions. Only maps edited in 1936 or earlier are fetched (see
 `docs/ROADMAP.md` §6.1 for why). Anything shown from 今昔マップ must display 「今昔マップ on the web」.
+
+Stanford's catalogue dates only the whole series, so each Stanford sheet is dated from the note
+printed in its margin (大正十一年測圖昭和二年修正測圖…): one model call per sheet (the `claude` CLI, see
+stage 2; model `URBEX_STANFORD_DATING_MODEL`), cached in `data/raw/cache/stanford/dates/`. A sheet
+whose date can't be read is skipped. Images are fetched at `URBEX_STANFORD_WIDTH_PX` (default 7320,
+half the scan, ~9 MB each).
 
 ## Finding POIs on the maps (stage 2)
 
@@ -58,7 +67,13 @@ reading passes alone).
 uv run urbex understand run --source ndl --dry-run         # how many LLM calls it would take
 uv run urbex understand run --source-ref ndl:1118645:6      # one page
 uv run urbex understand run --source ndl                    # everything from NDL; re-runs skip done pages
+uv run urbex understand run --source stanford --until 07:00 # overnight: no call after 07:00, resumes next run
 ```
+
+A full Stanford sheet at half size takes ~210 calls (~2 h of model time), and a Claude session
+limit is reached after roughly 80–130 calls, so plan whole sheets as overnight runs. A run waits
+out usage limits by itself (hourly retries); `--until` stops it cleanly, and the next run replays
+everything already answered from the cache.
 
 One `data/processed/understanding/<image hash>.json` per image: page kind, inferred legend, and POIs
 with pixel position, what is there (type such as temple / factory / river / mountain, plus a
@@ -70,6 +85,22 @@ Each name is read twice (two offset crop grids), then a judge re-checks every ti
 draft reading that matches the print, or rejects them and marks the doubtful characters as `?`;
 Sonnet breaks split votes. Turn it off with `URBEX_UNDERSTANDING_JUDGE=false`; the tie-breaker
 model is `URBEX_LLM_TIE_BREAKER_MODEL` (default `sonnet`).
+
+## Placing maps on today's map (stage 3)
+
+```bash
+uv run urbex georef run --source stanford                       # prior: URBEX_GEOREF_PRIOR_BBOX (Kyoto region)
+uv run urbex georef run --prior 135.70,34.90,135.90,35.05       # another area the maps lie in
+```
+
+Each accepted name with 2+ legible characters is looked up among today's OpenStreetMap places
+inside the prior box; only names found once seed the fit, and RANSAC keeps the places that agree
+geometrically. Result per image: `data/processed/georeference/<image hash>.json` with the affine
+pixel → lon/lat transform, the control points with their leave-one-out error, every POI's lon/lat
+with an uncertainty radius, and a quality flag (`ok`, `low_confidence` below 6 anchors or above
+300 m leave-one-out p90, `failed`, `unverified` for tile sources already aligned). OpenStreetMap
+answers are cached in `data/processed/georeference/osm_cache/`. Overpass instances are used only
+where their robots.txt allows the API (`common/osm.py`).
 
 ## Environment on the Raspberry Pi (external drive)
 

@@ -1,0 +1,263 @@
+"""Today's OpenStreetMap features around a map, by kind: stage 3's gazetteer and stage 4's reference layer.
+
+Fetched from the public Overpass API in a few small queries (one big union came back silently
+truncated in spike 08: no ponds at all), each cached on disk by its exact query, so an area is
+asked once. Overpass answers a runtime error or timeout with a partial result and a `remark`; such an
+answer is never cached or used. Kinds (`OsmKind`) are what stage 2's `icon_class` is compared with.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import logging
+from pathlib import Path
+from typing import Any, Literal
+from urllib.parse import urlencode
+
+from pydantic import BaseModel, ConfigDict
+
+from urbex_mapping.common.geo import BBox
+from urbex_mapping.common.http import Fetcher
+from urbex_mapping.contracts.map_annotation import IconClass
+
+log = logging.getLogger(__name__)
+
+# Public Overpass instances whose robots.txt allows the API. The main instance (overpass-api.de) disallows
+# /api/ for every user agent, so it is not used (spikes 04–08 did, before this was checked).
+ENDPOINTS = ("https://overpass.private.coffee/api/interpreter", "https://overpass.kumi.systems/api/interpreter")
+QUERY_TIMEOUT_S = 180
+
+OsmKind = Literal[
+    "temple",
+    "shrine",
+    "church",
+    "tomb",
+    "cemetery",
+    "historic",
+    "military",
+    "school",
+    "government",
+    "police",
+    "post_office",
+    "hospital",
+    "industrial",
+    "mine",
+    "power",
+    "station",
+    "bridge",
+    "tunnel",
+    "water",
+    "waterway",
+    "peak",
+    "park",
+    "forest",
+]
+
+# Overpass clauses per query; each gets the bbox appended.
+QUERIES: dict[str, tuple[str, ...]] = {
+    "worship": ('nwr["amenity"="place_of_worship"]', 'nwr["building"~"^(temple|shrine|church)$"]'),
+    "historic": ('nwr["historic"]["historic"!="memorial"]', 'nwr["landuse"="cemetery"]', 'nwr["amenity"="grave_yard"]'),
+    "civic": (
+        'nwr["amenity"~"^(school|university|college|kindergarten|townhall|police|post_office|hospital|clinic|prison|courthouse)$"]',
+        'nwr["office"="government"]',
+    ),
+    "industry": (
+        'nwr["landuse"~"^(military|industrial|quarry)$"]',
+        'nwr["man_made"="works"]',
+        'nwr["building"="industrial"]',
+        'nwr["power"~"^(plant|substation)$"]',
+    ),
+    "transport": (
+        'nwr["railway"~"^(station|halt)$"]',
+        'way["bridge"]["name"]',
+        'nwr["man_made"="bridge"]',
+        'way["tunnel"]["name"]',
+    ),
+    "nature": (
+        'nwr["natural"~"^(water|peak|saddle|spring)$"]',
+        'way["waterway"~"^(river|stream|canal)$"]["name"]',
+        'node["waterway"="waterfall"]',
+        'nwr["leisure"="park"]',
+        'nwr["landuse"="forest"]["name"]',
+    ),
+}
+
+_SIMPLE_KINDS: dict[tuple[str, str], OsmKind] = {
+    ("landuse", "cemetery"): "cemetery",
+    ("amenity", "grave_yard"): "cemetery",
+    ("landuse", "military"): "military",
+    ("landuse", "industrial"): "industrial",
+    ("building", "industrial"): "industrial",
+    ("man_made", "works"): "industrial",
+    ("landuse", "quarry"): "mine",
+    ("landuse", "forest"): "forest",
+    ("amenity", "townhall"): "government",
+    ("amenity", "prison"): "government",
+    ("amenity", "courthouse"): "government",
+    ("office", "government"): "government",
+    ("amenity", "police"): "police",
+    ("amenity", "post_office"): "post_office",
+    ("amenity", "hospital"): "hospital",
+    ("amenity", "clinic"): "hospital",
+    ("man_made", "bridge"): "bridge",
+    ("natural", "water"): "water",
+    ("natural", "spring"): "water",
+    ("natural", "peak"): "peak",
+    ("natural", "saddle"): "peak",
+    ("leisure", "park"): "park",
+}
+# Stage 2's icon_class → the OSM kinds that count as the same thing today (spec §4's category map). Classes
+# with no entry (building, other, ...) have no reliable modern counterpart. Tombs, cemeteries and historic
+# sites overlap: OSM maps imperial mausoleums as any of them.
+KINDS_OF_ICON_CLASS: dict[IconClass, frozenset[OsmKind]] = {
+    "temple": frozenset({"temple"}),
+    "shrine": frozenset({"shrine"}),
+    "church": frozenset({"church"}),
+    "tomb": frozenset({"tomb", "cemetery", "historic"}),
+    "cemetery": frozenset({"cemetery", "tomb"}),
+    "castle_site": frozenset({"historic"}),
+    "ruins": frozenset({"historic", "tomb"}),
+    "monument": frozenset({"historic", "tomb"}),
+    "military": frozenset({"military"}),
+    "school": frozenset({"school"}),
+    "government": frozenset({"government"}),
+    "police": frozenset({"police"}),
+    "post_office": frozenset({"post_office"}),
+    "hospital": frozenset({"hospital"}),
+    "factory": frozenset({"industrial"}),
+    "mine": frozenset({"mine"}),
+    "power_station": frozenset({"power"}),
+    "station": frozenset({"station"}),
+    "bridge": frozenset({"bridge"}),
+    "tunnel": frozenset({"tunnel"}),
+    "pond": frozenset({"water"}),
+    "dam": frozenset({"water"}),
+    "river": frozenset({"waterway", "water"}),
+    "waterfall": frozenset({"waterway"}),
+    "mountain": frozenset({"peak"}),
+    "pass": frozenset({"peak"}),
+    "park": frozenset({"park"}),
+    "forest": frozenset({"forest"}),
+}
+
+_RELIGION_KIND: dict[str, OsmKind] = {"buddhist": "temple", "shinto": "shrine", "christian": "church"}
+
+
+class OsmFeature(BaseModel):
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+    ref: str  # osm:<type>/<id>
+    name: str | None
+    kinds: tuple[OsmKind, ...]
+    lonlat: tuple[float, float]  # centre (spec §0: lon, lat)
+    bounds: tuple[float, float, float, float]  # west, south, east, north; a point for nodes
+
+
+def kinds_of(tags: dict[str, str]) -> set[OsmKind]:
+    """The kinds an element counts as. A place of worship with no religion tag counts as temple and shrine."""
+    kinds: set[OsmKind] = {kind for (key, value), kind in _SIMPLE_KINDS.items() if tags.get(key) == value}
+    building = tags.get("building")
+    if tags.get("amenity") == "place_of_worship" or building in ("temple", "shrine", "church"):
+        religion = tags.get("religion")
+        if religion in _RELIGION_KIND:
+            kinds.add(_RELIGION_KIND[religion])
+        elif building in ("temple", "shrine", "church"):
+            kinds.add(_RELIGION_KIND[{"temple": "buddhist", "shrine": "shinto", "church": "christian"}[building]])
+        else:
+            kinds |= {"temple", "shrine"}
+    historic = tags.get("historic")
+    if historic and historic != "memorial":
+        kinds.add("historic")
+        if historic in ("tomb", "archaeological_site"):
+            kinds.add("tomb")
+        if historic == "wayside_shrine":
+            kinds |= {"temple", "shrine"}
+    if tags.get("amenity") in ("school", "university", "college", "kindergarten"):
+        kinds.add("school")
+    if tags.get("power") in ("plant", "substation"):
+        kinds.add("power")
+    if tags.get("railway") in ("station", "halt"):
+        kinds.add("station")
+    if tags.get("bridge", "no") != "no":
+        kinds.add("bridge")
+    if tags.get("tunnel", "no") != "no":
+        kinds.add("tunnel")
+    if tags.get("waterway") in ("river", "stream", "canal", "waterfall"):
+        kinds.add("waterway")
+    return kinds
+
+
+def parse_elements(elements: list[dict[str, Any]]) -> list[OsmFeature]:
+    """Overpass `out tags bb` elements → features; elements with no kind or no position are dropped.
+
+    Nodes carry lat/lon; ways and relations only their bounds (Overpass's "center" and "bb" modes exclude
+    each other), so their position is the bounds' centre.
+    """
+    features = []
+    for element in elements:
+        tags: dict[str, str] = element.get("tags", {})
+        kinds = kinds_of(tags)
+        b = element.get("bounds")
+        if not kinds or ("lat" not in element and not b):  # a relation whose members fell outside the answer
+            continue
+        if b:
+            bounds = (float(b["minlon"]), float(b["minlat"]), float(b["maxlon"]), float(b["maxlat"]))
+            lon, lat = (bounds[0] + bounds[2]) / 2, (bounds[1] + bounds[3]) / 2
+        else:
+            lon, lat = float(element["lon"]), float(element["lat"])
+            bounds = (lon, lat, lon, lat)
+        features.append(
+            OsmFeature(
+                ref=f"osm:{element['type']}/{element['id']}",
+                name=tags.get("name"),
+                kinds=tuple(sorted(kinds)),
+                lonlat=(lon, lat),
+                bounds=bounds,
+            )
+        )
+    return features
+
+
+class OsmGazetteer:
+    def __init__(self, fetcher: Fetcher, cache_dir: Path, *, endpoints: tuple[str, ...] = ENDPOINTS) -> None:
+        self._fetcher = fetcher
+        self._cache_dir = cache_dir
+        self._endpoints = endpoints
+
+    def features(self, bbox: BBox) -> list[OsmFeature]:
+        """Every feature of a known kind in `bbox`, each once (queries overlap)."""
+        elements: dict[str, dict[str, Any]] = {}
+        for name, clauses in QUERIES.items():
+            for element in self._elements(name, clauses, bbox):
+                elements[f"{element['type']}/{element['id']}"] = element
+        features = parse_elements(list(elements.values()))
+        log.info("osm: %d features in %s", len(features), bbox.as_tuple())
+        return features
+
+    def _elements(self, name: str, clauses: tuple[str, ...], bbox: BBox) -> list[dict[str, Any]]:
+        bb = f"{bbox.south:.5f},{bbox.west:.5f},{bbox.north:.5f},{bbox.east:.5f}"  # Overpass order: s,w,n,e
+        body = "".join(f"{clause}({bb});" for clause in clauses)
+        query = f"[out:json][timeout:{QUERY_TIMEOUT_S}];({body});out tags bb;"
+        path = self._cache_dir / f"{name}-{hashlib.sha256(query.encode()).hexdigest()[:16]}.json"
+        if path.exists():
+            cached: list[dict[str, Any]] = json.loads(path.read_text("utf-8"))
+            return cached
+        failures = []
+        for endpoint in self._endpoints:
+            try:
+                response = self._fetcher.get(f"{endpoint}?{urlencode({'data': query})}").expect_ok()
+                answer: dict[str, Any] = json.loads(response.body)
+            except (ConnectionError, ValueError) as err:  # busy server: 5xx after retries, an HTML error page
+                log.warning("osm: %s query failed on %s: %s", name, endpoint, err)
+                failures.append(f"{endpoint}: {err}")
+                continue
+            if answer.get("remark"):
+                log.warning("osm: %s query partial on %s: %s", name, endpoint, answer["remark"])
+                failures.append(f"{endpoint}: partial ({answer['remark']})")
+                continue
+            elements: list[dict[str, Any]] = answer["elements"]
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(json.dumps(elements, ensure_ascii=False), "utf-8")
+            return elements
+        raise ConnectionError(f"Overpass {name} query failed everywhere: {'; '.join(failures)}")

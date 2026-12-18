@@ -63,3 +63,15 @@ m/px, rotation 0.4°.
 
 - One sheet, one run. The gazetteer is OSM (modern names; temples renamed or merged are missed).
 - Truth = printed corners + an approximate datum shift (a few metres); the corners were read by hand.
+
+## Part 3: production stage 3 on the same sheet (`check_production.py`)
+
+`urbex_mapping.georeference` (built from this spike) with spike 08's six OSM queries (cached) and the
+region prior: 31 anchors, **68 m median / 110 m p90 / 151 m worst**, the same as the spike. Before
+contained names had to match the POI's kind (清閑寺 vs the underpass 清閑寺横断地下道), the wider
+gazetteer gave 83 m: more partial matches made unique names ambiguous. Stage 2 v8 merge (spike 09),
+no judge: 40 anchors, 95 m median / 195 m worst (v7 without judge: 102 / 251 m).
+
+> Note (2026-12-17): the Overpass answers here (and in spikes 04 and 08) came from overpass-api.de,
+> whose robots.txt disallows `/api/` for every user agent; this was checked only afterwards. The
+> scripts now use instances that allow it, and production refuses disallowed ones.

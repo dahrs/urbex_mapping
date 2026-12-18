@@ -67,14 +67,17 @@ are created when their phase starts (§9).
 src/urbex_mapping/
   cli/                 the only boundary layer: app.py (`main`, catch-all + logging setup) and one
                        command module per stage (retrieve.py, then understand.py, ...)
-  common/              shared by every stage: config.py, logging.py, geo.py, http.py
+  common/              shared by every stage: config.py, logging.py, geo.py, http.py, claude_cli.py,
+                       cjk.py (character forms, reading agreement), osm.py (today's OSM features by kind,
+                       stages 3 and 4), japanese_dates.py (era dates → years)
   contracts/           inter-stage artifacts (spec §0–§4), one module each — raw_map_asset.py, then
                        map_annotation.py, georeferenced_map.py, map_diff.py. The only thing one
                        stage may import from another's side (spec §5)
   retrieval/           stage 1: base.py (MapSource + retrieve loop), models.py (stage-internal),
                        storage.py, sites/<site>.py
   understanding/       stage 2 (planned): extraction loop, prompts/, response cache, review queue
-  georeference/        stage 3 (planned): control points, warp, leave-one-out QA
+  georeference/        stage 3: anchors.py (names → candidate control points), fit.py (RANSAC + affine,
+                       leave-one-out), projection.py, georeference.py (runner, gates, warped POIs)
   diff/                stage 4 (planned): category map, OSM comparison, GeoJSON + viewer
   orchestrator/        (planned, Phase 6): run-all + skip logic (spec §5)
 data/                  raw/ and processed/ are gitignored symlinks to the external drive
@@ -122,7 +125,12 @@ Schemas and their invariants are specified in Spec §0–§4 (`RawMapAsset`, `Ma
   tiles are probed); each asset is a 16×16-tile block (4096 px, ~2.4 m/px at z16) with its bounds
   as a source georeference (Spec §1). Raw tiles and 404s are cached under `data/raw/cache/konjaku/`
   so nothing is ever requested twice.
-- No generic IIIF adapter yet: NDL is the only IIIF source so far. Extract the IIIF manifest
+- `sites/stanford.py` (2026-12-17): discovery from a series' index map (sheet bounds + IIIF manifest);
+  images at half size (7320 px, ~9 MB). The catalogue dates only the series (1915–1942), so each sheet
+  is dated from its printed margin note: the side margins (6 IIIF crops) go to the LLM, which
+  transcribes the note; `common/japanese_dates.py` turns 大正十一年…同六年 into years, and the latest
+  is the edition year. Unreadable → skipped. 10 scanned sheets cover the Kyoto pilot box.
+- No generic IIIF adapter yet: NDL and Stanford parse their (different) manifests themselves. Extract the IIIF manifest
   parsing into `common/` when a second IIIF source arrives.
 - **Scale of an all-Japan Konjaku crawl**: Kyoto alone (≈ 11×15 km, 3 layers) is 27 blocks ≈
   6.9k tile requests ≈ 1.9 h. All 100 pre-1937 layers is likely millions of requests — weeks at
@@ -180,6 +188,13 @@ implementation time.
     04): the NDL scans (~3.5×) are below it; Stanford's 1:25,000 scans are well above.
   - Not adopted: the zoomed third vote (spike 03: +1 place read at ~2.9× cost); the judge covers
     most of its gain.
+- **v2.1 (2026-12-17), review rate** (spike 09): 70% of a sheet's places were in review. 200 of 333
+  were seen by one pass only, with nothing nearby in the other (real misses, half of them unlabelled
+  symbols); 59 were seen by both but the kinds differed, 45 of them only because one pass said
+  "other". Fixes: "other" is no opinion in the agreement check, and labels link through
+  `common.cjk.readings_agree` (old/new forms, `?`). Accepted 141 → 184 on the sheet; with the judge,
+  stage 3 gets 40 anchors instead of 31, the same median (68 → 70 m) and a smaller worst case
+  (151 → 133 m). The one-pass misses are the remaining limit (see §10).
 - Not yet: the agentic crop/zoom loop below (spike §7.3 — v1 is the flat per-crop prompt), the
   review queue, reading a printed legend (the NDL sheets have none; legend is inferred).
 
@@ -292,6 +307,24 @@ A POI starts as neither; stage 3 promotes a few to anchors, and the rest stay ca
    step: it measures the automatic pipeline and sets its acceptance threshold. Stage 3 also
    imports manual pairs (source b) as a per-sheet fallback for sheets that fail the gates.
 
+#### Built, v1 (2026-12-17) — `urbex georef run`
+
+From spike 07, steps 1–7 of the plan above except the TPS (not better on a survey sheet) and
+symbol-only anchors:
+- Prior: `--prior` / `URBEX_GEOREF_PRIOR_BBOX` (default: the ~35 km Kyoto region; spike 07 found it
+  as good as the printed corners).
+- Gazetteer: `common/osm.py`, six small Overpass queries per area, cached per query; partial answers
+  rejected. **Only instances whose robots.txt allows `/api/`**: the main one (overpass-api.de)
+  disallows it for every agent, so production uses private.coffee and kumi.systems, which were both
+  down (missing database) on 2026-12-17. Open decision, §10.
+- A contained name (東福寺 in 東福寺本堂) matches only when the OSM kind fits the POI's class (spike 08:
+  清閑寺 vs the underpass 清閑寺横断地下道); `common.osm.KINDS_OF_ICON_CLASS` is the shared class → kind map.
+- Gates: ≥6 anchors and leave-one-out p90 ≤ 300 m, else `low_confidence`. Radius per POI: LOO p90 +
+  5 cm per metre to the nearest anchor (provisional, §6.4). Tile sources (Konjaku) are adopted as
+  `source_provided` / `unverified`.
+- On spike 07's sheet: 31 anchors, 68 m median / 110 m p90 / 151 m worst against the printed corners
+  (acceptance test `tests/acceptance/test_georeference.py`, on a fixture of that sheet).
+
 #### Spike 07 result (2026-12-17): the plan works on a real sheet
 
 `spikes/07_sheet_georef/`: Stanford's 京都東南部 1:25,000 sheet, production stage 2, then steps 2–5
@@ -318,6 +351,11 @@ only where residuals show real distortion. Next: build `georeference/` from this
   stretch goal that doesn't block the core POI pipeline.
 - Output: GeoJSON + a minimal static Leaflet/MapLibre HTML page (OSM tiles) to look at results
   without building a real app.
+- **Preview, spike 08 (2026-12-17)**: on spike 07's sheet, 22 accepted places of a comparable kind have
+  nothing of that kind within the 217 m radius today, among them a noon-gun battery (鴨?午砲台) and a
+  vanished tram stop (御陵, 640 m from today's station). Lessons for the stage: most terrain
+  "losses" are OSM gaps (31 peaks mapped vs ~90 on the sheet); "same kind nearby" proves little in a
+  dense city (2,069 temples in the area); match a contained name only within the same kind.
 
 ## 5. Cross-cutting
 
@@ -360,7 +398,7 @@ uniform offset from WGS84 that the georeference must absorb (an affine fit shoul
 | mapwarper.h-gis.jp (Japan Map Warper) | robots.txt disallows every map page, image, export and the API (`Disallow: /maps/*`, `/*`); JS-only SPA | **No** — manual browsing only |
 | NDL Digital Collections (dl.ndl.go.jp) | robots allows `/api/iiif/`; NDL Search SRU/OpenSearch API for discovery | **Yes, but tiny**: 281 digitized army topo sheets, only 4 internet-public — 京都近郊 東南/東北/西北/西南部, 1:10,000, 1928, Public Domain Mark, 10 IIIF images each (4094×2807). The other 277 are NDL-premises-only |
 | 今昔マップ on the web (ktgis.net, 谷謙二, Saitama Univ.) | No robots.txt; tile service explicitly offered for external apps (`/kjmapw/kjtilemap/{dataset}/{era}/{z}/{x}/{y}.png`, TMS y-origin SW, z8–16) | **Yes — primary for scale.** Condition: show 「今昔マップ on the web」 on screen; the author asks to be contacted for any public release (kjmap@ktgis.net). Tiles are already aligned to web maps, pre-1937 eras for Tokyo, Chūkyō, Keihanshin, Sapporo, Sendai, Hiroshima, Fukuoka, … No map legend (sheet margins are cropped) |
-| Stanford (purl/stacks IIIF) | robots allows; EarthWorks/SearchWorks search is behind a JS bot check, but each series' index map is a plain download (`stacks.stanford.edu/file/druid:<index>/index_map.geojson`: every sheet with its IIIF manifest; 1:25,000 Japan 1915–1942 = 1122 sheets) | **Yes (2026-12-14)** — discovery through the index maps. Public domain, ~14600×11200 px scans (≈3.5× NDL's), printed frame lat/lon. Gaihōzu: army maps, pre-1937 survey with later revisions — check each sheet's dates |
+| Stanford (purl/stacks IIIF) | robots allows; EarthWorks/SearchWorks search is behind a JS bot check, but each series' index map is a plain download (`stacks.stanford.edu/file/druid:<index>/index_map.geojson`: every sheet with its IIIF manifest; 1:25,000 Japan 1915–1942 = 1122 sheets, 652 scanned) | **Yes (2026-12-14), built 2026-12-17** (`urbex retrieve stanford`) — discovery through the index maps; dates from each sheet's margin note (catalogue: series range only). Public domain, ~14600×11200 px scans (≈3.5× NDL's), printed frame lat/lon. Gaihōzu: army maps, pre-1937 survey with later revisions — check each sheet's dates |
 | David Rumsey | Crawl-delay 500 s, exports disallowed | **No** |
 | GSI old-map services (kochizu/mapps.gsi.go.jp) | Hostnames no longer resolve | Re-check for a successor service later |
 
@@ -396,7 +434,7 @@ must flag it as missing (no modern counterpart) while ignoring the real modern s
 |---|---|---|
 | Map legend/POI/label extraction | `claude -p` CLI on the existing Claude subscription (decided 2026-12-07; images sent as base64 blocks via `--input-format stream-json`, verified working). No per-token cost, but shares the interactive usage quota | Anthropic API key (pay-per-token) if quota becomes the bottleneck |
 | Historical map discovery/download | Free archives (Rumsey, LoC, NLS, Gallica, Europeana, TopoView), via IIIF where available | Some commercial map libraries gate high-res downloads — evaluate per-source, don't default to them |
-| Modern POI reference layer | OpenStreetMap via Overpass / Geofabrik extract (free) | Google Places API — paid, and its ToS restricts caching/storing results, which a diff pipeline inherently does; avoid |
+| Modern POI reference layer | OpenStreetMap via Overpass (robots-allowed instances only) / Geofabrik extract (free) | Google Places API — paid, and its ToS restricts caching/storing results, which a diff pipeline inherently does; avoid |
 | Geocoding historical place names | Nominatim (free, 1 req/s, cache results) | Google Geocoding API — paid, better fuzzy matching, same caching restrictions |
 | Modern imagery (overlay, terrain diff) | Sentinel-2 (Copernicus, free, ~10 m resolution — coarse but genuinely free to download and analyze) | High-res satellite (Google, Mapbox, Esri World Imagery): sharper, but the free tiers' terms generally permit *display* only, not downloading tiles for analysis — check terms before using any of them in the diff, not just the viewer |
 | Orchestrator | Custom thin CLI (+ cron/systemd timer if scheduled) | Prefect Cloud / Dagster Cloud — hosted, paid, not needed at one-Pi scale |
@@ -419,13 +457,40 @@ must flag it as missing (no modern counterpart) while ignoring the real modern s
   multi-pass confidence, reply cache. Not yet done: zoom-in refinement (§7.3), review queue.*
 - **Phase 4 — Georeference**: GDAL-based warp, control-point model (geocoded + manual import),
   leave-one-out QA.
+  *v1 built (2026-12-17): names → OSM → RANSAC + affine, LOO, gates, warped POIs (§4 Stage 3). Not
+  yet: raster warp (not needed for the diff), manual control points, symbol-only anchors.*
 - **Phase 5 — Diff**: category mapping, OSM-based comparison, GeoJSON output, minimal viewer.
 - **Phase 6 — Orchestrator**: `run-all`, Spec §5 skip logic, end-to-end acceptance test on the
   spike §7.4 map as a fixture.
 - **Phase 7 — Hardening**: cost/caching pass, docs pass, a second and third site adapter to prove
   the "individualize only the per-site part" claim (Spec §1) holds up.
 
+### Scaling stage 2: estimate and plan (2026-12-17)
+
+- Measured (spike 07): ~100 calls/hour while running; a Claude session limit after ~80–130 calls in
+  one 5-hour window, shared with interactive use. A Stanford sheet at half size ≈ 210 calls
+  (126 reading + ~80 judge + 1 dating) ≈ 2 h of model time.
+- Kyoto pilot box: 20 sheets in Stanford's 1:25,000 index, 10 scanned → ~2,100 calls ≈ 21 h of model
+  time, 3–5 nights at one session window per night or two. ~90 MB of images.
+- Plan: retrieve and date all 10 (10 calls); then `urbex understand run --source stanford --until
+  07:00` each night. It waits out usage limits itself, stops before the deadline, and the next night
+  replays the cache and continues. Stage 3 runs right after each sheet (no model calls).
+- All of Japan (652 scanned sheets) would be ~135,000 calls: not on the subscription. Cheaper levers
+  first (7 of a sheet's 63 tiles per pass lie wholly in the margin: −11%; sea on coastal sheets),
+  then an API key if it ever comes to that (§8).
+
 ## 10. Open decisions (yours, not blocking the plan above)
+
+- **Where stage 3/4 get OpenStreetMap data from** (2026-12-17): the main Overpass instance disallows
+  `/api/` in robots.txt; the two allowed mirrors were down. Options: wait for the mirrors, a Geofabrik
+  Kansai extract read with `osmium` (offline, no rate limit; needs a dependency + a few hundred MB), or
+  decide that the API's robots rule targets crawlers and use overpass-api.de within its usage policy.
+- Stanford's index-map bounds are the printed frame corners (to ~0.4 m, Tokyo datum): a per-sheet
+  prior for stage 3 and an automatic accuracy check of every Stanford fit. Needs a new optional
+  `RawMapAsset` field (catalogue extent, not an alignment); the 10 Kyoto sheets were stored without
+  it. Add before retrieving beyond the pilot box, where one region prior no longer fits.
+- Stage 2 misses (spike 09): one pass alone sees ~200 places per sheet the other doesn't. A third
+  pass, or asking the judge about one-pass places, would confirm more of them, at extra calls.
 
 - ~~Pilot region/era~~ — decided 2026-12-06: Japan, pre-1937 army survey maps; see §6.1 results.
   Kyoto first, then every region the sources cover.

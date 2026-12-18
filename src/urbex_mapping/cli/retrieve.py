@@ -6,16 +6,19 @@ from typing import Annotated
 
 import typer
 
+from urbex_mapping.common.claude_cli import ClaudeCli
 from urbex_mapping.common.config import get_settings
 from urbex_mapping.common.geo import BBox
 from urbex_mapping.common.http import build_fetcher
 from urbex_mapping.retrieval.base import RetrievalReport, retrieve
 from urbex_mapping.retrieval.sites.konjaku import BLOCK_TILES, KonjakuSource
 from urbex_mapping.retrieval.sites.ndl import NdlSource
+from urbex_mapping.retrieval.sites.stanford import MarginDater, StanfordSource
 from urbex_mapping.retrieval.storage import AssetStore
 
 retrieve_app = typer.Typer(no_args_is_help=True, help="Stage 1: download historical maps into data/raw (spec §1).")
 
+_MB_AT_7320_PX = 8.9  # xk687yp0207 at 7320 px wide
 LimitOption = Annotated[int | None, typer.Option(min=1, help="Max images to download this run.")]
 
 
@@ -65,3 +68,44 @@ def _echo_report(report: RetrievalReport) -> None:
         f"{report.source}: {report.stored} new, {report.already_known} already stored, "
         f"{report.duplicates} duplicate, {report.empty} empty ({report.discovered} discovered)"
     )
+
+
+@retrieve_app.command("stanford")
+def retrieve_stanford(
+    bbox: Annotated[
+        BBox | None, typer.Option(parser=BBox.parse, help="west,south,east,north in WGS84. Default: all of Japan.")
+    ] = None,
+    limit: LimitOption = None,
+    dry_run: Annotated[
+        bool, typer.Option(help="Only list the scanned sheets in the area (index map only: no dating, no download).")
+    ] = False,
+) -> None:
+    """Army survey sheets scanned by Stanford Libraries (1:25,000), each dated from its printed margin note."""
+    settings = get_settings()
+    fetcher = build_fetcher(settings)
+    cache_dir = settings.raw_dir / "cache" / StanfordSource.name
+    llm = ClaudeCli(
+        settings.stanford_dating_model,
+        effort=settings.llm_effort,
+        timeout_s=settings.llm_timeout_s,
+        usage_limit_wait_s=settings.llm_usage_limit_wait_s,
+    )
+    source = StanfordSource(
+        fetcher,
+        cache_dir,
+        MarginDater(llm, fetcher, cache_dir / "dates"),
+        max_edition_year=settings.max_edition_year,
+        width_px=settings.stanford_width_px,
+    )
+    if dry_run:
+        sheets = source.sheets(bbox)
+        dated = sum((cache_dir / "dates" / f"{s.record_id}.json").exists() for s in sheets)
+        mb = len(sheets) * _MB_AT_7320_PX * (settings.stanford_width_px / 7320) ** 2
+        typer.echo(
+            f"{len(sheets)} scanned sheet(s) in the area, {dated} already dated; up to {len(sheets) - dated} "
+            f"dating call(s) and ~{mb:.0f} MB of images at {settings.stanford_width_px} px"
+        )
+        for sheet in sheets:
+            typer.echo(f"  {sheet.record_id}  {sheet.label}")
+        return
+    _echo_report(retrieve(source, AssetStore(settings.raw_dir), region=bbox, limit=limit))

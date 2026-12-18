@@ -14,8 +14,9 @@ from PIL import Image
 from pydantic import BaseModel, ConfigDict
 
 from urbex_mapping.common.claude_cli import ClaudeReply
-from urbex_mapping.common.geo import flip_tile_row, lonlat_to_tile
+from urbex_mapping.common.geo import BBox, flip_tile_row, lonlat_to_tile
 from urbex_mapping.common.http import HttpResponse
+from urbex_mapping.common.osm import OsmFeature
 from urbex_mapping.contracts.map_annotation import ICON_GROUPS, IconGroup, MapAnnotation, POICandidate
 from urbex_mapping.contracts.raw_map_asset import RawMapAsset
 from urbex_mapping.retrieval.sites.konjaku import BLOCK_LEVELS, CATALOG_URL, MIN_ZOOM, TILE_ROOT
@@ -178,3 +179,89 @@ def match_ground_truth(
         hits = [(d, p) for d, p in near if d <= tolerance_px]
         found[place.label] = min(hits, key=lambda n: n[0])[1] if hits else None
     return found
+
+
+# ---- stage 3: a synthetic sheet whose true pixel → lon/lat transform is known
+
+SHEET_LON0, SHEET_LAT0 = 135.75, 35.0
+SHEET_DEG_PER_PX = (2.2e-5, 1.8e-5)  # ~2 m/px each way at this latitude
+
+
+def sheet_lonlat(px: float, py: float) -> tuple[float, float]:
+    """The synthetic sheet's true position of a pixel (north up)."""
+    return SHEET_LON0 + px * SHEET_DEG_PER_PX[0], SHEET_LAT0 - py * SHEET_DEG_PER_PX[1]
+
+
+def georef_poi(
+    n: int,
+    label: str | None,
+    xy: tuple[int, int],
+    *,
+    status: str = "auto_accepted",
+    icon_class: str = "temple",
+) -> POICandidate:
+    return POICandidate.model_validate(
+        {
+            "poi_id": f"s-{n}",
+            "pixel_xy": xy,
+            "label_text": label,
+            "label_translation": None,
+            "known_as": None,
+            "icon_class": icon_class,
+            "description": None,
+            "symbol": None,
+            "confidence": 1.0 if status == "auto_accepted" else 0.5,
+            "review_status": status,
+        }
+    )
+
+
+def osm_feature(
+    ref: int, name: str | None, lonlat: tuple[float, float], kinds: tuple[str, ...] = ("temple",)
+) -> OsmFeature:
+    lon, lat = lonlat
+    return OsmFeature.model_validate(
+        {"ref": f"osm:node/{ref}", "name": name, "kinds": kinds, "lonlat": (lon, lat), "bounds": (lon, lat, lon, lat)}
+    )
+
+
+ANCHOR_NAMES = ("東福寺", "清水寺", "高臺寺", "泉涌寺", "勸修寺", "隨心院", "三寶院", "藤森神社", "宇治陵", "音羽山")
+
+
+def synthetic_sheet() -> tuple[list[POICandidate], list[OsmFeature]]:
+    """10 named places with OSM features 30–80 m from their label, a name repeated 3 times in OSM (never a seed),
+    two misreads whose namesakes lie km away, places in review, and an unlabelled symbol."""
+    pois, features = [], []
+    for n, name in enumerate(ANCHOR_NAMES):
+        xy = (400 + (n % 5) * 900, 400 + (n // 5) * 1800)
+        pois.append(georef_poi(n, name, xy))
+        lon, lat = sheet_lonlat(*xy)
+        wobble = 0.0004 * ((-1) ** n)  # ~30–40 m
+        features.append(
+            osm_feature(
+                n, name.replace("勸", "勧").replace("寶", "宝").replace("隨", "随"), (lon + wobble, lat - wobble)
+            )
+        )
+    pois.append(georef_poi(20, "八幡神社", (2000, 1200), icon_class="shrine"))
+    for k, xy in enumerate(((2000, 1200), (100, 2500), (4000, 100))):
+        features.append(osm_feature(20 + k, "八幡神社", sheet_lonlat(*xy), ("shrine",)))
+    pois.append(georef_poi(30, "仁明天皇陵", (1500, 1500), icon_class="tomb"))  # its namesake is 20 km away
+    features.append(osm_feature(30, "仁明天皇陵", (135.95, 34.85), ("tomb",)))
+    pois.append(georef_poi(31, "伏見城", (3000, 900), icon_class="castle_site"))  # misplaced by 2 km
+    features.append(
+        osm_feature(31, "伏見城", (sheet_lonlat(3000, 900)[0] + 0.02, sheet_lonlat(3000, 900)[1]), ("historic",))
+    )
+    pois.append(georef_poi(40, "毘沙門堂", (900, 900), status="needs_review"))
+    features.append(osm_feature(40, "毘沙門堂", sheet_lonlat(900, 900)))
+    pois.append(georef_poi(41, None, (2500, 2500)))
+    return pois, features
+
+
+class FakeGazetteer:
+    def __init__(self, features: list[OsmFeature]) -> None:
+        self._features = features
+        self.calls: list[BBox] = []
+
+    def features(self, bbox: BBox) -> list[OsmFeature]:
+        self.calls.append(bbox)
+        return self._features

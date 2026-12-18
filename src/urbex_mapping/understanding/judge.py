@@ -30,13 +30,12 @@ from PIL import Image, ImageDraw, ImageFont
 from pydantic import BaseModel, ConfigDict, field_validator, model_validator
 
 from urbex_mapping.common.cjk import has_kana, modern_forms
-from urbex_mapping.common.claude_cli import LlmClient
+from urbex_mapping.common.claude_cli import LlmClient, parse_json_object
 from urbex_mapping.contracts.map_annotation import ILLEGIBLE_CHAR, POICandidate
 from urbex_mapping.contracts.raw_map_asset import RawMapAsset
 from urbex_mapping.understanding.extract import (
     ResponseCache,
     load_prompt,
-    parse_json_object,
     png_bytes,
     poi_system_prompt,
 )

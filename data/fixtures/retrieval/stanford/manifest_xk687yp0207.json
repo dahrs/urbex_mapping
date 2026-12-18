@@ -1,0 +1,187 @@
+{
+ "@context": "http://iiif.io/api/presentation/2/context.json",
+ "@id": "https://purl.stanford.edu/xk687yp0207/iiif/manifest",
+ "@type": "sc:Manifest",
+ "label": "[Japan] Nimangosenbunnoichi Chikeizu",
+ "attribution": "This work has been identified as being free of known restrictions under copyright law, including all related and neighboring rights. You can copy, modify, distribute and perform the work, even for commercial purposes, all without asking permission.",
+ "logo": {
+  "@id": "https://stacks.stanford.edu/image/iiif/wy534zh7137/SULAIR_rosette/full/400,/0/default.jpg",
+  "service": {
+   "@context": "http://iiif.io/api/image/2/context.json",
+   "@id": "https://stacks.stanford.edu/image/iiif/wy534zh7137/SULAIR_rosette",
+   "profile": "http://iiif.io/api/image/2/level2.json"
+  }
+ },
+ "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+ "seeAlso": {
+  "@id": "https://purl.stanford.edu/xk687yp0207.mods",
+  "format": "application/mods+xml"
+ },
+ "metadata": [
+  {
+   "label": "Available Online",
+   "value": "<a href='https://purl.stanford.edu/xk687yp0207'>https://purl.stanford.edu/xk687yp0207</a>"
+  },
+  {
+   "label": "Title",
+   "value": "[Japan] Nimangosenbunnoichi Chikeizu"
+  },
+  {
+   "label": "Title",
+   "value": "[Japan] 二万五千分一地形圖"
+  },
+  {
+   "label": "Contributor",
+   "value": "Japan. Rikuchi Sokuryōbu."
+  },
+  {
+   "label": "Contributor",
+   "value": "Japan. 陸地測量部."
+  },
+  {
+   "label": "Contributor",
+   "value": "Naimushō."
+  },
+  {
+   "label": "Contributor",
+   "value": "内務省."
+  },
+  {
+   "label": "Contributor",
+   "value": "Dainihon Teikoku Rikuchi Sokuryōbu"
+  },
+  {
+   "label": "Contributor",
+   "value": "大日本帝國陸地測量部"
+  },
+  {
+   "label": "Type",
+   "value": "Cartographic image"
+  },
+  {
+   "label": "Format",
+   "value": "maps ; 48 x 39 cm"
+  },
+  {
+   "label": "Language",
+   "value": "Japanese"
+  },
+  {
+   "label": "Description",
+   "value": "Meiji 18-nen - Shōwa 7-nen sokuzu."
+  },
+  {
+   "label": "Description",
+   "value": "明治十八年-昭和七年測圖."
+  },
+  {
+   "label": "Description",
+   "value": "Taishō 14-nen - Shōwa 10-nen tetsudō honyū."
+  },
+  {
+   "label": "Description",
+   "value": "大正十四年~昭和十年鐵道補入."
+  },
+  {
+   "label": "Description",
+   "value": "Gaihōzu."
+  },
+  {
+   "label": "Table of contents",
+   "value": "[1] Asahikawa kinbō -- [2] Sapporo kinbō -- [3] Tsugaru yōsai kinbō -- [4] Aomori oyobi hirosaki kinbō -- [5] Morioka kinbō -- [6] Akita kinbō -- [7] Sendai kinbō -- [8] Yamagata kinbō -- [9] Wakamatsu kinbō -- [10] Shirakawa kinbō -- [11] Mito kinbō -- [12] Utsunomiya kinbō -- [13] Nikkō kinbō -- [14] Maebashi oyobi Takasaki kinbō -- [15] Sakura kinbō -- [16] Tōkyō kinbō -- [17] Hachiōji kinbō -- [18] Yokohama kinbō -- [19] Tokyo-wan yōsai kinbō -- [20] Odawara kinbō -- [21] Shibata oyobi Nigata kinbō -- [22] Muramatsu kinbō -- [23] Ojiya kinbō -- [24] Takata kinbō -- [25] Toyama kinbō -- [26] Kanazawa kinbō -- [27] Fukui oyobi Sabae kinbō -- [28] Tsuruga kinbō -- [29] Matsumoto kinbō -- [30] Kōfu kinbō -- [31] Numazu kinbō -- [32] Shizuoka kinbō -- [33] Hamamatsu kinbō -- [34] Toyohashi kinbō -- [35] Handa kinbō -- [36] Nagoya kinbō -- [37] Gifu kinbō -- [38] Ujiyamada kinbō -- [39] Tsu kinbō -- [40] Yokkaichi kinbō -- [41] Hikone kinbō -- [42] Maizuru yōsai kinbō -- [43] Fukuchiyama oyobi Shinoyama kinbō -- [44] Kyōto kinbō -- [45] Nara kinbō -- [46] Ōsaka kinbō -- [47] Kokawa kinbō -- [48] Kōbe oyobi Akashi kaikyō kinbō -- [49] Himeji oyobi Akaho kinbō -- [50] Nihonbara kinbō -- [51] Okayama kinbō -- [52] Matsue kinbō -- [53] Hamada kinbō -- [54] Fukuyama kinbō -- [55] Onomichi oyobi Takehara kinbō -- [56] Hiroshima kinbō -- [57] Iwakuni oyobi Yanai kinbō -- [58] Yamaguchi kinbō -- [59] Tokushima kinbō -- [60] Takamatsu kinbō -- [61] Marugame kinbō -- [62] Kōchi kinbō -- [63] Matsuyama kinbō -- [64] Hōyo yosai kinbō -- [65] Ōita kinbō -- [66] Hijyōdai kinbō -- [67] Fukuoka kinbō -- [68] Kurume oyobi Saga kinbō -- [69] Ōmura kinbō -- [70] Nagasaki yōsai kinbō -- [71] Kumamoto kinbō -- [72] Miyakonojyō kinbō -- [73] Kagoshima kinbō -- [74] Okinawa Guntō."
+  },
+  {
+   "label": "Table of contents",
+   "value": "[1] 旭川近傍 -- [2] 札幌近傍 -- [3] 津軽要塞近傍 -- [4] 青森及弘前近傍 -- [5] 盛岡近傍 -- [6] 秋田近傍 -- [7] 仙臺近傍 -- [8] 山形近傍 -- [9] 若松近傍 -- [10] 白河近傍 -- [11] 水戸近傍 -- [12] 宇都宮近傍 -- [13] 日光近傍 -- [14] 前橋及高崎近傍 -- [15] 佐倉近傍 -- [16] 東京近傍 -- [17] 八王子近傍 -- [18] 横浜近傍 -- [19] 東京湾要塞近傍 -- [20] 小田原近傍 -- [21] 新發田及新潟近傍 -- [22] 村松近傍 -- [23] 小千谷近傍 -- [24] 高田近傍 -- [25] 富山近傍 -- [26] 金澤近傍 -- [27] 福井及鯖江近傍 -- [28] 敦賀近傍 -- [29] 松本近傍 -- [30] 甲府近傍 -- [31] 沼津近傍 -- [32] 静岡近傍 -- [33] 浜松近傍 -- [34] 豊橋近傍 -- [35] 半田近傍 -- [36] 名古屋近傍 -- [37] 岐阜近傍 -- [38] 宇治山田近傍 -- [39] 津近傍 -- [40] 四日市近傍 -- [41] 彦根近傍 -- [42] 舞鶴要塞近傍 -- [43] 福知山及篠山近傍 -- [44] 京都近傍 -- [45] 奈良近傍 -- [46] 大阪近傍 -- [47] 粉河近傍 -- [48] 神戸及明石海峡近傍 -- [49] 姫路及赤穂近傍 -- [50] 日本原近傍 -- [51] 岡山近傍 -- [52] 松江近傍 -- [53] 濱田近傍 -- [54] 福山近傍 -- [55] 尾道及竹原近傍 -- [56] 廣島近傍 -- [57] 岩国及柳井近傍 -- [58] 山口近傍 -- [59] 徳島近傍 -- [60] 高松近傍 -- [61] 丸亀近傍 -- [62] 高知近傍 -- [63] 松山近傍 -- [64] 豊豫要塞近傍 -- [65] 大分近傍 -- [66] 日出生臺近傍 -- [67] 福岡近傍 -- [68] 久留米及佐賀近傍 -- [69] 大村近傍 -- [70] 長崎要塞近傍 -- [71] 熊本近傍 -- [72] 都城近傍 -- [73] 鹿兒島近傍 -- [74] 沖縄群島."
+  },
+  {
+   "label": "Subject",
+   "value": "Japan"
+  },
+  {
+   "label": "Coverage",
+   "value": "Scale 1:25,000."
+  },
+  {
+   "label": "Date",
+   "value": "1915"
+  },
+  {
+   "label": "Date",
+   "value": "1942"
+  },
+  {
+   "label": "Date",
+   "value": "1915 - 1942"
+  },
+  {
+   "label": "Date",
+   "value": "1915 - 1942"
+  },
+  {
+   "label": "Identifier",
+   "value": "https://purl.stanford.edu/xk687yp0207"
+  },
+  {
+   "label": "Record published",
+   "value": "2026-07-21"
+  }
+ ],
+ "description": "Meiji 18-nen - Shōwa 7-nen sokuzu.",
+ "thumbnail": {
+  "@id": "https://stacks.stanford.edu/image/iiif/xk687yp0207%2Fxk687yp0207_00_0001/full/!400,400/0/default.jpg",
+  "@type": "dctypes:Image",
+  "format": "image/jpeg",
+  "service": {
+   "@context": "http://iiif.io/api/image/2/context.json",
+   "@id": "https://stacks.stanford.edu/image/iiif/xk687yp0207%2Fxk687yp0207_00_0001",
+   "profile": "http://iiif.io/api/image/2/level2.json"
+  },
+  "width": 400,
+  "height": 307
+ },
+ "sequences": [
+  {
+   "@id": "https://purl.stanford.edu/xk687yp0207/iiif/manifest#sequence-1",
+   "@type": "sc:Sequence",
+   "label": "Current order",
+   "viewingDirection": "left-to-right",
+   "canvases": [
+    {
+     "@id": "https://purl.stanford.edu/xk687yp0207/iiif/canvas/cocina-fileSet-xk687yp0207-xk687yp0207_1",
+     "@type": "sc:Canvas",
+     "label": "Image 1",
+     "height": 11218,
+     "width": 14640,
+     "rendering": [
+      {
+       "@id": "https://stacks.stanford.edu/file/xk687yp0207/xk687yp0207_00_0001.jp2",
+       "label": "Original source file (29.5 MB)",
+       "format": "image/jp2"
+      }
+     ],
+     "images": [
+      {
+       "@id": "https://purl.stanford.edu/xk687yp0207/iiif/annotation/https:%2F%2Fcocina.sul.stanford.edu%2Ffile%2Fxk687yp0207-xk687yp0207_1%2Fxk687yp0207_00_0001.jp2",
+       "@type": "oa:Annotation",
+       "motivation": "sc:painting",
+       "on": "https://purl.stanford.edu/xk687yp0207/iiif/canvas/cocina-fileSet-xk687yp0207-xk687yp0207_1",
+       "resource": {
+        "@id": "https://stacks.stanford.edu/image/iiif/xk687yp0207%2Fxk687yp0207_00_0001/full/full/0/default.jpg",
+        "@type": "dctypes:Image",
+        "format": "image/jpeg",
+        "height": 11218,
+        "width": 14640,
+        "service": {
+         "@context": "http://iiif.io/api/image/2/context.json",
+         "@id": "https://stacks.stanford.edu/image/iiif/xk687yp0207%2Fxk687yp0207_00_0001",
+         "profile": "http://iiif.io/api/image/2/level2.json"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

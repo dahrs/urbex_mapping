@@ -33,7 +33,9 @@ change just because an implementation detail does.
   of its pixel grid (e.g. `EPSG:3857`). Null when the source provides no alignment.
 - **Edition cutoff**: only maps whose `edition_year` (latest possible year of the content) is
   known and ≤ the configured maximum (default 1936) are retrieved. Japanese army survey maps were
-  deliberately falsified from ~1937 (ROADMAP §6.1); an unknown year is skipped, not guessed.
+  deliberately falsified from ~1937 (ROADMAP §6.1); an unknown year is skipped, not guessed. When
+  the catalogue dates only a whole series, the year comes from the sheet's printed date note (the
+  model transcribes it, code turns era dates into years, the latest one counts) (amended 2026-12-17).
 - Re-running retrieval never re-downloads an image whose `source_ref` is already stored.
 - Must deduplicate by content hash, not by URL (the same map image can appear at multiple URLs).
 - Must record a `license_note` per asset — retrieval is not allowed to produce an asset with no
@@ -75,7 +77,8 @@ change just because an implementation detail does.
   derived from a cross-check (e.g. legend-symbol consistency, agreement across repeated passes).
   Currently: the share of independent passes (each over a differently-offset crop grid) that
   detected the POI.
-  Passes that found the same place but disagree on its `IconGroup` also send it to review.
+  Passes that found the same place but disagree on its `IconGroup` also send it to review; "other"
+  is no opinion and disagrees with nothing (amended 2026-12-17, spike 09).
 - Any `POICandidate` below the confidence threshold must be routed to `review_status =
   needs_review`, never silently dropped or silently accepted.
 - Output must validate against the `MapAnnotation` schema — no stage downstream may consume
@@ -97,7 +100,12 @@ change just because an implementation detail does.
   spline passes through every control point by construction, so its fit residual is always ~0
   and tells you nothing.
 - A map with too few control points, or with too-high holdout error, must be flagged
-  low-confidence, never silently warped and passed on as if reliable.
+  low-confidence, never silently warped and passed on as if reliable. `quality` is `ok`,
+  `low_confidence`, `unverified` (source alignment adopted, unchecked) or `failed` (no fit); stage 4
+  claims nothing missing from anything but `ok` (amended 2026-12-17).
+- A control point from a §2 name is only proposed by the name; it is accepted when it agrees
+  geometrically with the others (RANSAC), and names that repeat in the search area never seed the
+  fit (amended 2026-12-17, spike 07).
 - If the `RawMapAsset` carries a source `georeference` (§1), stage 3 may adopt it
   (`transform_kind = source_provided`) instead of fitting control points. With no control points
   there's no holdout error, so such a map is marked `unverified` unless it has been checked

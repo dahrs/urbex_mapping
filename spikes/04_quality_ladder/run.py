@@ -133,7 +133,9 @@ def osm_places() -> list[dict[str, Any]]:
  nwr["natural"~"peak|water"]["name"]({bb});
  nwr["landuse"="cemetery"]["name"]({bb}););
 out center tags;"""
-    raw = json.loads(_get("https://overpass-api.de/api/interpreter", urllib.parse.urlencode({"data": query}).encode()))
+    raw = json.loads(
+        _get("https://overpass.private.coffee/api/interpreter", urllib.parse.urlencode({"data": query}).encode())
+    )
     places: list[dict[str, Any]] = []
     for e in raw["elements"]:
         c, t = e.get("center") or e, e["tags"]

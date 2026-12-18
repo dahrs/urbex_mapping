@@ -22,17 +22,16 @@ from __future__ import annotations
 
 import hashlib
 import io
-import json
 import logging
 import re
 from collections.abc import Callable
 from pathlib import Path
-from typing import Any, get_args
+from typing import get_args
 
 from PIL import Image
 from pydantic import BaseModel, ConfigDict, ValidationError, field_validator
 
-from urbex_mapping.common.claude_cli import LlmClient
+from urbex_mapping.common.claude_cli import LlmClient, parse_json_object
 from urbex_mapping.contracts.map_annotation import ILLEGIBLE_CHAR, IconClass, PageKind
 from urbex_mapping.contracts.raw_map_asset import RawMapAsset
 from urbex_mapping.understanding.tiling import draw_grid
@@ -243,15 +242,6 @@ def _is_place(detection: CropDetection) -> bool:
     # A 至 marker may come back in image order (淀至), so check both ends for it.
     marker = label.startswith(_NOT_PLACE_PREFIXES) or label.endswith(_NOT_PLACE_PREFIXES)
     return not (marker or label.endswith(_NOT_PLACE_SUFFIXES))
-
-
-def parse_json_object(text: str) -> dict[str, Any]:
-    """The outermost {...} in the reply — tolerates a stray code fence or sentence around it."""
-    start, end = text.find("{"), text.rfind("}")
-    if start < 0 or end < start:
-        raise ValueError(f"no JSON object in LLM reply: {text[:200]!r}")
-    parsed: dict[str, Any] = json.loads(text[start : end + 1])
-    return parsed
 
 
 def png_bytes(image: Image.Image) -> bytes:

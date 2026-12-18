@@ -6,10 +6,11 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Literal
 
-from pydantic import Field
+from pydantic import Field, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 from urbex_mapping.common.claude_cli import Effort
+from urbex_mapping.common.geo import BBox
 
 LogLevel = Literal["DEBUG", "INFO", "WARNING", "ERROR"]
 
@@ -45,6 +46,23 @@ class Settings(BaseSettings):
     # removed confident misreadings (3 → 0) at ~2× stage 2's calls (spike 06).
     understanding_judge: bool = True
     llm_tie_breaker_model: str = "sonnet"
+
+    # Stanford sheets: IIIF width fetched (half the ~14,600 px scan keeps names ~20–30 px, spike 04) and the
+    # model that transcribes each sheet's printed date note (one call per sheet, cached).
+    stanford_width_px: int = Field(default=7320, ge=1000)
+    stanford_dating_model: str = "opus"
+
+    # Stage 3's prior: where the maps lie, as "west,south,east,north". The pilot region around Kyoto; a
+    # ~35 km box worked as well as a sheet's printed corners (spike 07).
+    georef_prior_bbox: str = "135.60,34.80,136.00,35.15"
+    # Overpass queries take up to ~3 min on a busy server.
+    osm_timeout_s: float = Field(default=300.0, gt=0)
+
+    @field_validator("georef_prior_bbox")
+    @classmethod
+    def _parseable_bbox(cls, value: str) -> str:
+        BBox.parse(value)  # raises ValueError on a malformed box
+        return value
 
     @property
     def raw_dir(self) -> Path:

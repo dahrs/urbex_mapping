@@ -2,10 +2,11 @@ from __future__ import annotations
 
 import json
 import subprocess
+from datetime import datetime
 
 import pytest
 
-from urbex_mapping.common.claude_cli import ClaudeCli
+from urbex_mapping.common.claude_cli import ClaudeCli, DeadlineReached, media_type
 
 
 def _result(text: str, *, is_error: bool = False) -> str:
@@ -95,3 +96,45 @@ def test_claude_cli_ask_gives_up_after_max_usage_limit_waits() -> None:
     runner = ScriptedRunner(*[(1, "", "overloaded")] * 3)
     with pytest.raises(RuntimeError, match="after 2 waits"):
         ClaudeCli("opus", runner=runner, max_usage_limit_waits=2, sleep=lambda s: None).ask("q")
+
+
+def test_claude_cli_declares_each_image_as_png_or_jpeg() -> None:
+    runner = ScriptedRunner((0, _result("ok"), ""))
+    ClaudeCli("opus", runner=runner).ask("q", [b"\x89PNG-a", b"\xff\xd8\xff-b"])
+    blocks = json.loads(runner.stdins[0])["message"]["content"]
+    assert [b["source"]["media_type"] for b in blocks[:2]] == ["image/png", "image/jpeg"]
+
+
+def test_media_type_rejects_other_formats() -> None:
+    with pytest.raises(ValueError, match="neither PNG nor JPEG"):
+        media_type(b"GIF89a")
+
+
+def test_claude_cli_makes_no_call_after_its_deadline() -> None:
+    runner = ScriptedRunner()
+    llm = ClaudeCli("opus", runner=runner, deadline=datetime(2026, 12, 18, 7), now=lambda: datetime(2026, 12, 18, 7, 1))
+    with pytest.raises(DeadlineReached, match="2026-12-18 07:00"):
+        llm.ask("q")
+    assert runner.cmds == []
+
+
+def test_claude_cli_stops_instead_of_waiting_out_a_limit_past_its_deadline() -> None:
+    runner = ScriptedRunner((1, _result("You've hit your session limit", is_error=True), ""))
+    sleeps: list[float] = []
+    llm = ClaudeCli(
+        "opus",
+        runner=runner,
+        usage_limit_wait_s=3600,
+        sleep=sleeps.append,
+        deadline=datetime(2026, 12, 18, 7),
+        now=lambda: datetime(2026, 12, 18, 6, 30),
+    )
+    with pytest.raises(DeadlineReached):
+        llm.ask("q")
+    assert sleeps == [] and len(runner.cmds) == 1
+
+
+def test_claude_cli_before_its_deadline_calls_as_usual() -> None:
+    runner = ScriptedRunner((0, _result("ok"), ""))
+    llm = ClaudeCli("opus", runner=runner, deadline=datetime(2026, 12, 18, 7), now=lambda: datetime(2026, 12, 18, 6))
+    assert llm.ask("q").text == "ok"
