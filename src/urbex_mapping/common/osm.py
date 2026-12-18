@@ -23,9 +23,15 @@ from urbex_mapping.contracts.map_annotation import IconClass
 
 log = logging.getLogger(__name__)
 
-# Public Overpass instances whose robots.txt allows the API. The main instance (overpass-api.de) disallows
-# /api/ for every user agent, so it is not used (spikes 04–08 did, before this was checked).
-ENDPOINTS = ("https://overpass.private.coffee/api/interpreter", "https://overpass.kumi.systems/api/interpreter")
+# Public Overpass instances, main one first. overpass-api.de's robots.txt disallows /api/ for every agent;
+# that rule is read as aimed at crawlers (decision 2026-12-17), so it is used within its usage policy
+# instead (well under 10,000 queries / 1 GB a day, one at a time): six queries per area, each cached for good.
+# Callers pass a fetcher with obey_robots=False (cli/georef.py).
+ENDPOINTS = (
+    "https://overpass-api.de/api/interpreter",
+    "https://overpass.private.coffee/api/interpreter",
+    "https://overpass.kumi.systems/api/interpreter",
+)
 QUERY_TIMEOUT_S = 180
 
 OsmKind = Literal[

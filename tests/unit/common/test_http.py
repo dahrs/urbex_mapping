@@ -52,6 +52,17 @@ def test_polite_fetcher_refuses_url_disallowed_by_robots() -> None:
     assert page not in transport.calls
 
 
+def test_polite_fetcher_without_robots_skips_the_check_but_keeps_the_interval() -> None:
+    first, second = "https://example.org/api/a", "https://example.org/api/b"
+    transport = FakeTransport({first: [_ok(first)], second: [_ok(second)]})
+    fetcher = PoliteFetcher(
+        UA, 2.0, 5.0, transport=transport, clock=transport.clock, sleep=transport.sleep, obey_robots=False
+    )
+    assert fetcher.get(first).status == fetcher.get(second).status == 200
+    assert transport.calls == [first, second]  # robots.txt never requested
+    assert transport.sleeps == [2.0]
+
+
 def test_polite_fetcher_allows_everything_when_robots_is_missing() -> None:
     page = "https://example.org/map.png"
     transport = FakeTransport({ROBOTS: [_status(ROBOTS, 404)], page: [_ok(page)]})

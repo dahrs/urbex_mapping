@@ -1,7 +1,8 @@
 """Polite HTTP GET shared by every retrieval source (spec §1).
 
-Every request is checked against the host's robots.txt, spaced from the previous request to the
-same host by max(min interval, the site's Crawl-delay), and retried with backoff on transient
+Every request is checked against the host's robots.txt (unless `obey_robots=False`, for an API whose
+robots rule is aimed at crawlers and whose own usage policy is followed instead), spaced from the
+previous request to the same host by max(min interval, the site's Crawl-delay), and retried with backoff on transient
 failures. Non-2xx statuses are returned, not raised: for tile servers a 404 means "not covered".
 """
 
@@ -66,6 +67,7 @@ class PoliteFetcher:
         transport: Transport = urllib_transport,
         clock: Callable[[], float] = time.monotonic,
         sleep: Callable[[float], None] = time.sleep,
+        obey_robots: bool = True,
     ) -> None:
         self._user_agent = user_agent
         self._min_interval_s = min_interval_s
@@ -73,12 +75,15 @@ class PoliteFetcher:
         self._transport = transport
         self._clock = clock
         self._sleep = sleep
+        self._obey_robots = obey_robots
         self._robots: dict[str, urllib.robotparser.RobotFileParser] = {}
         self._last_request_at: dict[str, float] = {}
 
     def get(self, url: str) -> HttpResponse:
         """GET `url`. Raises PermissionError if robots.txt forbids it, ConnectionError if retries run out."""
         origin = _origin(url)
+        if not self._obey_robots:
+            return self._get_with_retries(url, origin, self._min_interval_s)
         robots = self._robots_for(origin)
         if not robots.can_fetch(self._user_agent, url):
             raise PermissionError(f"robots.txt of {origin} disallows {url}")

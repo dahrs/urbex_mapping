@@ -37,7 +37,10 @@ def georef_run(
     if not assets:
         raise typer.BadParameter("no stored asset matches", param_hint="--source / --source-ref")
     out_dir = settings.processed_dir / STAGE_NAME
-    fetcher = PoliteFetcher(settings.user_agent, settings.http_min_interval_s, settings.osm_timeout_s)
+    # Overpass API: its robots rule targets crawlers, its usage policy is followed instead (common/osm.py).
+    fetcher = PoliteFetcher(
+        settings.user_agent, settings.http_min_interval_s, settings.osm_timeout_s, obey_robots=False
+    )
     gazetteer = OsmGazetteer(fetcher, out_dir / "osm_cache")
     report = georeference_assets(
         assets,

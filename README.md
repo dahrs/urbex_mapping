@@ -99,8 +99,8 @@ geometrically. Result per image: `data/processed/georeference/<image hash>.json`
 pixel → lon/lat transform, the control points with their leave-one-out error, every POI's lon/lat
 with an uncertainty radius, and a quality flag (`ok`, `low_confidence` below 6 anchors or above
 300 m leave-one-out p90, `failed`, `unverified` for tile sources already aligned). OpenStreetMap
-answers are cached in `data/processed/georeference/osm_cache/`. Overpass instances are used only
-where their robots.txt allows the API (`common/osm.py`).
+answers are cached in `data/processed/georeference/osm_cache/`. overpass-api.de is used within its
+usage policy, its robots.txt rule read as aimed at crawlers (`common/osm.py`).
 
 ## Environment on the Raspberry Pi (external drive)
 

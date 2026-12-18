@@ -314,9 +314,9 @@ symbol-only anchors:
 - Prior: `--prior` / `URBEX_GEOREF_PRIOR_BBOX` (default: the ~35 km Kyoto region; spike 07 found it
   as good as the printed corners).
 - Gazetteer: `common/osm.py`, six small Overpass queries per area, cached per query; partial answers
-  rejected. **Only instances whose robots.txt allows `/api/`**: the main one (overpass-api.de)
-  disallows it for every agent, so production uses private.coffee and kumi.systems, which were both
-  down (missing database) on 2026-12-17. Open decision, §10.
+  rejected. overpass-api.de first, then private.coffee and kumi.systems. Its robots.txt disallows
+  `/api/`; decided 2026-12-17 that the rule targets crawlers, so the API is used within its usage
+  policy instead (six queries per area, cached for good) with robots checks off for this fetcher only.
 - A contained name (東福寺 in 東福寺本堂) matches only when the OSM kind fits the POI's class (spike 08:
   清閑寺 vs the underpass 清閑寺横断地下道); `common.osm.KINDS_OF_ICON_CLASS` is the shared class → kind map.
 - Gates: ≥6 anchors and leave-one-out p90 ≤ 300 m, else `low_confidence`. Radius per POI: LOO p90 +
@@ -481,10 +481,6 @@ must flag it as missing (no modern counterpart) while ignoring the real modern s
 
 ## 10. Open decisions (yours, not blocking the plan above)
 
-- **Where stage 3/4 get OpenStreetMap data from** (2026-12-17): the main Overpass instance disallows
-  `/api/` in robots.txt; the two allowed mirrors were down. Options: wait for the mirrors, a Geofabrik
-  Kansai extract read with `osmium` (offline, no rate limit; needs a dependency + a few hundred MB), or
-  decide that the API's robots rule targets crawlers and use overpass-api.de within its usage policy.
 - Stanford's index-map bounds are the printed frame corners (to ~0.4 m, Tokyo datum): a per-sheet
   prior for stage 3 and an automatic accuracy check of every Stanford fit. Needs a new optional
   `RawMapAsset` field (catalogue extent, not an alignment); the 10 Kyoto sheets were stored without
