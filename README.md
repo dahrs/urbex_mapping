@@ -75,6 +75,11 @@ limit is reached after roughly 80–130 calls, so plan whole sheets as overnight
 out usage limits by itself (hourly retries); `--until` stops it cleanly, and the next run replays
 everything already answered from the cache.
 
+`scripts/nightly_understand.sh` does this unattended for the Stanford sheets: cron runs it at 19:30
+(`crontab -l`, line tagged `# urbex nightly understand`), it runs stage 2 until 07:00 then stage 3,
+logs to `logs/nightly_understand_<date>.out`, skips the night if the external drive isn't mounted,
+and removes its own cron line once every sheet is annotated and placed.
+
 One `data/processed/understanding/<image hash>.json` per image: page kind, inferred legend, and POIs
 with pixel position, what is there (type such as temple / factory / river / mountain, plus a
 short description), label as printed, translation, confidence and review status. A `?` in a label

@@ -1,9 +1,11 @@
 """Today's OpenStreetMap features around a map, by kind: stage 3's gazetteer and stage 4's reference layer.
 
 Fetched from the public Overpass API in a few small queries (one big union came back silently
-truncated in spike 08: no ponds at all), each cached on disk by its exact query, so an area is
-asked once. Overpass answers a runtime error or timeout with a partial result and a `remark`; such an
-answer is never cached or used. Kinds (`OsmKind`) are what stage 2's `icon_class` is compared with.
+truncated in spike 08: no ponds at all), each over one cell of a fixed 0.1° grid (one query over the
+whole ~35 km Kyoto region failed with 502 on every attempt for industry, 2026-12-21). Each answer is
+cached on disk by its exact query, so a cell is asked once whatever area it is asked for. Overpass
+answers a runtime error or timeout with a partial result and a `remark`; such an answer is never
+cached or used. Kinds (`OsmKind`) are what stage 2's `icon_class` is compared with.
 """
 
 from __future__ import annotations
@@ -11,6 +13,8 @@ from __future__ import annotations
 import hashlib
 import json
 import logging
+import math
+from collections.abc import Iterator
 from pathlib import Path
 from typing import Any, Literal
 from urllib.parse import urlencode
@@ -33,6 +37,7 @@ ENDPOINTS = (
     "https://overpass.kumi.systems/api/interpreter",
 )
 QUERY_TIMEOUT_S = 180
+TILE_DEG = 0.1  # ~11 × 9 km at Kyoto's latitude
 
 OsmKind = Literal[
     "temple",
@@ -234,10 +239,11 @@ class OsmGazetteer:
     def features(self, bbox: BBox) -> list[OsmFeature]:
         """Every feature of a known kind in `bbox`, each once (queries overlap)."""
         elements: dict[str, dict[str, Any]] = {}
-        for name, clauses in QUERIES.items():
-            for element in self._elements(name, clauses, bbox):
-                elements[f"{element['type']}/{element['id']}"] = element
-        features = parse_elements(list(elements.values()))
+        for tile in grid_tiles(bbox):
+            for name, clauses in QUERIES.items():
+                for element in self._elements(name, clauses, tile):
+                    elements[f"{element['type']}/{element['id']}"] = element
+        features = [f for f in parse_elements(list(elements.values())) if _touches(f.bounds, bbox)]
         log.info("osm: %d features in %s", len(features), bbox.as_tuple())
         return features
 
@@ -267,3 +273,25 @@ class OsmGazetteer:
             path.write_text(json.dumps(elements, ensure_ascii=False), "utf-8")
             return elements
         raise ConnectionError(f"Overpass {name} query failed everywhere: {'; '.join(failures)}")
+
+
+def grid_tiles(bbox: BBox) -> Iterator[BBox]:
+    """The cells of the fixed TILE_DEG grid that overlap `bbox`, west to east then south to north."""
+
+    def cells(low: float, high: float) -> range:
+        # The epsilon keeps 135.7 / 0.1 = 1356.9999… on the right cell.
+        return range(math.floor(low / TILE_DEG + 1e-9), math.ceil(high / TILE_DEG - 1e-9))
+
+    for row in cells(bbox.south, bbox.north):
+        for col in cells(bbox.west, bbox.east):
+            yield BBox(
+                round(col * TILE_DEG, 6),
+                round(row * TILE_DEG, 6),
+                round((col + 1) * TILE_DEG, 6),
+                round((row + 1) * TILE_DEG, 6),
+            )
+
+
+def _touches(bounds: tuple[float, float, float, float], bbox: BBox) -> bool:
+    west, south, east, north = bounds
+    return west <= bbox.east and bbox.west <= east and south <= bbox.north and bbox.south <= north

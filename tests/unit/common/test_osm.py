@@ -8,9 +8,9 @@ import pytest
 
 from urbex_mapping.common.geo import BBox
 from urbex_mapping.common.http import HttpResponse
-from urbex_mapping.common.osm import QUERIES, OsmGazetteer, kinds_of, parse_elements
+from urbex_mapping.common.osm import QUERIES, OsmGazetteer, grid_tiles, kinds_of, parse_elements
 
-BOX = BBox(135.7, 34.9, 135.9, 35.0)
+BOX = BBox(135.7, 34.9, 135.8, 35.0)  # exactly one grid tile
 
 
 class _Fetcher:
@@ -100,7 +100,7 @@ def test_gazetteer_sends_the_bbox_in_overpass_order(tmp_path: Path) -> None:
     fetcher = _Fetcher({"https://a/api": [_ok([]) for _ in QUERIES]})
     OsmGazetteer(fetcher, tmp_path, endpoints=("https://a/api",)).features(BOX)
     query = parse_qs(urlsplit(fetcher.urls[0]).query)["data"][0]
-    assert "(34.90000,135.70000,35.00000,135.90000)" in query  # south, west, north, east
+    assert "(34.90000,135.70000,35.00000,135.80000)" in query  # south, west, north, east
     assert query.endswith("out tags bb;")
 
 
@@ -123,3 +123,23 @@ def test_gazetteer_raises_when_every_endpoint_fails(tmp_path: Path) -> None:
     with pytest.raises(ConnectionError, match="failed everywhere.*out of memory.*down"):
         OsmGazetteer(fetcher, tmp_path, endpoints=("https://a/api", "https://b/api")).features(BOX)
     assert list(tmp_path.iterdir()) == []
+
+
+def test_grid_tiles_cover_a_box_with_fixed_cells() -> None:
+    tiles = list(grid_tiles(BBox(135.65, 34.85, 135.80, 34.95)))
+    assert [t.as_tuple() for t in tiles] == [
+        (135.6, 34.8, 135.7, 34.9),
+        (135.7, 34.8, 135.8, 34.9),
+        (135.6, 34.9, 135.7, 35.0),
+        (135.7, 34.9, 135.8, 35.0),
+    ]
+    assert [t.as_tuple() for t in grid_tiles(BOX)] == [BOX.as_tuple()]  # aligned edges add no extra cell
+
+
+def test_gazetteer_queries_each_tile_and_keeps_only_features_in_the_box(tmp_path: Path) -> None:
+    inside = {**NODE, "id": 10, "lat": 34.95, "lon": 135.72}
+    outside = {**NODE, "id": 11, "lat": 34.95, "lon": 135.79}  # in the second tile, east of the box
+    fetcher = _Fetcher({"https://a/api": [_ok([inside, outside]) for _ in range(2 * len(QUERIES))]})
+    features = OsmGazetteer(fetcher, tmp_path, endpoints=("https://a/api",)).features(BBox(135.65, 34.9, 135.75, 35.0))
+    assert len(fetcher.urls) == 2 * len(QUERIES)
+    assert [f.ref for f in features] == ["osm:node/10"]

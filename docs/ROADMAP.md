@@ -313,7 +313,7 @@ From spike 07, steps 1–7 of the plan above except the TPS (not better on a sur
 symbol-only anchors:
 - Prior: `--prior` / `URBEX_GEOREF_PRIOR_BBOX` (default: the ~35 km Kyoto region; spike 07 found it
   as good as the printed corners).
-- Gazetteer: `common/osm.py`, six small Overpass queries per area, cached per query; partial answers
+- Gazetteer: `common/osm.py`, six small Overpass queries per 0.1° grid cell, cached per query; partial answers
   rejected. overpass-api.de first, then private.coffee and kumi.systems. Its robots.txt disallows
   `/api/`; decided 2026-12-17 that the rule targets crawlers, so the API is used within its usage
   policy instead (six queries per area, cached for good) with robots checks off for this fetcher only.
