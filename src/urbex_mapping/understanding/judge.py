@@ -23,10 +23,10 @@ from __future__ import annotations
 
 import logging
 import math
-from collections.abc import Sequence
+from collections.abc import Collection, Sequence
 from typing import Literal
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image
 from pydantic import BaseModel, ConfigDict, field_validator, model_validator
 
 from urbex_mapping.common.cjk import has_kana, modern_forms
@@ -39,17 +39,14 @@ from urbex_mapping.understanding.extract import (
     png_bytes,
     poi_system_prompt,
 )
-from urbex_mapping.understanding.tiling import Box, crop_boxes
+from urbex_mapping.understanding.tiling import Box, marked_tile, tile_of_each
 
 log = logging.getLogger(__name__)
 
 LETTERS = "ABCDEF"
 NONE, UNREADABLE = "none", "unreadable"
-# Enlarge each tile up to this (≤2×): the per-place and batched judges read alike at 1.5–2× (spike 06).
-JUDGE_MAX_PX = 1536
 # Names printed within this many page pixels are offered as context on a draft-vs-unreadable split.
 CONTEXT_RADIUS_PX = 400
-_CIRCLE_PX = 22
 _CONTEXT_LINE = (
     "Readable names printed near {n} on the same sheet: {names}. They may help you recognise that "
     "name, but judge only from what is printed."
@@ -101,13 +98,21 @@ class Judge:
         return f"judge:{self._llm.model}+{self._tie_breaker.model}/votes:{self._votes}"
 
     def review(
-        self, page: Image.Image, sheet: RawMapAsset, pois: list[POICandidate], drafts: dict[str, list[str]]
+        self,
+        page: Image.Image,
+        sheet: RawMapAsset,
+        pois: list[POICandidate],
+        drafts: dict[str, list[str]],
+        *,
+        only: Collection[str] | None = None,
     ) -> list[POICandidate]:
-        """`pois` with judged labels; `drafts[poi_id]` = that place's draft readings, most read first."""
-        judged = [p for p in pois if is_judged(p) and drafts.get(p.poi_id)]
-        readable = [p for p in judged if ILLEGIBLE_CHAR not in (p.label_text or "")]
+        """`pois` with judged labels; `drafts[poi_id]` = that place's draft readings, most read first.
+        `only`: judge just these places (accepted after the recheck); the others still serve as nearby names."""
+        judgeable = [p for p in pois if is_judged(p) and drafts.get(p.poi_id)]
+        judged = [p for p in judgeable if only is None or p.poi_id in only]
+        readable = [p for p in judgeable if ILLEGIBLE_CHAR not in (p.label_text or "")]
         labels: dict[str, str] = {}
-        for box, places in _by_tile(page, judged).items():
+        for box, places in tile_of_each(page.size, judged, [p.pixel_xy for p in judged]).items():
             for poi_id, decision in self._decide(page, box, places, drafts, readable, sheet).items():
                 labels[poi_id] = outcome(drafts[poi_id], decision)
         changed = {pid: label for pid, label in labels.items() if label != _label(pois, pid)}
@@ -173,7 +178,7 @@ class Judge:
                     raise ValueError(f"place {n} has {counts[n - 1]} draft(s), got choice {d.choice}")
             return {places[n - 1].poi_id: d for n, d in got.items()}
 
-        image = png_bytes(_tile_image(page, box, places))
+        image = png_bytes(marked_tile(page, box, [p.pixel_xy for p in places]))
         return self._cache.get_or_ask(llm, text, image, parse, salt, system=poi_system_prompt(sheet))
 
 
@@ -231,31 +236,3 @@ def _nearby(poi: POICandidate, readable: list[POICandidate]) -> list[str]:
 
 def _option_lines(drafts: Sequence[str]) -> str:
     return "\n".join(f"  {LETTERS[i]}. 「{d}」" for i, d in enumerate(drafts[: len(LETTERS)]))
-
-
-def _by_tile(page: Image.Image, places: list[POICandidate]) -> dict[Box, list[POICandidate]]:
-    """Each place in the tile (of the first pass's grid) where it sits farthest from the edges."""
-    boxes = crop_boxes(*page.size)
-    tiles: dict[Box, list[POICandidate]] = {}
-    for poi in places:
-        x, y = poi.pixel_xy
-
-        def margin(box: Box, x: int = x, y: int = y) -> int:
-            return min(x - box[0], box[2] - 1 - x, y - box[1], box[3] - 1 - y)
-
-        tiles.setdefault(max(boxes, key=margin), []).append(poi)
-    return tiles
-
-
-def _tile_image(page: Image.Image, box: Box, places: list[POICandidate]) -> Image.Image:
-    tile = page.crop(box).convert("RGB")
-    scale = min(JUDGE_MAX_PX / max(tile.size), 2.0)
-    big = tile.resize((round(tile.width * scale), round(tile.height * scale)), Image.Resampling.LANCZOS)
-    draw = ImageDraw.Draw(big)
-    font = ImageFont.load_default(size=26)
-    r = _CIRCLE_PX
-    for n, poi in enumerate(places, start=1):
-        cx, cy = (poi.pixel_xy[0] - box[0]) * scale, (poi.pixel_xy[1] - box[1]) * scale
-        draw.ellipse((cx - r, cy - r, cx + r, cy + r), outline=(230, 0, 0), width=3)
-        draw.text((cx + r + 2, cy - r - 24), str(n), fill=(230, 0, 0), font=font, stroke_width=3, stroke_fill="white")
-    return big

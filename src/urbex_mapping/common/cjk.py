@@ -1,4 +1,4 @@
-"""Chinese/Japanese text helpers shared by the stages that compare names (understanding, georeference).
+"""Chinese/Japanese text helpers shared by the stages that compare names (understanding, georeference, diff).
 
 Pre-1946 Japanese sheets print traditional character forms (驛, 學, 寶 …) where modern sources
 (OpenStreetMap, gazetteers) use the post-war forms (駅, 学, 宝). To compare two names, map both
@@ -50,3 +50,29 @@ def readings_agree(a: str, b: str) -> bool:
         return False
     alike = sum(p == q != ILLEGIBLE_CHAR for p, q in zip(x, y, strict=True))
     return alike >= max(1, len(x) // 2)
+
+
+MIN_CONTAINED = 3  # 東福寺 inside 東福寺本堂, but not 東山 inside 東山区
+
+
+def name_key(text: str) -> str:
+    """Comparison key of a place name: `modern_forms`, with a trailing 駅 dropped (稻荷驛 = 稲荷)."""
+    key = modern_forms(text)
+    return key[:-1] if len(key) > 2 and key.endswith("駅") else key
+
+
+def legible_count(label: str) -> int:
+    return sum(c != ILLEGIBLE_CHAR for c in label)
+
+
+def name_matches(label: str, name: str, *, same_kind: bool = True) -> bool:
+    """A printed label names a modern feature: equal keys, "?" as one character of the same length, or one
+    containing the other (3+ characters) — the last only for a feature of the label's kind (`same_kind`:
+    清閑寺 is not the underpass 清閑寺横断地下道)."""
+    a, b = name_key(label), name_key(name)
+    if ILLEGIBLE_CHAR in a:
+        return len(a) == len(b) and all(x in (ILLEGIBLE_CHAR, y) for x, y in zip(a, b, strict=True))
+    if a == b:
+        return True
+    short, long_ = sorted((a, b), key=len)
+    return same_kind and len(short) >= MIN_CONTAINED and short in long_

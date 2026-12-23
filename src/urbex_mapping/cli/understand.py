@@ -14,6 +14,7 @@ from urbex_mapping.contracts.raw_map_asset import read_raw_assets
 from urbex_mapping.understanding.annotate import STAGE_NAME, Annotator, annotate_assets
 from urbex_mapping.understanding.extract import ResponseCache
 from urbex_mapping.understanding.judge import Judge
+from urbex_mapping.understanding.recheck import Rechecker
 from urbex_mapping.understanding.tiling import crop_boxes, pass_offset
 
 log = logging.getLogger(__name__)
@@ -53,6 +54,9 @@ def understand_run(
         if settings.understanding_judge:  # 2 votes per tile of the first grid, plus some tie/context calls
             tiles = sum(len(crop_boxes(a.width, a.height)) for a in assets)
             judge_calls = f" + up to {2 * tiles} judge call(s) (more on splits)"
+        if settings.understanding_recheck:  # one per tile with places a pass missed, then judging the new ones
+            tiles = sum(len(crop_boxes(a.width, a.height)) for a in assets)
+            judge_calls += f" + up to {tiles} recheck call(s)"
         typer.echo(
             f"{len(assets)} asset(s): up to {crops} crop call(s) + {paged} page-kind call(s){judge_calls}, "
             "minus anything cached or found not to be a map"
@@ -74,7 +78,8 @@ def understand_run(
     out_dir = settings.processed_dir / STAGE_NAME
     cache = ResponseCache(out_dir / "llm_cache")
     judge = Judge(llm, client(settings.llm_tie_breaker_model), cache) if settings.understanding_judge else None
-    annotator = Annotator(llm, cache, passes=passes, judge=judge)
+    rechecker = Rechecker(llm, cache) if settings.understanding_recheck and passes > 1 else None
+    annotator = Annotator(llm, cache, passes=passes, judge=judge, rechecker=rechecker)
     try:
         report = annotate_assets(assets, settings.raw_dir, out_dir, annotator, limit=limit)
     except DeadlineReached as stop:

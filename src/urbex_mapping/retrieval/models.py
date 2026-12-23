@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
-from urbex_mapping.contracts.raw_map_asset import SourceGeoreference
+from urbex_mapping.contracts.raw_map_asset import CatalogueExtent, SourceGeoreference
 
 
 @dataclass(frozen=True)
@@ -19,6 +19,8 @@ class AssetRef:
     source_url: str
     license_note: str
     georeference: SourceGeoreference | None
+    # Keyword-only with a default, so site refs can add their own required fields after it.
+    catalogue_extent: CatalogueExtent | None = field(default=None, kw_only=True)
 
 
 @dataclass(frozen=True)

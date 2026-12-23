@@ -19,12 +19,12 @@ import numpy as np
 import numpy.typing as npt
 
 from tests.fakes import FIXTURES, FakeGazetteer
-from urbex_mapping.common.geo import BBox
+from urbex_mapping.common.geo import BBox, tokyo_to_wgs84
 from urbex_mapping.common.osm import OsmFeature
+from urbex_mapping.common.projection import LocalProjection
 from urbex_mapping.contracts.map_annotation import MapAnnotation
 from urbex_mapping.contracts.raw_map_asset import RawMapAsset
 from urbex_mapping.georeference.georeference import Georeferencer
-from urbex_mapping.georeference.projection import LocalProjection
 
 _DIR = FIXTURES / "georeference" / "stanford_xk687yp0207"
 _REGION = BBox(135.60, 34.80, 136.00, 35.15)  # "around Kyoto": no corner coordinates used
@@ -54,13 +54,6 @@ def _truth(frame: dict[str, Any]) -> tuple[npt.NDArray[np.float64], npt.NDArray[
 def _project(h: npt.NDArray[np.float64], x: float, y: float) -> tuple[float, float]:
     u, v, w = h @ np.array([x, y, 1.0])
     return float(u / w), float(v / w)
-
-
-def _tokyo_to_wgs84(lon: float, lat: float) -> tuple[float, float]:
-    return (
-        lon - 0.000046038 * lat - 0.000083043 * lon + 0.01004,
-        lat - 0.00010695 * lat + 0.000017464 * lon + 0.0046017,
-    )
 
 
 def _asset(annotation: MapAnnotation) -> RawMapAsset:
@@ -105,7 +98,7 @@ def test_a_real_sheet_georeferences_itself_from_its_names() -> None:
                 frame["lat_n"] + gy * (frame["lat_s"] - frame["lat_n"]),
             )
             px, py = _project(to_px, *tokyo)
-            true = _tokyo_to_wgs84(*_project(to_tokyo, px, py))
+            true = tokyo_to_wgs84(*_project(to_tokyo, px, py))
             fitted = (a * px + b * py + c, d * px + e * py + f)
             errors.append(math.dist(metres.to_m(*fitted), metres.to_m(*true)))
     assert float(np.median(errors)) <= _MAX_MEDIAN_M

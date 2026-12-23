@@ -46,6 +46,9 @@ class Settings(BaseSettings):
     # removed confident misreadings (3 → 0) at ~2× stage 2's calls (spike 06).
     understanding_judge: bool = True
     llm_tie_breaker_model: str = "sonnet"
+    # A pass that missed a place gets one more look at that spot: ~200 places a sheet were seen by one pass
+    # only (spike 09). One call per tile and pass with such places, plus judging the newly accepted ones.
+    understanding_recheck: bool = True
 
     # Stanford sheets: IIIF width fetched (half the ~14,600 px scan keeps names ~20–30 px, spike 04) and the
     # model that transcribes each sheet's printed date note (one call per sheet, cached).

@@ -16,7 +16,7 @@ import logging
 import math
 from collections.abc import Iterator
 from pathlib import Path
-from typing import Any, Literal
+from typing import Any, Literal, Protocol
 from urllib.parse import urlencode
 
 from pydantic import BaseModel, ConfigDict
@@ -274,6 +274,17 @@ def parse_elements(elements: list[dict[str, Any]]) -> list[OsmFeature]:
             )
         )
     return features
+
+
+class Gazetteer(Protocol):
+    """Today's features by area: Overpass (`OsmGazetteer`) or an extract (`osm_extract.OsmExtractGazetteer`)."""
+
+    @property
+    def source_version(self) -> str:
+        """Names the data (e.g. an extract's file), so a new one re-runs the stages that read it."""
+        ...
+
+    def features(self, bbox: BBox) -> list[OsmFeature]: ...
 
 
 class OsmGazetteer:

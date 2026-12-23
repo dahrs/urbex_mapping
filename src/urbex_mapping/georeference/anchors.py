@@ -1,9 +1,8 @@
 """Candidate anchors: stage 2 names matched to today's named features (ROADMAP stage 3 plan, step 2).
 
 A name only *proposes* a control point; `fit.ransac` accepts it when it agrees geometrically with the
-others. Names are compared through `modern_forms` (old and new character forms) with a trailing 駅
-dropped, "?" as a one-character wildcard, or one name containing the other (≥3 characters) — the last
-only when the feature is of the POI's kind (清閑寺 is not the underpass 清閑寺横断地下道).
+others. Names are compared by `common.cjk.name_matches` (old and new character forms, "?" wildcards, a
+contained name only for a feature of the POI's kind).
 """
 
 from __future__ import annotations
@@ -11,13 +10,12 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass
 
-from urbex_mapping.common.cjk import modern_forms
+from urbex_mapping.common.cjk import MIN_CONTAINED, legible_count, name_key, name_matches
 from urbex_mapping.common.osm import KINDS_OF_ICON_CLASS, OsmFeature
+from urbex_mapping.common.projection import LocalProjection
 from urbex_mapping.contracts.map_annotation import ILLEGIBLE_CHAR, POICandidate
-from urbex_mapping.georeference.projection import LocalProjection
 
 MIN_LEGIBLE = 2  # one legible character matches far too many names
-MIN_CONTAINED = 3  # 東福寺 inside 東福寺本堂, but not 東山 inside 東山区
 # OSM often maps one site several times (a temple's grounds and its main hall): one candidate per site.
 SAME_SITE_M = 150.0
 
@@ -38,26 +36,6 @@ class Place:
     def unique(self) -> bool:
         """Only unique names may seed a fit: a repeated name (three 八幡神社) seeds wrong fits (spike 07)."""
         return len(self.candidates) == 1
-
-
-def name_key(text: str) -> str:
-    key = modern_forms(text)
-    return key[:-1] if len(key) > 2 and key.endswith("駅") else key
-
-
-def legible_count(label: str) -> int:
-    return sum(c != ILLEGIBLE_CHAR for c in label)
-
-
-def name_matches(label: str, name: str, *, same_kind: bool = True) -> bool:
-    """`same_kind`: whether the feature is of the POI's kind; a partial (contained) name needs it."""
-    a, b = name_key(label), name_key(name)
-    if ILLEGIBLE_CHAR in a:
-        return len(a) == len(b) and all(x in (ILLEGIBLE_CHAR, y) for x, y in zip(a, b, strict=True))
-    if a == b:
-        return True
-    short, long_ = sorted((a, b), key=len)
-    return same_kind and len(short) >= MIN_CONTAINED and short in long_
 
 
 def is_anchor_label(poi: POICandidate) -> bool:

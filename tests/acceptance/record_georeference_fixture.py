@@ -11,10 +11,11 @@ from __future__ import annotations
 import json
 
 from tests.fakes import FIXTURES
+from urbex_mapping.common.cjk import name_matches
 from urbex_mapping.common.config import get_settings
 from urbex_mapping.common.osm import QUERIES, parse_elements
 from urbex_mapping.contracts.map_annotation import MapAnnotation
-from urbex_mapping.georeference.anchors import is_anchor_label, name_matches
+from urbex_mapping.georeference.anchors import is_anchor_label
 
 SPIKE = get_settings().processed_dir / "understanding" / "spike07"
 OUT = FIXTURES / "georeference" / "stanford_xk687yp0207"

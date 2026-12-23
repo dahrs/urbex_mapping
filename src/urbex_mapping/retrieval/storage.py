@@ -72,6 +72,7 @@ class AssetStore:
             source_url=ref.source_url,
             license_note=ref.license_note,
             georeference=ref.georeference,
+            catalogue_extent=ref.catalogue_extent,
             local_path=local_path,
             content_hash=content_hash,
             mime_type=image.mime_type,

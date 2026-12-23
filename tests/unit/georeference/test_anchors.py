@@ -3,43 +3,10 @@ from __future__ import annotations
 import pytest
 
 from tests.fakes import georef_poi, osm_feature
-from urbex_mapping.georeference.anchors import find_candidates, is_anchor_label, name_key, name_matches
-from urbex_mapping.georeference.projection import LocalProjection
+from urbex_mapping.common.projection import LocalProjection
+from urbex_mapping.georeference.anchors import find_candidates, is_anchor_label
 
 PROJECTION = LocalProjection(135.8, 34.95)
-
-
-def test_name_key_modernises_forms_and_drops_a_trailing_station_suffix() -> None:
-    assert name_key("稻荷驛") == "稲荷"
-    assert name_key("駅") == "駅"  # too short to drop
-    assert name_key("京都駅") == "京都"
-
-
-@pytest.mark.parametrize(
-    ("label", "name"),
-    [
-        ("勸修寺", "勧修寺"),  # old vs new form
-        ("稻荷驛", "稲荷"),
-        ("??天皇陵", "朱雀天皇陵"),  # wildcards, same length
-        ("東福寺", "東福寺本堂"),  # containment, 3+ characters
-        ("妙法院", "妙法院門跡"),
-    ],
-)
-def test_name_matches(label: str, name: str) -> None:
-    assert name_matches(label, name)
-
-
-@pytest.mark.parametrize(
-    ("label", "name"),
-    [
-        ("??天皇陵", "天皇陵"),  # wildcards need the same length
-        ("東山", "東山区"),  # containment needs 3+ characters
-        ("仁明天皇陵", "朱雀天皇陵"),
-        ("?寺", "東福寺"),
-    ],
-)
-def test_name_does_not_match(label: str, name: str) -> None:
-    assert not name_matches(label, name)
 
 
 def test_is_anchor_label_needs_an_accepted_poi_with_two_legible_characters() -> None:

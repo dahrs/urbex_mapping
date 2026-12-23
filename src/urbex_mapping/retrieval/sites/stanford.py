@@ -9,7 +9,9 @@ The catalogue only dates the whole series (1915–1942), and a sheet printed fro
 wartime falsifications (ROADMAP §6.1), so each sheet is dated from its own margin note
 (大正十一年測圖昭和二年修正測圖同六年部分修正測圖): `MarginDater` sends the side margins to the LLM,
 which transcribes the note; code turns it into years (`common.japanese_dates`) and the latest is the
-edition year (spec §1). No readable year → the sheet is skipped, never guessed. Index, manifests and
+edition year (spec §1). No readable year → the sheet is skipped, never guessed. The index bounds are
+the printed frame corners in the Tokyo datum (京都近傍 7: within ~10 m of the printed degrees), stored
+as the asset's catalogue extent for stage 3. Index, manifests and
 dates are cached under the source's cache dir, so each is fetched or asked once.
 """
 
@@ -28,6 +30,7 @@ from urbex_mapping.common.claude_cli import LlmClient, parse_json_object
 from urbex_mapping.common.geo import BBox
 from urbex_mapping.common.http import Fetcher
 from urbex_mapping.common.japanese_dates import years_in
+from urbex_mapping.contracts.raw_map_asset import CatalogueExtent
 from urbex_mapping.retrieval.base import MapSource
 from urbex_mapping.retrieval.models import AssetRef, FetchedImage
 
@@ -94,7 +97,7 @@ class MarginDater:
 
 class StanfordSource(MapSource[StanfordSheetRef]):
     name: ClassVar[str] = "stanford"
-    version: ClassVar[str] = "1"
+    version: ClassVar[str] = "2"
 
     def __init__(
         self,
@@ -146,6 +149,7 @@ class StanfordSource(MapSource[StanfordSheetRef]):
                 license_note=_license_note(manifest, sheet),
                 georeference=None,
                 image_url=image_url,
+                catalogue_extent=CatalogueExtent(bounds_lonlat=sheet.bounds.as_tuple(), datum="tokyo"),
             )
 
     def fetch(self, ref: StanfordSheetRef) -> FetchedImage:

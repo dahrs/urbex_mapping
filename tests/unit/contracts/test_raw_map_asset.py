@@ -43,3 +43,9 @@ def test_read_raw_assets_round_trips_in_stored_order(tmp_path: Path) -> None:
 def test_raw_map_asset_rejects_unknown_fields() -> None:
     with pytest.raises(ValidationError):
         RawMapAsset.model_validate({**_asset("test:1").model_dump(), "surprise": 1})
+
+
+def test_raw_map_asset_stored_before_the_catalogue_extent_field_still_reads(tmp_path: Path) -> None:
+    line = _asset("test:1").model_dump_json(exclude={"catalogue_extent"})
+    (tmp_path / MANIFEST_NAME).write_text(line + "\n", encoding="utf-8")
+    assert read_raw_assets(tmp_path)[0].catalogue_extent is None

@@ -18,7 +18,7 @@ from urbex_mapping.common.geo import BBox, flip_tile_row, lonlat_to_tile
 from urbex_mapping.common.http import HttpResponse
 from urbex_mapping.common.osm import OsmFeature
 from urbex_mapping.contracts.map_annotation import ICON_GROUPS, IconGroup, MapAnnotation, POICandidate
-from urbex_mapping.contracts.raw_map_asset import RawMapAsset
+from urbex_mapping.contracts.raw_map_asset import MANIFEST_NAME, RawMapAsset
 from urbex_mapping.retrieval.sites.konjaku import BLOCK_LEVELS, CATALOG_URL, MIN_ZOOM, TILE_ROOT
 
 FIXTURES = Path(__file__).resolve().parent.parent / "data" / "fixtures"
@@ -269,3 +269,24 @@ class FakeGazetteer:
     def features(self, bbox: BBox) -> list[OsmFeature]:
         self.calls.append(bbox)
         return self._features
+
+
+def store_annotated(data_dir: Path) -> str:
+    """The synthetic sheet stored (manifest) and annotated under `data_dir`, as stages 1–2 leave it; its hash."""
+    raw = data_dir / "raw"
+    asset = store_raw_asset(raw, Image.new("L", (50, 40)), source_ref="test:sheet")
+    (raw / MANIFEST_NAME).write_text(asset.model_dump_json() + "\n", encoding="utf-8")
+    pois, _ = synthetic_sheet()
+    annotation = MapAnnotation(
+        source_ref=asset.source_ref,
+        asset_content_hash=asset.content_hash,
+        page_kind="map",
+        legend=[],
+        pois=pois,
+        annotated_at=datetime(2026, 12, 17, tzinfo=UTC),
+        stage_version="understanding@test",
+    )
+    out = data_dir / "processed" / "understanding"
+    out.mkdir(parents=True)
+    (out / f"{asset.content_hash}.json").write_text(annotation.model_dump_json(), "utf-8")
+    return asset.content_hash

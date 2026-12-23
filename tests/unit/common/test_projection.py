@@ -3,7 +3,7 @@ from __future__ import annotations
 import pytest
 
 from urbex_mapping.common.geo import BBox
-from urbex_mapping.georeference.projection import LocalProjection
+from urbex_mapping.common.projection import LocalProjection
 
 
 def test_local_projection_round_trips_and_is_centred_on_the_box() -> None:

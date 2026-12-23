@@ -31,6 +31,9 @@ change just because an implementation detail does.
 - A source that serves imagery already aligned to the modern world (e.g. web-map tiles) records
   that in `georeference`: the image's bounds as `(west, south, east, north)` in WGS84 plus the CRS
   of its pixel grid (e.g. `EPSG:3857`). Null when the source provides no alignment.
+- A source whose catalogue says where a sheet's printed frame lies (e.g. Stanford's index map: the frame
+  corners) records it as `catalogue_extent`: the bounds plus their datum (`wgs84`, `tokyo`). It is not an
+  alignment — which pixels the corners are is unknown — so stage 3 still fits the sheet (amended 2026-12-22).
 - **Edition cutoff**: only maps whose `edition_year` (latest possible year of the content) is
   known and ≤ the configured maximum (default 1936) are retrieved. Japanese army survey maps were
   deliberately falsified from ~1937 (ROADMAP §6.1); an unknown year is skipped, not guessed. When
@@ -76,7 +79,8 @@ change just because an implementation detail does.
 - `confidence` must not be the model's own self-reported score taken at face value — it must be
   derived from a cross-check (e.g. legend-symbol consistency, agreement across repeated passes).
   Currently: the share of independent passes (each over a differently-offset crop grid) that
-  detected the POI.
+  detected the POI. A place some pass missed gets one more look at that spot (circled, the readers'
+  labels not shown); "present" counts as one more pass finding it (amended 2026-12-22, spike 10).
   Passes that found the same place but disagree on its `IconGroup` also send it to review; "other"
   is no opinion and disagrees with nothing (amended 2026-12-17, spike 09).
 - Any `POICandidate` below the confidence threshold must be routed to `review_status =
@@ -106,6 +110,10 @@ change just because an implementation detail does.
 - A control point from a §2 name is only proposed by the name; it is accepted when it agrees
   geometrically with the others (RANSAC), and names that repeat in the search area never seed the
   fit (amended 2026-12-17, spike 07).
+- With a `catalogue_extent` (§1), anchors are searched for only in that frame (plus a margin), and the fit
+  is measured against the printed frame found in the image (`frame_check`): a median error over the
+  leave-one-out gate flags the map `low_confidence`, and no POI's radius is smaller than the error measured
+  at its pixel. The check never lifts a map the other gates flagged (amended 2026-12-22).
 - If the `RawMapAsset` carries a source `georeference` (§1), stage 3 may adopt it
   (`transform_kind = source_provided`) instead of fitting control points. With no control points
   there's no holdout error, so such a map is marked `unverified` unless it has been checked
@@ -115,7 +123,9 @@ change just because an implementation detail does.
 
 - Given a `GeoreferencedMap` and a modern reference POI layer, produces a `MapDiff`: per
   warped POI, a `status` (`matched` / `missing_in_modern` / `new_in_modern` /
-  `control_point`) and a `highlight_priority`.
+  `control_point` / `unclear`) and a `highlight_priority`. `unclear`: nothing to compare (no modern
+  category for its class, neither label nor symbol), a place outside the map frame (legend, margin
+  notes), or a missing claim withheld because the map's fit is not `ok` (amended 2026-12-22).
 - A POI that was used as a control point in §3 gets `status = control_point` and is excluded
   from matched/missing classification — it was forced to align with a modern feature, so
   "matching" it proves nothing.

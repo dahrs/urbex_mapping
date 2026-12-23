@@ -45,6 +45,17 @@ class WarpedPOI(BaseModel):
     uncertainty_radius_m: float = Field(gt=0)
 
 
+class FrameCheck(BaseModel):
+    """The fit against the sheet's printed frame, found in the image near where the fit puts the catalogue's
+    corners: an error measured independently of the anchors (georeference/frame.py)."""
+
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+    corners_px: list[tuple[float, float]] = Field(description="frame corners found, tl, tr, bl, br (spec §0)")
+    error_m_median: float = Field(ge=0, description="over a 5 × 5 grid of the frame")
+    error_m_max: float = Field(ge=0)
+
+
 class GeoreferencedMap(BaseModel):
     model_config = ConfigDict(frozen=True, extra="forbid")
 
@@ -60,6 +71,8 @@ class GeoreferencedMap(BaseModel):
     holdout_error_m_p90: float | None = Field(description="90th percentile of the control points' LOO errors")
     quality: Quality
     quality_reasons: list[str]
+    # None: no catalogue corners, no fit, or the frame not found where the fit puts it.
+    frame_check: FrameCheck | None = None
     pois_modern: list[WarpedPOI]
     georeferenced_at: datetime
     stage_version: str

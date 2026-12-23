@@ -137,9 +137,10 @@ package, CLI module, fixtures, processed data, tests. The rules that matter when
   `data/raw/cache/<source>/`.
 - Experiments go in `spikes/<nn>_<topic>/`, never in `src/`.
 
-Current state: `cli/` (app, retrieve, understand), `common/` (config, logging, geo, http,
-claude_cli), `contracts/` (raw_map_asset, map_annotation), `retrieval/` (stage 1: NDL, Konjaku),
-`understanding/` (stage 2).
+Current state: `cli/` (app, retrieve, understand, georef, diff), `common/` (config, logging, geo,
+projection, http, claude_cli, cjk, osm, osm_extract, japanese_dates), `contracts/` (raw_map_asset,
+map_annotation, georeferenced_map, map_diff), `retrieval/` (stage 1: NDL, Konjaku, Stanford),
+`understanding/` (stage 2), `georeference/` (stage 3), `diff/` (stage 4).
 
 ## LLM prompts
 

@@ -24,7 +24,8 @@ from urbex_mapping.common.logging import configure_logging  # noqa: E402
 from urbex_mapping.contracts.map_annotation import MapAnnotation  # noqa: E402
 from urbex_mapping.understanding.annotate import Annotator  # noqa: E402
 from urbex_mapping.understanding.extract import ResponseCache  # noqa: E402
-from urbex_mapping.understanding.judge import Judge, _by_tile, is_judged  # noqa: E402
+from urbex_mapping.understanding.judge import Judge, is_judged  # noqa: E402
+from urbex_mapping.understanding.tiling import tile_of_each  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).parent))
 from analyse import OUT, TITLE, YEAR, _no_call  # noqa: E402
@@ -44,7 +45,8 @@ def main() -> None:
         status = Counter(p.review_status for p in a.pois)
         judged = [p for p in a.pois if is_judged(p)]
         print(f"{name}: {len(a.pois)} places, {status['auto_accepted']} accepted, {len(judged)} to judge")
-    tiles = _by_tile(page, [p for p in v8.pois if is_judged(p)])
+    judged = [p for p in v8.pois if is_judged(p)]
+    tiles = tile_of_each(page.size, judged, [p.pixel_xy for p in judged])
     print(f"v8 judge: {len(tiles)} tiles -> >= {2 * len(tiles)} calls (all new: the judged set changed)")
     if "--judge" in sys.argv:
         settings = get_settings()

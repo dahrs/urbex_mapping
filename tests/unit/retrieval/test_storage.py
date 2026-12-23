@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import dataclasses
 import io
 from pathlib import Path
 
@@ -7,7 +8,7 @@ import pytest
 from PIL import Image, UnidentifiedImageError
 
 from tests.fakes import FIXTURES
-from urbex_mapping.contracts.raw_map_asset import MANIFEST_NAME, RawMapAsset
+from urbex_mapping.contracts.raw_map_asset import MANIFEST_NAME, CatalogueExtent, RawMapAsset
 from urbex_mapping.retrieval.models import AssetRef, FetchedImage
 from urbex_mapping.retrieval.storage import AssetStore
 
@@ -78,3 +79,12 @@ def test_asset_store_add_rejects_body_that_is_not_an_image(tmp_path: Path) -> No
     with pytest.raises(UnidentifiedImageError):
         store.add(_ref("a"), FetchedImage(b"<html>error</html>", "image/png"), source="t", stage_version="1")
     assert not store.knows("a")
+
+
+def test_asset_store_add_keeps_the_catalogue_extent(tmp_path: Path) -> None:
+    extent = CatalogueExtent(bounds_lonlat=(135.75, 34.9, 135.875, 35.0), datum="tokyo")
+    ref = dataclasses.replace(_ref("a"), catalogue_extent=extent)
+    asset = AssetStore(tmp_path).add(ref, FetchedImage(JPEG, "image/jpeg"), source="t", stage_version="1")
+
+    assert asset is not None and asset.catalogue_extent == extent
+    assert AssetStore(tmp_path).assets()[0].catalogue_extent == extent

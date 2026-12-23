@@ -1,4 +1,4 @@
-"""A local metric frame (metres east/north of an origin) for fitting: degrees are not isotropic.
+"""A local metric frame (metres east/north of an origin) for fitting and distances: degrees are not isotropic.
 
 Equirectangular around the origin: over a map sheet (~10–20 km) the error is far below a label's
 offset from its feature (~100 m), and any transform fitted in metres stays affine in degrees.

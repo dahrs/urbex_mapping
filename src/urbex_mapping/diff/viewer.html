@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lost places review</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+  :root {
+    --bg: #f7f6f2; --panel: #ffffff; --ink: #1d1d1b; --muted: #6b6a66; --line: #e2e0da;
+    --p1: #c62828; --p2: #ef6c00; --p3: #5c7a99; --matched: #2e7d32; --control: #1565c0;
+    --unclear: #9e9e9e;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/1.4 system-ui, sans-serif; color: var(--ink); background: var(--bg); }
+  .app { display: grid; grid-template-columns: 360px 1fr; height: 100vh; }
+  aside { background: var(--panel); border-right: 1px solid var(--line); display: flex; flex-direction: column; min-height: 0; }
+  header { padding: 12px 16px; border-bottom: 1px solid var(--line); }
+  h1 { font-size: 16px; margin: 0 0 4px; }
+  .summary { color: var(--muted); font-size: 12px; }
+  .filters { padding: 8px 16px; border-bottom: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 13px; }
+  .filters label { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  ol { list-style: none; margin: 0; padding: 0; overflow-y: auto; flex: 1; }
+  li { padding: 8px 16px; border-bottom: 1px solid var(--line); cursor: pointer; display: grid; grid-template-columns: 56px 1fr; gap: 10px; }
+  li:hover, li.active { background: #f2efe7; }
+  li img { width: 56px; height: 56px; border-radius: 4px; object-fit: cover; }
+  .name { font-weight: 600; }
+  .meta { color: var(--muted); font-size: 12px; }
+  .tag { display: inline-block; font-size: 11px; padding: 0 6px; border-radius: 8px; color: #fff; margin-right: 4px; }
+  .unconfirmed { border: 1px dashed var(--muted); color: var(--muted); background: none; }
+  #map { height: 100%; }
+  .popup img { display: block; width: 220px; height: 220px; margin: 6px 0; border-radius: 4px; }
+  .popup a { margin-right: 8px; }
+  @media (max-width: 720px) {
+    .app { grid-template-columns: 1fr; grid-template-rows: 55vh 45vh; }
+    aside { order: 2; border-right: none; border-top: 1px solid var(--line); }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <header>
+      <h1>Lost places review</h1>
+      <div class="summary" id="summary"></div>
+    </header>
+    <div class="filters" id="filters"></div>
+    <ol id="list"></ol>
+  </aside>
+  <div id="map"></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+const DATA = /*DATA*/null;
+const STATUS = {
+  missing_in_modern: { label: "missing", on: true },
+  matched: { label: "matched", color: "var(--matched)", on: false },
+  control_point: { label: "anchor", color: "var(--control)", on: false },
+  unclear: { label: "unclear", color: "var(--unclear)", on: false },
+};
+const PRIORITY = { 1: ["building or site", "var(--p1)"], 2: ["transport", "var(--p2)"], 3: ["terrain / other", "var(--p3)"] };
+const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v.slice(4, -1)).trim();
+const state = { status: Object.fromEntries(Object.entries(STATUS).map(([k, v]) => [k, v.on])), confirmedOnly: false };
+
+const map = L.map("map", { preferCanvas: true });
+L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+  maxZoom: 19, attribution: "&copy; OpenStreetMap contributors",
+}).addTo(map);
+
+const footprints = DATA.geojson.features.filter((f) => f.properties.kind === "footprint");
+const entries = DATA.geojson.features.filter((f) => f.properties.kind === "entry");
+const outline = L.geoJSON({ type: "FeatureCollection", features: footprints }, {
+  style: (f) => ({ color: f.properties.map_quality === "ok" ? "#444" : "#b0a080", weight: 1.5, fill: false,
+                   dashArray: f.properties.map_quality === "ok" ? null : "6 4" }),
+  onEachFeature: (f, layer) => layer.bindTooltip(`${f.properties.title} (${f.properties.edition_year}), fit ${f.properties.map_quality}`),
+}).addTo(map);
+if (footprints.length) map.fitBounds(outline.getBounds()); else map.setView([35.0, 135.75], 11);
+
+function colorOf(p) {
+  if (p.status === "missing_in_modern") return css(PRIORITY[p.highlight_priority][1]);
+  return css(STATUS[p.status].color);
+}
+function radiusOf(p) {
+  if (p.status === "missing_in_modern") return { 1: 8, 2: 7, 3: 4 }[p.highlight_priority];
+  return 3.5;
+}
+function el(tag, text, cls) {
+  const node = document.createElement(tag);
+  if (text != null) node.textContent = text;
+  if (cls) node.className = cls;
+  return node;
+}
+function popup(f) {
+  const p = f.properties, [lon, lat] = f.geometry.coordinates;
+  const box = el("div", null, "popup");
+  box.append(el("div", p.label || (p.icon_class ? `(${p.icon_class} symbol, no label)` : "(no name)"), "name"));
+  const what = p.status === "missing_in_modern" ? `missing — priority ${p.highlight_priority} (${PRIORITY[p.highlight_priority][0]})` : STATUS[p.status].label;
+  box.append(el("div", [what, p.icon_class, p.edition_year].filter(Boolean).join(" · "), "meta"));
+  if (p.description) box.append(el("div", p.description, "meta"));
+  if (p.review_status === "needs_review") box.append(el("div", "detection unconfirmed: seen by one reading pass only", "meta"));
+  if (p.match_name || p.match_ref) box.append(el("div", `today: ${p.match_name || p.match_ref}${p.match_distance_m ? ` (${Math.round(p.match_distance_m)} m)` : ""}`, "meta"));
+  if (p.status === "missing_in_modern" && p.nearest_same_kind_m != null) box.append(el("div", `nearest ${p.icon_class} today: ${Math.round(p.nearest_same_kind_m)} m (radius ${Math.round(p.uncertainty_radius_m)} m)`, "meta"));
+  if (p.reason) box.append(el("div", p.reason, "meta"));
+  const crop = DATA.crops[`${p.source_ref}|${p.poi_id}`];
+  if (crop) { const img = el("img"); img.src = crop; img.alt = "old sheet around this place"; box.append(img); }
+  const links = el("div");
+  const osm = el("a", "OpenStreetMap"); osm.href = `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lon}#map=17/${lat}/${lon}`; osm.target = "_blank";
+  const gm = el("a", "Google Maps"); gm.href = `https://www.google.com/maps/search/?api=1&query=${lat},${lon}`; gm.target = "_blank";
+  links.append(osm, gm); box.append(links);
+  return box;
+}
+
+const layer = L.layerGroup().addTo(map);
+const markers = new Map();
+function visible(p) {
+  return state.status[p.status] && !(state.confirmedOnly && p.review_status === "needs_review");
+}
+function render() {
+  layer.clearLayers(); markers.clear();
+  const order = (f) => (f.properties.status === "missing_in_modern" ? 10 - f.properties.highlight_priority : 0);
+  for (const f of entries.filter((f) => visible(f.properties)).sort((a, b) => order(a) - order(b))) {
+    const p = f.properties, [lon, lat] = f.geometry.coordinates, color = colorOf(p);
+    const m = L.circleMarker([lat, lon], {
+      radius: radiusOf(p), color, weight: p.review_status === "needs_review" ? 1 : 2,
+      dashArray: p.review_status === "needs_review" ? "2 2" : null, fillColor: color,
+      fillOpacity: p.review_status === "needs_review" ? 0.25 : 0.75,
+    }).bindPopup(() => popup(f), { maxWidth: 260 });
+    m.addTo(layer); markers.set(f, m);
+  }
+  renderList();
+}
+function renderList() {
+  const list = document.getElementById("list"); list.replaceChildren();
+  const missing = entries.filter((f) => f.properties.status === "missing_in_modern" && visible(f.properties))
+    .sort((a, b) => a.properties.highlight_priority - b.properties.highlight_priority
+      || (a.properties.review_status === "needs_review") - (b.properties.review_status === "needs_review"));
+  for (const f of missing) {
+    const p = f.properties, li = el("li");
+    const img = el("img"); const crop = DATA.crops[`${p.source_ref}|${p.poi_id}`]; if (crop) img.src = crop; img.alt = "";
+    const text = el("div");
+    text.append(el("div", p.label || `(${p.icon_class} symbol)`, "name"));
+    const tags = el("div");
+    const pr = el("span", `P${p.highlight_priority}`, "tag"); pr.style.background = css(PRIORITY[p.highlight_priority][1]); tags.append(pr);
+    if (p.review_status === "needs_review") tags.append(el("span", "unconfirmed", "tag unconfirmed"));
+    text.append(tags, el("div", [p.icon_class, p.description].filter(Boolean).join(" · "), "meta"));
+    li.append(img, text);
+    li.onclick = () => {
+      document.querySelectorAll("li.active").forEach((n) => n.classList.remove("active")); li.classList.add("active");
+      const [lon, lat] = f.geometry.coordinates; map.setView([lat, lon], 16); markers.get(f)?.openPopup();
+    };
+    list.append(li);
+  }
+  if (!missing.length) list.append(el("li", "No missing places with these filters.", "meta"));
+}
+
+const filters = document.getElementById("filters");
+for (const [key, s] of Object.entries(STATUS)) {
+  const label = el("label"), box = el("input"); box.type = "checkbox"; box.checked = s.on;
+  box.onchange = () => { state.status[key] = box.checked; render(); };
+  const dot = el("span", null, "dot"); dot.style.background = key === "missing_in_modern" ? css("var(--p1)") : css(s.color);
+  label.append(box, dot, document.createTextNode(s.label)); filters.append(label);
+}
+const conf = el("label"), confBox = el("input"); confBox.type = "checkbox";
+confBox.onchange = () => { state.confirmedOnly = confBox.checked; render(); };
+conf.append(confBox, document.createTextNode("confirmed detections only")); filters.append(conf);
+
+const count = (s) => entries.filter((f) => f.properties.status === s).length;
+document.getElementById("summary").textContent =
+  `${footprints.length} sheets · ${count("missing_in_modern")} missing · ${count("matched")} matched · ` +
+  `${count("control_point")} anchors · ${count("unclear")} unclear`;
+render();
+</script>
+</body>
+</html>

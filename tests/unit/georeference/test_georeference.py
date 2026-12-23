@@ -16,11 +16,18 @@ from tests.fakes import (
     synthetic_sheet,
 )
 from urbex_mapping.common.geo import BBox
-from urbex_mapping.contracts.georeferenced_map import GeoreferencedMap
+from urbex_mapping.common.projection import LocalProjection
+from urbex_mapping.contracts.georeferenced_map import FrameCheck, GeoreferencedMap
 from urbex_mapping.contracts.map_annotation import MapAnnotation, POICandidate
-from urbex_mapping.contracts.raw_map_asset import RawMapAsset, SourceGeoreference
-from urbex_mapping.georeference.georeference import Georeferencer, file_hash, georeference_assets
-from urbex_mapping.georeference.projection import LocalProjection
+from urbex_mapping.contracts.raw_map_asset import CatalogueExtent, RawMapAsset, SourceGeoreference
+from urbex_mapping.georeference import georeference as georeference_module
+from urbex_mapping.georeference.georeference import (
+    SHEET_PRIOR_PAD_DEG,
+    Georeferencer,
+    file_hash,
+    georeference_assets,
+    sheet_prior,
+)
 
 PRIOR = BBox(135.6, 34.8, 136.0, 35.15)
 
@@ -180,3 +187,76 @@ def test_georeference_assets_writes_skips_and_redoes_on_a_new_annotation(tmp_pat
 
 def test_stage_version_names_the_gates() -> None:
     assert Georeferencer(FakeGazetteer([]), min_anchors=8, max_holdout_p90_m=250).stage_version.endswith("gates:8,250")
+
+
+def _sheet_extent(shift_lon_deg: float = 0.0) -> CatalogueExtent:
+    """The synthetic sheet's 5000 × 4000 px frame as a catalogue would give it (WGS84), optionally shifted east."""
+    west, north = sheet_lonlat(0, 0)
+    east, south = sheet_lonlat(5000, 4000)
+    return CatalogueExtent(bounds_lonlat=(west + shift_lon_deg, south, east + shift_lon_deg, north), datum="wgs84")
+
+
+def test_sheet_prior_is_the_catalogue_frame_in_wgs84_plus_a_margin(tmp_path: Path) -> None:
+    tokyo = _asset(
+        tmp_path, catalogue_extent=CatalogueExtent(bounds_lonlat=(135.75, 34.9, 135.875, 35.0), datum="tokyo")
+    )
+    prior = sheet_prior(tokyo)
+
+    assert prior is not None
+    assert prior.west == pytest.approx(135.75 - 0.0028 - SHEET_PRIOR_PAD_DEG, abs=0.0005)  # WGS84: ~260 m west
+    assert prior.north == pytest.approx(35.0 + 0.0032 + SHEET_PRIOR_PAD_DEG, abs=0.0005)  # and ~350 m north
+    assert sheet_prior(_asset(tmp_path)) is None
+
+
+def test_georeference_searches_the_sheets_own_frame_when_the_catalogue_gives_it(tmp_path: Path) -> None:
+    pois, features = synthetic_sheet()
+    gazetteer = FakeGazetteer(features)
+    asset = _asset(tmp_path, catalogue_extent=_sheet_extent())
+    result = Georeferencer(gazetteer).georeference(_annotation(asset, pois), "h", asset, PRIOR)
+
+    assert result.quality == "ok"
+    assert gazetteer.calls == [sheet_prior(asset)]
+
+
+def _frame_found_at_the_sheet_corners(path: Path, extent: CatalogueExtent, matrix: object) -> FrameCheck:
+    return FrameCheck(corners_px=[(0, 0), (5000, 0), (0, 4000), (5000, 4000)], error_m_median=0, error_m_max=0)
+
+
+def test_georeference_radius_is_at_least_the_error_the_printed_frame_shows(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(georeference_module, "check_frame", _frame_found_at_the_sheet_corners)
+    pois, features = synthetic_sheet()
+    shift = 500 / LocalProjection(135.8, 35.0).m_per_deg_lon  # the catalogue frame 500 m east of the drawn one
+    asset = _asset(tmp_path, catalogue_extent=_sheet_extent(shift))
+    result = Georeferencer(FakeGazetteer(features)).georeference(
+        _annotation(asset, pois), "h", asset, PRIOR, image_path=tmp_path / "x.png"
+    )
+
+    assert result.frame_check is not None
+    assert all(w.uncertainty_radius_m >= 440 for w in result.pois_modern)  # 500 m, less the fit's own error
+
+
+def test_georeference_gates_a_high_median_error_against_the_printed_frame(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    def far_off(path: Path, extent: CatalogueExtent, matrix: object) -> FrameCheck:
+        return FrameCheck(corners_px=[(0, 0), (5000, 0), (0, 4000), (5000, 4000)], error_m_median=400, error_m_max=600)
+
+    monkeypatch.setattr(georeference_module, "check_frame", far_off)
+    pois, features = synthetic_sheet()
+    asset = _asset(tmp_path, catalogue_extent=_sheet_extent())
+    result = Georeferencer(FakeGazetteer(features)).georeference(
+        _annotation(asset, pois), "h", asset, PRIOR, image_path=tmp_path / "x.png"
+    )
+
+    assert result.quality == "low_confidence"
+    assert result.quality_reasons == ["printed frame: median error 400 m > 300 m"]
+
+
+def test_georeference_without_the_image_skips_the_frame_check(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(georeference_module, "check_frame", lambda *a: pytest.fail("no image, no check"))
+    pois, features = synthetic_sheet()
+    asset = _asset(tmp_path, catalogue_extent=_sheet_extent())
+    result = Georeferencer(FakeGazetteer(features)).georeference(_annotation(asset, pois), "h", asset, PRIOR)
+    assert result.frame_check is None

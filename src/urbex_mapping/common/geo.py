@@ -5,6 +5,9 @@ from __future__ import annotations
 import math
 from collections.abc import Iterator
 from dataclasses import dataclass
+from typing import Literal
+
+from urbex_mapping.contracts.raw_map_asset import CatalogueExtent
 
 # Web Mercator is undefined at the poles; tile math clamps to this latitude.
 _MAX_MERCATOR_LAT = 85.05112878
@@ -39,6 +42,32 @@ class BBox:
 
     def as_tuple(self) -> tuple[float, float, float, float]:
         return (self.west, self.south, self.east, self.north)
+
+
+def tokyo_to_wgs84(lon: float, lat: float) -> tuple[float, float]:
+    """Tokyo datum → WGS84 in Japan, by the standard approximate formulas (a few metres; the shift is ~400 m)."""
+    return (
+        lon - 0.000046038 * lat - 0.000083043 * lon + 0.01004,
+        lat - 0.00010695 * lat + 0.000017464 * lon + 0.0046017,
+    )
+
+
+Corner = Literal["tl", "tr", "bl", "br"]
+CORNERS: tuple[Corner, ...] = ("tl", "tr", "bl", "br")
+
+
+def frame_corners_wgs84(extent: CatalogueExtent) -> dict[Corner, tuple[float, float]]:
+    """A catalogue frame's corners in WGS84 (lon, lat)."""
+    west, south, east, north = extent.bounds_lonlat
+    corners: dict[Corner, tuple[float, float]] = {
+        "tl": (west, north),
+        "tr": (east, north),
+        "bl": (west, south),
+        "br": (east, south),
+    }
+    if extent.datum == "tokyo":
+        return {k: tokyo_to_wgs84(*v) for k, v in corners.items()}
+    return corners
 
 
 def lonlat_to_tile(lon: float, lat: float, zoom: int) -> tuple[int, int]:

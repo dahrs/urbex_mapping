@@ -21,13 +21,15 @@ from urbex_mapping.understanding.merge import (
     group_detections,
     infer_legend,
     merge_groups,
+    sightings,
 )
+from urbex_mapping.understanding.recheck import Rechecker
 from urbex_mapping.understanding.tiling import crop_boxes, pass_offset, to_page
 
 log = logging.getLogger(__name__)
 
 STAGE_NAME = "understanding"
-CODE_VERSION = "8"
+CODE_VERSION = "9"
 
 
 @dataclass
@@ -40,19 +42,31 @@ class UnderstandingReport:
 
 
 class Annotator:
-    def __init__(self, llm: LlmClient, cache: ResponseCache, *, passes: int, judge: Judge | None = None) -> None:
-        """`judge` re-checks the passes' readings of each name (spike 06); None skips it."""
+    def __init__(
+        self,
+        llm: LlmClient,
+        cache: ResponseCache,
+        *,
+        passes: int,
+        judge: Judge | None = None,
+        rechecker: Rechecker | None = None,
+    ) -> None:
+        """`judge` re-checks the passes' readings of each name (spike 06); `rechecker` gives a pass that
+        missed a place a second look at it (spike 09). None skips either."""
         self._llm = llm
         self._cache = cache
         self._passes = passes
         self._judge = judge
+        self._rechecker = rechecker
 
     @property
     def stage_version(self) -> str:
-        names = ["page_kind", "poi_system", "poi_extraction"] + (["judge"] if self._judge else [])
+        names = ["page_kind", "poi_system", "poi_extraction"]
+        names += (["judge"] if self._judge else []) + (["recheck"] if self._rechecker else [])
         version = f"{STAGE_NAME}@{CODE_VERSION}/prompts:{prompt_version(*names)}/model:{self._llm.model}"
         version += f"/passes:{self._passes}"
-        return version + (f"/{self._judge.version}" if self._judge else "")
+        version += f"/{self._judge.version}" if self._judge else ""
+        return version + (f"/{self._rechecker.version}" if self._rechecker else "")
 
     def annotate(self, asset: RawMapAsset, image_path: Path) -> MapAnnotation:
         with Image.open(image_path) as page:
@@ -70,9 +84,17 @@ class Annotator:
             ]
             groups = group_detections(detections)
             pois = merge_groups(groups, passes=self._passes, id_prefix=asset.content_hash[:12])
+            drafts = {poi.poi_id: draft_readings(group) for poi, group in zip(pois, groups, strict=True)}
             if self._judge is not None:
-                drafts = {poi.poi_id: draft_readings(group) for poi, group in zip(pois, groups, strict=True)}
                 pois = self._judge.review(page, asset, pois, drafts)
+            if self._rechecker is not None:
+                accepted = {p.poi_id for p in pois if p.review_status == "auto_accepted"}
+                seen = {poi.poi_id: sightings(group) for poi, group in zip(pois, groups, strict=True)}
+                pois = self._rechecker.review(page, asset, pois, seen, self._passes)
+                if self._judge is not None:
+                    # Judged in a batch of their own, so the first batch's tiles (and cached replies) stay as they were.
+                    newly = {p.poi_id for p in pois if p.review_status == "auto_accepted"} - accepted
+                    pois = self._judge.review(page, asset, pois, drafts, only=newly)
         return MapAnnotation(
             source_ref=asset.source_ref,
             asset_content_hash=asset.content_hash,

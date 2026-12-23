@@ -16,15 +16,15 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-from tests.acceptance.test_georeference import _DIR, _REGION, _asset, _project, _tokyo_to_wgs84, _truth  # noqa: E402
+from tests.acceptance.test_georeference import _DIR, _REGION, _asset, _project, _truth  # noqa: E402
 from tests.fakes import FakeGazetteer  # noqa: E402
 from urbex_mapping.common.config import get_settings  # noqa: E402
-from urbex_mapping.common.geo import BBox  # noqa: E402
+from urbex_mapping.common.geo import BBox, tokyo_to_wgs84  # noqa: E402
 from urbex_mapping.common.osm import QUERIES, OsmFeature, parse_elements  # noqa: E402
 from urbex_mapping.common.osm_extract import OsmExtractGazetteer  # noqa: E402
+from urbex_mapping.common.projection import LocalProjection  # noqa: E402
 from urbex_mapping.contracts.map_annotation import MapAnnotation  # noqa: E402
 from urbex_mapping.georeference.georeference import Georeferencer  # noqa: E402
-from urbex_mapping.georeference.projection import LocalProjection  # noqa: E402
 
 SPIKE = get_settings().processed_dir / "understanding" / "spike07"
 
@@ -55,7 +55,7 @@ def _errors(gazetteer: FakeGazetteer, annotation: MapAnnotation) -> tuple[int, f
                 frame["lat_n"] + gy * (frame["lat_s"] - frame["lat_n"]),
             )
             px, py = _project(to_px, *tokyo)
-            true = _tokyo_to_wgs84(*_project(to_tokyo, px, py))
+            true = tokyo_to_wgs84(*_project(to_tokyo, px, py))
             fitted = (a * px + b * py + c, d * px + e * py + f)
             errors.append(float(np.hypot(*np.subtract(metres.to_m(*fitted), metres.to_m(*true)))))
     return (
@@ -73,9 +73,7 @@ def main() -> None:
     # Spike 08's query area: the printed frame in WGS84, padded 0.01° (candidates.py).
     frame = json.loads((_DIR / "frame.json").read_text("utf-8"))
     corners = [
-        _tokyo_to_wgs84(lon, lat)
-        for lon in (frame["lon_w"], frame["lon_e"])
-        for lat in (frame["lat_s"], frame["lat_n"])
+        tokyo_to_wgs84(lon, lat) for lon in (frame["lon_w"], frame["lon_e"]) for lat in (frame["lat_s"], frame["lat_n"])
     ]
     pad = 0.01
     area = BBox(

@@ -77,6 +77,8 @@ def test_stanford_discover_dates_each_sheet_from_its_margin_and_filters_by_regio
     assert ref.image_url == f"{SERVICE}/full/7320,/0/default.jpg" == ref.source_url
     assert "publicdomain" in ref.license_note and "purl.stanford.edu/xk687yp0207" in ref.license_note
     assert ref.page_index is None and ref.georeference is None
+    assert ref.catalogue_extent is not None and ref.catalogue_extent.datum == "tokyo"  # the index's frame corners
+    assert ref.catalogue_extent.bounds_lonlat == pytest.approx((135.752778, 34.9166665, 135.877778, 35.0))
     margins = [u for u in fetcher.requested if "/pct:" in u]
     assert margins == [f"{SERVICE}/{region}/1318,/0/default.jpg" for region in MARGIN_REGIONS]
     assert len(llm.calls) == 1

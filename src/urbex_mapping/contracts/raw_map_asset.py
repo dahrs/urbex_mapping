@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from datetime import datetime
 from pathlib import Path
+from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -19,6 +20,16 @@ class SourceGeoreference(BaseModel):
     bounds_lonlat: tuple[float, float, float, float] = Field(description="west, south, east, north in WGS84")
 
 
+class CatalogueExtent(BaseModel):
+    """Where the catalogue says the sheet's printed frame lies (e.g. Stanford's index map: the frame corners).
+    Not an alignment of the image: which pixels the corners are is unknown, so stage 3 still fits the sheet."""
+
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+    bounds_lonlat: tuple[float, float, float, float] = Field(description="west, south, east, north")
+    datum: Literal["wgs84", "tokyo"] = Field(description="pre-war Japanese sheets: Tokyo datum, ~400 m off WGS84")
+
+
 class RawMapAsset(BaseModel):
     model_config = ConfigDict(frozen=True, extra="forbid")
 
@@ -31,6 +42,8 @@ class RawMapAsset(BaseModel):
     source_url: str
     license_note: str = Field(min_length=1)
     georeference: SourceGeoreference | None
+    # Added 2026-12-22, after the pilot sheets were stored (they were backfilled from the cached index).
+    catalogue_extent: CatalogueExtent | None = None
     local_path: Path = Field(description="relative to the raw-data dir")
     content_hash: str
     mime_type: str

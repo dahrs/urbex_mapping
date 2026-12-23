@@ -9,10 +9,10 @@ import typer
 from urbex_mapping.common.config import get_settings
 from urbex_mapping.common.geo import BBox
 from urbex_mapping.common.http import PoliteFetcher
-from urbex_mapping.common.osm import OsmGazetteer
+from urbex_mapping.common.osm import Gazetteer, OsmGazetteer
 from urbex_mapping.common.osm_extract import OsmExtractGazetteer
 from urbex_mapping.contracts.raw_map_asset import read_raw_assets
-from urbex_mapping.georeference.georeference import STAGE_NAME, Gazetteer, Georeferencer, georeference_assets
+from urbex_mapping.georeference.georeference import STAGE_NAME, Georeferencer, georeference_assets
 
 georef_app = typer.Typer(no_args_is_help=True, help="Stage 3: place each annotated map on today's map (spec §3).")
 
@@ -24,7 +24,8 @@ def georef_run(
     prior: Annotated[
         BBox | None,
         typer.Option(
-            parser=BBox.parse, help="west,south,east,north the maps lie in. Default: URBEX_GEOREF_PRIOR_BBOX."
+            parser=BBox.parse,
+            help="west,south,east,north for maps with no catalogue frame. Default: URBEX_GEOREF_PRIOR_BBOX.",
         ),
     ] = None,
 ) -> None:
@@ -53,6 +54,7 @@ def georef_run(
         out_dir,
         Georeferencer(gazetteer),
         prior or BBox.parse(settings.georef_prior_bbox),
+        raw_dir=settings.raw_dir,
     )
     quality = ", ".join(f"{n} {q}" for q, n in sorted(report.quality.items())) or "none"
     typer.echo(

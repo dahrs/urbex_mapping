@@ -17,7 +17,7 @@ from dataclasses import dataclass
 from statistics import median
 
 from urbex_mapping.common.cjk import readings_agree
-from urbex_mapping.contracts.map_annotation import ICON_GROUPS, ILLEGIBLE_CHAR, LegendEntry, POICandidate
+from urbex_mapping.contracts.map_annotation import ICON_GROUPS, ILLEGIBLE_CHAR, IconGroup, LegendEntry, POICandidate
 from urbex_mapping.understanding.extract import CropDetection
 
 ACCEPT_CONFIDENCE = 1.0
@@ -26,6 +26,14 @@ ACCEPT_CONFIDENCE = 1.0
 DEFAULT_RADIUS_PX = 80
 # Printed symbols are ~15–20 px; two readings closer than this are the same mark.
 SAME_MARK_PX = 20
+
+
+@dataclass(frozen=True)
+class Sightings:
+    """Which passes found a place, and the kinds of place they saw there."""
+
+    passes: frozenset[int]
+    groups: frozenset[IconGroup]
 
 
 @dataclass(frozen=True)
@@ -81,6 +89,17 @@ def group_detections(detections: list[PageDetection], radius_px: int = DEFAULT_R
     return sorted(_groups(detections, radius_px), key=lambda g: (_center(g)[1], _center(g)[0]))
 
 
+def sightings(group: list[PageDetection]) -> Sightings:
+    return Sightings(
+        frozenset(m.pass_index for m in group), frozenset(ICON_GROUPS[m.detection.category] for m in group)
+    )
+
+
+def kinds_agree(groups: frozenset[IconGroup]) -> bool:
+    """At most one kind of place besides "other", which is no opinion (spike 09)."""
+    return len(groups - {"other"}) <= 1
+
+
 def draft_readings(group: list[PageDetection]) -> list[str]:
     """The group's distinct labels, most often read first (ties: first read first)."""
     labels = [m.detection.label for m in group if m.detection.label]
@@ -101,8 +120,9 @@ def merge_groups(groups: list[list[PageDetection]], *, passes: int, id_prefix: s
         label = _most_legible(_most_common_all([d.label for d in found]))
         # Translation/modern name come from a detection that read the chosen label, so they describe it.
         source = next((d for d in found if d.label == label), found[0])
-        confidence = len({m.pass_index for m in group}) / passes
-        agreed = len({ICON_GROUPS[d.category] for d in found} - {"other"}) <= 1
+        seen = sightings(group)
+        confidence = len(seen.passes) / passes
+        agreed = kinds_agree(seen.groups)
         cx, cy = _center(group)
         pois.append(
             POICandidate(

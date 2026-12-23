@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import pytest
 
-from urbex_mapping.common.cjk import has_kana, modern_forms, readings_agree
+from urbex_mapping.common.cjk import has_kana, legible_count, modern_forms, name_key, name_matches, readings_agree
 
 
 def test_modern_forms_maps_old_character_forms_to_post_war_ones() -> None:
@@ -52,3 +52,45 @@ def test_readings_agree_on_forms_spacing_and_illegible_characters(a: str, b: str
 )
 def test_readings_disagree_on_length_a_different_character_or_too_little_read(a: str, b: str) -> None:
     assert not readings_agree(a, b)
+
+
+def test_name_key_modernises_forms_and_drops_a_trailing_station_suffix() -> None:
+    assert name_key("稻荷驛") == "稲荷"
+    assert name_key("駅") == "駅"  # too short to drop
+    assert name_key("京都駅") == "京都"
+
+
+@pytest.mark.parametrize(
+    ("label", "name"),
+    [
+        ("勸修寺", "勧修寺"),  # old vs new form
+        ("稻荷驛", "稲荷"),
+        ("??天皇陵", "朱雀天皇陵"),  # wildcards, same length
+        ("東福寺", "東福寺本堂"),  # containment, 3+ characters
+        ("妙法院", "妙法院門跡"),
+    ],
+)
+def test_name_matches(label: str, name: str) -> None:
+    assert name_matches(label, name)
+
+
+@pytest.mark.parametrize(
+    ("label", "name"),
+    [
+        ("??天皇陵", "天皇陵"),  # wildcards need the same length
+        ("東山", "東山区"),  # containment needs 3+ characters
+        ("仁明天皇陵", "朱雀天皇陵"),
+        ("?寺", "東福寺"),
+    ],
+)
+def test_name_does_not_match(label: str, name: str) -> None:
+    assert not name_matches(label, name)
+
+
+def test_name_matches_a_contained_name_only_for_a_feature_of_the_same_kind() -> None:
+    assert not name_matches("清閑寺", "清閑寺横断地下道", same_kind=False)
+    assert name_matches("清閑寺", "清閑寺", same_kind=False)
+
+
+def test_legible_count_skips_illegible_characters() -> None:
+    assert legible_count("??天皇陵") == 3

@@ -76,8 +76,8 @@ out usage limits by itself (hourly retries); `--until` stops it cleanly, and the
 everything already answered from the cache.
 
 `scripts/nightly_understand.sh` does this unattended for the Stanford sheets: cron runs it at 19:30
-(`crontab -l`, line tagged `# urbex nightly understand`), it runs stage 2 until 07:00 then stage 3,
-logs to `logs/nightly_understand_<date>.out`, skips the night if the external drive isn't mounted,
+(`crontab -l`, line tagged `# urbex nightly understand`), it runs stage 2 until 07:00 then stages 3
+and 4, logs to `logs/nightly_understand_<date>.out`, skips the night if the external drive isn't mounted,
 and removes its own cron line once every sheet is annotated and placed.
 
 One `data/processed/understanding/<image hash>.json` per image: page kind, inferred legend, and POIs
@@ -89,23 +89,31 @@ cached in `data/processed/understanding/llm_cache/`, so re-runs only pay for wha
 Each name is read twice (two offset crop grids), then a judge re-checks every tile: it picks the
 draft reading that matches the print, or rejects them and marks the doubtful characters as `?`;
 Sonnet breaks split votes. Turn it off with `URBEX_UNDERSTANDING_JUDGE=false`; the tie-breaker
-model is `URBEX_LLM_TIE_BREAKER_MODEL` (default `sonnet`).
+model is `URBEX_LLM_TIE_BREAKER_MODEL` (default `sonnet`). A place only one pass found gets one more
+look (the spot circled, one call per tile); if the model sees a symbol or name there, it counts as
+found by both. Turn it off with `URBEX_UNDERSTANDING_RECHECK=false`.
 
 ## Placing maps on today's map (stage 3)
 
 ```bash
-uv run urbex georef run --source stanford                       # prior: URBEX_GEOREF_PRIOR_BBOX (Kyoto–Osaka–Nara)
-uv run urbex georef run --prior 135.70,34.90,135.90,35.05       # another area the maps lie in
+uv run urbex georef run --source stanford                       # each sheet searched in its own catalogue frame
+uv run urbex georef run --prior 135.70,34.90,135.90,35.05       # the area, for maps without one
 ```
 
 Each accepted name with 2+ legible characters is looked up among today's OpenStreetMap places
-inside the prior box; only names found once seed the fit, and RANSAC keeps the places that agree
+inside the sheet's catalogue frame (Stanford's index gives each sheet's corners) or, without one, the
+prior box (`URBEX_GEOREF_PRIOR_BBOX`); only names found once seed the fit, and RANSAC keeps the places that agree
 geometrically. Result per image: `data/processed/georeference/<image hash>.json` with the affine
 pixel → lon/lat transform, the control points with their leave-one-out error, every POI's lon/lat
 with an uncertainty radius, and a quality flag (`ok`, `low_confidence` below 6 anchors or above
 300 m leave-one-out p90, `failed`, `unverified` for tile sources already aligned). A sheet already
 placed is skipped unless its annotation or the code/data changed; a different `--prior` alone does
 not count, so delete its result to refit it.
+
+With catalogue corners, the fit is also checked against the sheet's printed frame, found in the image
+near where the fit puts the corners: `frame_check` gives the median and worst error over the frame, a
+median above 300 m makes the sheet `low_confidence`, and no place's radius is smaller than the error
+measured where it is.
 
 Today's OpenStreetMap comes from a Geofabrik extract read offline (`common/osm_extract.py`, pyosmium):
 the public Overpass servers were at capacity or down for days. One manual download per region, into
@@ -121,6 +129,25 @@ The first stage 3 run indexes it once (~7 min, ~1.3 GB RAM for Kansai's 358 MB) 
 `<extract>.<hash>.features.json` beside it. A new extract file name re-runs every fit.
 `URBEX_OSM_EXTRACT=""` asks overpass-api.de live instead, within its usage policy (its robots.txt
 rule read as aimed at crawlers), with answers cached in `data/processed/georeference/osm_cache/`.
+
+## Finding what is gone (stage 4)
+
+```bash
+uv run urbex diff run --source stanford
+xdg-open data/processed/diff/index.html      # or copy it anywhere: the page is self-contained
+```
+
+Every placed place is compared with today's OpenStreetMap: `control_point` (used to place the sheet),
+`matched` (same name within twice its radius, or the same kind of place within its radius),
+`missing_in_modern` (nothing of its kind within its radius) with a priority — 1 buildings and sites,
+2 transport, 3 terrain, where most "losses" are places OSM never mapped — or `unclear` (nothing to
+compare, outside the map frame, or a sheet whose fit isn't `ok`, which gets no missing claims).
+Unconfirmed detections (seen by one reading pass) stay in, marked as such.
+
+Per image: `data/processed/diff/<image hash>.json` and `.geojson` (also every modern feature of a
+compared kind that nothing old matched, `new_in_modern`); for all sheets: `all.geojson` (for QGIS) and
+`index.html`, a review page (Leaflet + OpenStreetMap tiles) listing the missing places with a crop of
+the old sheet and links to OpenStreetMap and Google Maps. A sheet is redone when its fit or the code changed.
 
 ## Environment on the Raspberry Pi (external drive)
 

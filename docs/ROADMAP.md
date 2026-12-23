@@ -67,9 +67,10 @@ are created when their phase starts (§9).
 src/urbex_mapping/
   cli/                 the only boundary layer: app.py (`main`, catch-all + logging setup) and one
                        command module per stage (retrieve.py, then understand.py, ...)
-  common/              shared by every stage: config.py, logging.py, geo.py, http.py, claude_cli.py,
-                       cjk.py (character forms, reading agreement), osm.py (today's OSM features by kind,
-                       stages 3 and 4), japanese_dates.py (era dates → years)
+  common/              shared by every stage: config.py, logging.py, geo.py (bboxes, Tokyo datum, catalogue
+                       frames), http.py, claude_cli.py, cjk.py (character forms, reading agreement, name
+                       matching), osm.py + osm_extract.py (today's OSM features by kind, stages 3 and 4),
+                       projection.py (local metres), japanese_dates.py (era dates → years)
   contracts/           inter-stage artifacts (spec §0–§4), one module each — raw_map_asset.py, then
                        map_annotation.py, georeferenced_map.py, map_diff.py. The only thing one
                        stage may import from another's side (spec §5)
@@ -77,8 +78,9 @@ src/urbex_mapping/
                        storage.py, sites/<site>.py
   understanding/       stage 2 (planned): extraction loop, prompts/, response cache, review queue
   georeference/        stage 3: anchors.py (names → candidate control points), fit.py (RANSAC + affine,
-                       leave-one-out), projection.py, georeference.py (runner, gates, warped POIs)
-  diff/                stage 4 (planned): category map, OSM comparison, GeoJSON + viewer
+                       leave-one-out), frame.py (printed-frame check), georeference.py (runner, gates)
+  diff/                stage 4: compare.py (POI vs OSM, statuses), diff.py (runner), export.py (GeoJSON),
+                       viewer.html (review page template)
   orchestrator/        (planned, Phase 6): run-all + skip logic (spec §5)
 data/                  raw/ and processed/ are gitignored symlinks to the external drive
   fixtures/<stage>/<source>/   checked-in, byte-exact recordings for tests (HTTP and LLM)
@@ -130,6 +132,9 @@ Schemas and their invariants are specified in Spec §0–§4 (`RawMapAsset`, `Ma
   is dated from its printed margin note: the side margins (6 IIIF crops) go to the LLM, which
   transcribes the note; `common/japanese_dates.py` turns 大正十一年…同六年 into years, and the latest
   is the edition year. Unreadable → skipped. 10 scanned sheets cover the Kyoto pilot box.
+  The index bounds are the printed frame corners (Tokyo datum, within ~10 m of the printed degrees on 京都近傍 7),
+  stored as each asset's `catalogue_extent` (2026-12-22; the 10 pilot sheets were backfilled from the cached
+  index, manifest backed up as `manifest.jsonl.bak-20261222`).
 - No generic IIIF adapter yet: NDL and Stanford parse their (different) manifests themselves. Extract the IIIF manifest
   parsing into `common/` when a second IIIF source arrives.
 - **Scale of an all-Japan Konjaku crawl**: Kyoto alone (≈ 11×15 km, 3 layers) is 27 blocks ≈
@@ -195,6 +200,11 @@ implementation time.
   `common.cjk.readings_agree` (old/new forms, `?`). Accepted 141 → 184 on the sheet; with the judge,
   stage 3 gets 40 anchors instead of 31, the same median (68 → 70 m) and a smaller worst case
   (151 → 133 m). The one-pass misses are the remaining limit (see §10).
+- **v2.2 (2026-12-22), recheck** (spike 10): a place some pass missed gets one more look — one call per
+  tile, each such place circled, the readers' labels hidden; "present" counts as one more pass
+  (`understanding/recheck.py`). Spike 10: 29 of 77 one-pass places confirmed, ~7 % false "yes" on decoys,
+  kinds often off (which only sends places to review). Newly accepted places are judged in a batch of
+  their own, so the first judge batch's cached replies stay valid. ~60 recheck calls a sheet + their judging.
 - Not yet: the agentic crop/zoom loop below (spike §7.3 — v1 is the flat per-crop prompt), the
   review queue, reading a printed legend (the NDL sheets have none; legend is inferred).
 
@@ -333,6 +343,22 @@ symbol-only anchors:
   prior, the Osaka/Nara sheets lay mostly outside it and 3 failed: the per-sheet prior from Stanford's
   index bounds (§10) would remove this hand-set box.
 
+#### v2 (2026-12-22): per-sheet prior and printed-frame check
+
+- Prior: a sheet with a `catalogue_extent` is searched in its own frame + 0.01° (`georeference.sheet_prior`);
+  the run's box is the fallback. On the 10 pilot sheets the anchors did not change (same counts and p90s).
+- **Frame check** (`georeference/frame.py`): the fit predicts where the catalogue's corners are; near each, the
+  thick printed border is found, then the frame line closest inside it (85–420 m in); the strip is sheared by
+  the scan's lean (measured, ±1.5 %; the fit's own rotation was ~1° off on 京都近傍 7), tried at several ink
+  levels; a frame must have equal opposite sides (≤0.6 %) and the catalogue's aspect (≤1.5 %). On 京都近傍 7
+  the corners came within ~2 px of the hand-measured ones.
+- Found on 8 of 10 sheets (not 大阪近傍 1 or 京都近傍 3). Fit error against the frame, median / max over a 5 × 5
+  grid: 54–159 m / 121–337 m (max at the frame corners). The radii already in use (LOO p90 + growth, median
+  173–298 m on the `ok` sheets) are larger than what the frame measures, so they are conservative. Two
+  `low_confidence` sheets are placed well by this measure: 奈良近傍 6 (117 m median) and 京都近傍 4 (159 m; its LOO p90
+  is 3,170 m from one bad anchor).
+- Gate: a median frame error > 300 m → `low_confidence`; each POI's radius ≥ the error measured at its pixel.
+
 #### Spike 07 result (2026-12-17): the plan works on a real sheet
 
 `spikes/07_sheet_georef/`: Stanford's 京都東南部 1:25,000 sheet, production stage 2, then steps 2–5
@@ -359,6 +385,20 @@ only where residuals show real distortion. Next: build `georeference/` from this
   stretch goal that doesn't block the core POI pipeline.
 - Output: GeoJSON + a minimal static Leaflet/MapLibre HTML page (OSM tiles) to look at results
   without building a real app.
+- **Built, v1 (2026-12-22)** — `urbex diff run`: per POI, in order: `control_point`; `unclear` if outside the
+  map frame (the frame stage 3 found, else the catalogue's corners through the fit + 350 m: the printed legend
+  and margin names were "missing" before); matched by name within 2 × radius; `unclear` with no comparable
+  kind or neither label nor symbol; matched by kind within the radius; else `missing_in_modern`, priority 1
+  sites / 2 transport / 3 terrain — withheld (`unclear`) when the fit is not `ok`. `new_in_modern`: unmatched
+  features of a mapped kind inside the footprint (~2,000 a sheet: kept in the per-map files only). Distances
+  to a feature's extent. Output: `<hash>.json` + `.geojson`, `all.geojson`, `index.html` (Leaflet + OSM tiles,
+  missing places listed with a crop of the old sheet). Acceptance test on spike 07's sheet reproduces spike 08
+  (22 accepted places missing, the battery and the tram stop among them).
+- First run, 10 sheets (v8 annotations, before the recheck): 589 missing (75 confirmed + 169 unconfirmed at
+  priority 1, 3 + 3 transport, 130 + 209 terrain), 718 matched, 126 anchors, 1,743 unclear. Confirmed priority-1
+  finds include 鶴床午砲台 (the noon-gun battery, now read in full), 豐國廟, 大石良雄宅跡, 惟喬親王墓, メリヤス會社
+  (a knitwear mill). Rural sheets (京都近傍 14, 奈良近傍 1) give many temples and shrines 0.5–3.5 km from any
+  mapped one: likely OSM gaps, not losses (§10).
 - **Preview, spike 08 (2026-12-17)**: on spike 07's sheet, 22 accepted places of a comparable kind have
   nothing of that kind within the 217 m radius today, among them a noon-gun battery (鴨?午砲台) and a
   vanished tram stop (御陵, 640 m from today's station). Lessons for the stage: most terrain
@@ -468,6 +508,8 @@ must flag it as missing (no modern counterpart) while ignoring the real modern s
   *v1 built (2026-12-17): names → OSM → RANSAC + affine, LOO, gates, warped POIs (§4 Stage 3). Not
   yet: raster warp (not needed for the diff), manual control points, symbol-only anchors.*
 - **Phase 5 — Diff**: category mapping, OSM-based comparison, GeoJSON output, minimal viewer.
+  *v1 built (2026-12-22): `urbex diff run` (§4 Stage 4). Not yet: terrain-change diffing, a second modern
+  source where OSM is thin.*
 - **Phase 6 — Orchestrator**: `run-all`, Spec §5 skip logic, end-to-end acceptance test on the
   spike §7.4 map as a fixture.
 - **Phase 7 — Hardening**: cost/caching pass, docs pass, a second and third site adapter to prove
@@ -489,12 +531,15 @@ must flag it as missing (no modern counterpart) while ignoring the real modern s
 
 ## 10. Open decisions (yours, not blocking the plan above)
 
-- Stanford's index-map bounds are the printed frame corners (to ~0.4 m, Tokyo datum): a per-sheet
-  prior for stage 3 and an automatic accuracy check of every Stanford fit. Needs a new optional
-  `RawMapAsset` field (catalogue extent, not an alignment); the 10 Kyoto sheets were stored without
-  it. Add before retrieving beyond the pilot box, where one region prior no longer fits.
-- Stage 2 misses (spike 09): one pass alone sees ~200 places per sheet the other doesn't. A third
-  pass, or asking the judge about one-pass places, would confirm more of them, at extra calls.
+- ~~Per-sheet prior from Stanford's index bounds~~ and ~~stage 2 one-pass misses~~ — done 2026-12-22
+  (`catalogue_extent`, frame check; recheck).
+- **Fit Stanford sheets from their frame**: the found frame + catalogue corners give a georeference good to
+  ~10–20 m (paper shrink aside), against ~55–160 m median for the names fit. The names would become the
+  check instead of the fit. Changes spec §3 (a new control-point source); not done without a decision.
+- Whether the frame check may *lift* a `low_confidence` sheet whose frame error is small (奈良近傍 6, 京都近傍 4):
+  spec §3 currently says no.
+- OSM gaps in rural areas: "missing" temples and shrines km from any mapped one are mostly unmapped, not
+  lost. A second source (GSI 基盤地図情報, Wikidata) or an "isolated, rural" flag would separate them.
 
 - ~~Pilot region/era~~ — decided 2026-12-06: Japan, pre-1937 army survey maps; see §6.1 results.
   Kyoto first, then every region the sources cover.

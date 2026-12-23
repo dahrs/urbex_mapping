@@ -1,13 +1,16 @@
 """Stage 3 runner: MapAnnotation → GeoreferencedMap JSON under `<processed>/georeference/` (spec §3, §5).
 
 Per map (ROADMAP stage 3 plan, steps 1–7):
-1. the prior: a bbox the sheet lies in (no printed corners needed: a ~35 km region worked as well as
-   the sheet's own corners in spike 07);
+1. the prior: the catalogue's frame of the sheet + ~1 km when the source gives it (Stanford), else a bbox
+   the run's maps lie in (a ~35 km region worked as well as the sheet's own corners in spike 07);
 2. candidate anchors from accepted names (`anchors.find_candidates`);
 3. RANSAC + affine (`fit.ransac`), leave-one-out error per anchor;
 4. gates: too few anchors or a high LOO error → `low_confidence` (stage 4 claims nothing missing);
 5. every POI warped, with an uncertainty radius: the LOO 90th percentile, growing with the distance to
-   the nearest anchor (provisional, research spot §6.4).
+   the nearest anchor (provisional, research spot §6.4);
+6. with catalogue corners, the fit is measured against the printed frame (`frame.check_frame`): each
+   POI's radius is at least the error measured at its pixel, and a median error over the gate sends the
+   map to `low_confidence`. It never lifts a map the other gates flagged (spec §3).
 
 A source that already aligns its image (Konjaku tiles) is adopted as `source_provided` / `unverified`.
 """
@@ -17,18 +20,19 @@ from __future__ import annotations
 import hashlib
 import logging
 import math
-from collections.abc import Iterable
+from collections.abc import Callable, Iterable
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import Protocol
 
 import numpy as np
 
-from urbex_mapping.common.geo import BBox
-from urbex_mapping.common.osm import QUERIES, OsmFeature
+from urbex_mapping.common.geo import BBox, frame_corners_wgs84
+from urbex_mapping.common.osm import QUERIES, Gazetteer
+from urbex_mapping.common.projection import M_PER_DEG_LAT, LocalProjection
 from urbex_mapping.contracts.georeferenced_map import (
     ControlPoint,
+    FrameCheck,
     GeoreferencedMap,
     Quality,
     RejectedCandidate,
@@ -38,26 +42,20 @@ from urbex_mapping.contracts.map_annotation import MapAnnotation
 from urbex_mapping.contracts.raw_map_asset import RawMapAsset
 from urbex_mapping.georeference.anchors import find_candidates
 from urbex_mapping.georeference.fit import Fit, apply, leave_one_out, ransac
-from urbex_mapping.georeference.projection import M_PER_DEG_LAT, LocalProjection
+from urbex_mapping.georeference.frame import check_frame, frame_error_m
 
 log = logging.getLogger(__name__)
 
 STAGE_NAME = "georeference"
-CODE_VERSION = "1"
+CODE_VERSION = "2"
 MIN_ANCHORS = 6  # ROADMAP: leave-one-out is meaningless below ~6 points
 MAX_HOLDOUT_P90_M = 300.0  # spike 07: 110 m median, ~220 m p90 on a good sheet
 # Away from the anchors the affine extrapolates: +5 cm per metre to the nearest anchor (provisional).
 RADIUS_GROWTH_PER_M = 0.05
 SOURCE_PROVIDED_RADIUS_M = 100.0  # Konjaku's alignment, unchecked: about one label offset
-
-
-class Gazetteer(Protocol):
-    @property
-    def source_version(self) -> str:
-        """Names the data (e.g. an extract's file), so a new one re-runs the fits."""
-        ...
-
-    def features(self, bbox: BBox) -> list[OsmFeature]: ...
+# Catalogue frame + this: a name may match a feature whose centre lies just outside the sheet.
+SHEET_PRIOR_PAD_DEG = 0.01
+MAX_FRAME_ERROR_M = MAX_HOLDOUT_P90_M
 
 
 @dataclass
@@ -85,8 +83,16 @@ class Georeferencer:
         return f"{STAGE_NAME}@{CODE_VERSION}/osm:{osm}/gates:{self._min_anchors},{self._max_p90:g}"
 
     def georeference(
-        self, annotation: MapAnnotation, annotation_hash: str, asset: RawMapAsset, prior: BBox
+        self,
+        annotation: MapAnnotation,
+        annotation_hash: str,
+        asset: RawMapAsset,
+        prior: BBox,
+        *,
+        image_path: Path | None = None,
     ) -> GeoreferencedMap:
+        """`prior`: where the maps lie, used when the asset has no catalogue extent. `image_path`: the asset's
+        image, for the frame check (skipped without it)."""
         base = {
             "source_ref": annotation.source_ref,
             "asset_content_hash": annotation.asset_content_hash,
@@ -99,8 +105,9 @@ class Georeferencer:
         if annotation.page_kind != "map":
             return _without_fit(base, "failed", [f"page kind is {annotation.page_kind}, not a map"], [])
 
-        projection = LocalProjection.centred_on(prior)
-        places = find_candidates(annotation.pois, self._gazetteer.features(prior), projection)
+        area = sheet_prior(asset) or prior
+        projection = LocalProjection.centred_on(area)
+        places = find_candidates(annotation.pois, self._gazetteer.features(area), projection)
         fit = ransac(places)
         if fit is None or len(fit.anchors) <= 3:
             rejected = [
@@ -118,12 +125,18 @@ class Georeferencer:
             reasons.append(f"{len(fit.anchors)} anchors < {self._min_anchors}")
         if p90 > self._max_p90:
             reasons.append(f"leave-one-out p90 {p90:.0f} m > {self._max_p90:g} m")
+        matrix = _to_lonlat_affine(fit, projection)
+        frame: FrameCheck | None = None
+        if asset.catalogue_extent is not None and image_path is not None:
+            frame = check_frame(image_path, asset.catalogue_extent, matrix)
+            if frame is not None and frame.error_m_median > MAX_FRAME_ERROR_M:
+                reasons.append(f"printed frame: median error {frame.error_m_median:.0f} m > {MAX_FRAME_ERROR_M:g} m")
         quality: Quality = "low_confidence" if reasons else "ok"
         anchor_ids = {a.place.poi.poi_id for a in fit.anchors}
         return GeoreferencedMap(
             **base,
             transform_kind="affine",
-            pixel_to_lonlat=_to_lonlat_affine(fit, projection),
+            pixel_to_lonlat=matrix,
             control_points=[
                 ControlPoint(
                     old_pixel_xy=a.place.poi.pixel_xy,
@@ -149,7 +162,8 @@ class Georeferencer:
             holdout_error_m_p90=round(p90, 1),
             quality=quality,
             quality_reasons=reasons,
-            pois_modern=_warp(annotation, fit, projection, p90),
+            frame_check=frame,
+            pois_modern=_warp(annotation, fit, projection, p90, _frame_error(asset, frame, matrix)),
         )
 
     def _source_provided(
@@ -183,6 +197,20 @@ class Georeferencer:
         )
 
 
+def sheet_prior(asset: RawMapAsset) -> BBox | None:
+    """The catalogue's frame in WGS84 plus a margin, or None when the catalogue gives none."""
+    if asset.catalogue_extent is None:
+        return None
+    corners = frame_corners_wgs84(asset.catalogue_extent).values()
+    pad = SHEET_PRIOR_PAD_DEG
+    return BBox(
+        min(c[0] for c in corners) - pad,
+        min(c[1] for c in corners) - pad,
+        max(c[0] for c in corners) + pad,
+        max(c[1] for c in corners) + pad,
+    )
+
+
 def _without_fit(
     base: dict[str, object], quality: Quality, reasons: list[str], rejected: list[RejectedCandidate]
 ) -> GeoreferencedMap:
@@ -213,19 +241,34 @@ def _affine_lonlat(m: tuple[float, float, float, float, float, float], px: float
     return m[0] * px + m[1] * py + m[2], m[3] * px + m[4] * py + m[5]
 
 
-def _warp(annotation: MapAnnotation, fit: Fit, projection: LocalProjection, p90: float) -> list[WarpedPOI]:
+def _frame_error(
+    asset: RawMapAsset, frame: FrameCheck | None, matrix: tuple[float, float, float, float, float, float]
+) -> Callable[[float, float], float] | None:
+    """The frame-measured error at a pixel, when the frame was found."""
+    extent = asset.catalogue_extent
+    if frame is None or extent is None:
+        return None
+    return lambda px, py: frame_error_m(frame.corners_px, extent, matrix, px, py)
+
+
+def _warp(
+    annotation: MapAnnotation,
+    fit: Fit,
+    projection: LocalProjection,
+    p90: float,
+    frame_error: Callable[[float, float], float] | None,
+) -> list[WarpedPOI]:
     anchors = [(a.candidate.x_m, a.candidate.y_m) for a in fit.anchors]
     out = []
     for poi in annotation.pois:
         x, y = apply(fit.matrix, *poi.pixel_xy)
         nearest = min(math.dist((x, y), a) for a in anchors)
         lon, lat = projection.to_lonlat(x, y)
+        radius = p90 + RADIUS_GROWTH_PER_M * nearest
+        if frame_error is not None:  # measured, not estimated: never below what the frame shows
+            radius = max(radius, frame_error(*poi.pixel_xy))
         out.append(
-            WarpedPOI(
-                poi_id=poi.poi_id,
-                lonlat=(round(lon, 7), round(lat, 7)),
-                uncertainty_radius_m=round(p90 + RADIUS_GROWTH_PER_M * nearest, 1),
-            )
+            WarpedPOI(poi_id=poi.poi_id, lonlat=(round(lon, 7), round(lat, 7)), uncertainty_radius_m=round(radius, 1))
         )
     return out
 
@@ -240,6 +283,8 @@ def georeference_assets(
     out_dir: Path,
     georeferencer: Georeferencer,
     prior: BBox,
+    *,
+    raw_dir: Path | None = None,
 ) -> GeoreferenceReport:
     """Georeference each annotated asset unless done from the same annotation and stage version (spec §5)."""
     report = GeoreferenceReport()
@@ -256,14 +301,17 @@ def georeference_assets(
                 report.skipped += 1
                 continue
         annotation = MapAnnotation.model_validate_json(annotation_path.read_text("utf-8"))
-        result = georeferencer.georeference(annotation, annotation_hash, asset, prior)
+        image_path = raw_dir / asset.local_path if raw_dir is not None else None
+        result = georeferencer.georeference(annotation, annotation_hash, asset, prior, image_path=image_path)
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(result.model_dump_json(indent=1), encoding="utf-8")
         report.georeferenced += 1
         report.quality[result.quality] = report.quality.get(result.quality, 0) + 1
+        frame = result.frame_check
         log.info(
-            "georeferenced %s quality=%s anchors=%d loo_p90=%s",
+            "georeferenced %s quality=%s anchors=%d loo_p90=%s frame_max=%s",
             asset.source_ref, result.quality, len(result.control_points), result.holdout_error_m_p90,
+            frame.error_m_max if frame else None,
         )  # fmt: skip
     log.info(
         "georeference done georeferenced=%d skipped=%d no_annotation=%d quality=%s",

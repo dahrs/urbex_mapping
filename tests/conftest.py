@@ -3,6 +3,7 @@ from __future__ import annotations
 import logging
 import os
 from collections.abc import Callable, Iterator
+from pathlib import Path
 
 import pytest
 
@@ -38,3 +39,11 @@ def read_log() -> Callable[[], str]:
         return (get_settings().log_dir / LOG_FILE_NAME).read_text(encoding="utf-8")
 
     return _read
+
+
+@pytest.fixture
+def data_dir(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, fresh_settings: None) -> Path:
+    """A fresh URBEX_DATA_DIR for a CLI test."""
+    monkeypatch.setenv("URBEX_DATA_DIR", str(tmp_path))
+    get_settings.cache_clear()
+    return tmp_path

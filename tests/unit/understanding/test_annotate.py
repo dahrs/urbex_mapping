@@ -11,6 +11,7 @@ from urbex_mapping.contracts.map_annotation import MapAnnotation
 from urbex_mapping.understanding.annotate import Annotator, annotate_assets, annotation_path
 from urbex_mapping.understanding.extract import ResponseCache
 from urbex_mapping.understanding.judge import Judge
+from urbex_mapping.understanding.recheck import Rechecker
 
 ONE_TEMPLE = json.dumps({"pois": [{"x": 40, "y": 30, "label": "某寺", "category": "temple", "symbol": "卍"}]})
 
@@ -96,3 +97,36 @@ def test_annotate_with_judge_replaces_a_rejected_reading_and_versions_the_judge(
     assert sum("numbered red circles" in c for c in llm.calls) == 2 and tie.calls == []
     assert "/judge:fake-model+tie/votes:2" in annotation.stage_version
     assert "judge" not in Annotator(llm, cache, passes=2).stage_version
+
+
+def test_annotate_with_recheck_accepts_a_place_one_pass_missed_and_judges_it_on_its_own(tmp_path: Path) -> None:
+    asset = store_raw_asset(tmp_path, Image.new("L", (300, 200), 255), source_ref="test:1")
+    # Pass 0 sees both temples, pass 1 only the first: the second is rechecked, then judged in a batch of its own.
+    detections = iter(
+        [
+            json.dumps({"pois": [{"x": 40, "y": 30, "label": "東寺", "category": "temple"},
+                                 {"x": 200, "y": 150, "label": "西寺", "category": "temple"}]}),
+            json.dumps({"pois": [{"x": 41, "y": 31, "label": "東寺", "category": "temple"}]}),
+        ]
+    )  # fmt: skip
+    judged: list[int] = []
+
+    def respond(text: str, images: Sequence[bytes]) -> str:
+        if '"present"' in text:
+            return json.dumps({"checks": [{"n": 1, "present": True, "category": "temple"}]})
+        if "numbered red circles" in text:
+            judged.append(text.count("「"))
+            return json.dumps({"decisions": [{"n": 1, "choice": "A", "doubtful": []}]})
+        return next(detections)
+
+    llm, tie = FakeLlm(respond), FakeLlm(lambda t, i: "", model="tie")
+    cache = ResponseCache(tmp_path / "cache")
+    annotator = Annotator(llm, cache, passes=2, judge=Judge(llm, tie, cache), rechecker=Rechecker(llm, cache))
+    annotation = annotator.annotate(asset, tmp_path / asset.local_path)
+
+    assert [(p.label_text, p.review_status) for p in annotation.pois] == [
+        ("東寺", "auto_accepted"),
+        ("西寺", "auto_accepted"),
+    ]
+    assert judged == [1, 1, 1, 1]  # 2 votes for 東寺, then 2 for 西寺 alone
+    assert annotation.stage_version.endswith("/recheck:fake-model")
