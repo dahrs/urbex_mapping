@@ -23,6 +23,7 @@ understood=$(tail -n 1 "$LOG" | grep -c " annotated, " || true)
 georef_ok=0
 uv run urbex georef run --source stanford >> "$LOG" 2>&1 && georef_ok=1 || echo "$(date -Is) stage 3 failed, retried next night" >> "$LOG"
 if [ "$understood" = 1 ] && [ "$georef_ok" = 1 ]; then
-    crontab -l | grep -vF "$MARKER" | crontab -
+    # grep -v exits 1 when it keeps no line (ours was the only one): not a failure here.
+    { crontab -l | grep -vF "$MARKER" || true; } | crontab -
     echo "$(date -Is) every sheet annotated and placed, removed the cron entry" >> "$LOG"
 fi
