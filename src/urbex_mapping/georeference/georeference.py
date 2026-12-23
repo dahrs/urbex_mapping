@@ -52,6 +52,11 @@ SOURCE_PROVIDED_RADIUS_M = 100.0  # Konjaku's alignment, unchecked: about one la
 
 
 class Gazetteer(Protocol):
+    @property
+    def source_version(self) -> str:
+        """Names the data (e.g. an extract's file), so a new one re-runs the fits."""
+        ...
+
     def features(self, bbox: BBox) -> list[OsmFeature]: ...
 
 
@@ -76,7 +81,8 @@ class Georeferencer:
     @property
     def stage_version(self) -> str:
         queries = hashlib.sha256(repr(sorted(QUERIES.items())).encode()).hexdigest()[:8]
-        return f"{STAGE_NAME}@{CODE_VERSION}/osm:{queries}/gates:{self._min_anchors},{self._max_p90:g}"
+        osm = f"{queries},{self._gazetteer.source_version}"
+        return f"{STAGE_NAME}@{CODE_VERSION}/osm:{osm}/gates:{self._min_anchors},{self._max_p90:g}"
 
     def georeference(
         self, annotation: MapAnnotation, annotation_hash: str, asset: RawMapAsset, prior: BBox

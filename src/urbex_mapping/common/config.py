@@ -52,9 +52,13 @@ class Settings(BaseSettings):
     stanford_width_px: int = Field(default=7320, ge=1000)
     stanford_dating_model: str = "opus"
 
-    # Stage 3's prior: where the maps lie, as "west,south,east,north". The pilot region around Kyoto; a
-    # ~35 km box worked as well as a sheet's printed corners (spike 07).
-    georef_prior_bbox: str = "135.60,34.80,136.00,35.15"
+    # Stage 3's prior: where the maps lie, as "west,south,east,north"; only OSM features inside it can anchor
+    # a sheet. The 10 pilot Stanford sheets + ~5 km (the first Kyoto-only box left the Osaka/Nara sheets
+    # mostly outside: 3 failed, 2026-12-22). A ~35 km box worked as well as printed corners (spike 07).
+    georef_prior_bbox: str = "135.45,34.70,136.06,35.22"
+    # Stage 3's OpenStreetMap data: a Geofabrik extract file in `<data_dir>/osm/` (README, stage 3), or ""
+    # to ask the public Overpass API live instead (often at capacity: 2026-12-17 to 12-22).
+    osm_extract: str = "kansai-261221.osm.pbf"
     # Overpass queries take up to ~3 min on a busy server.
     osm_timeout_s: float = Field(default=300.0, gt=0)
 
@@ -71,6 +75,10 @@ class Settings(BaseSettings):
     @property
     def processed_dir(self) -> Path:
         return self.data_dir / "processed"
+
+    @property
+    def osm_extract_path(self) -> Path | None:
+        return self.data_dir / "osm" / self.osm_extract if self.osm_extract else None
 
     @property
     def user_agent(self) -> str:

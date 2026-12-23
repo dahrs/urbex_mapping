@@ -45,14 +45,45 @@ def _store_annotated(data_dir: Path) -> str:
     return asset.content_hash
 
 
-def _fake_gazetteer(monkeypatch: pytest.MonkeyPatch) -> FakeGazetteer:
+def _fake_gazetteer(monkeypatch: pytest.MonkeyPatch, built: list[str] | None = None) -> FakeGazetteer:
+    """Both gazetteers replaced by one fake; `built` records which one the command chose and with what."""
     gazetteer = FakeGazetteer(synthetic_sheet()[1])
 
-    def build(*args: Any, **kwargs: Any) -> FakeGazetteer:
+    def overpass(*args: Any, **kwargs: Any) -> FakeGazetteer:
+        if built is not None:
+            built.append("overpass")
         return gazetteer
 
-    monkeypatch.setattr(georef, "OsmGazetteer", build)
+    def extract(path: Path) -> FakeGazetteer:
+        if built is not None:
+            built.append(f"extract:{path}")
+        return gazetteer
+
+    monkeypatch.setattr(georef, "OsmGazetteer", overpass)
+    monkeypatch.setattr(georef, "OsmExtractGazetteer", extract)
     return gazetteer
+
+
+def test_georef_run_reads_the_configured_extract_by_default(data_dir: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    _store_annotated(data_dir)
+    built: list[str] = []
+    _fake_gazetteer(monkeypatch, built)
+    monkeypatch.setenv("URBEX_OSM_EXTRACT", "kansai-test.osm.pbf")
+    get_settings.cache_clear()
+    assert CliRunner().invoke(app, ["georef", "run"]).exit_code == 0
+    assert built == [f"extract:{data_dir / 'osm' / 'kansai-test.osm.pbf'}"]
+
+
+def test_georef_run_asks_overpass_when_no_extract_is_configured(
+    data_dir: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    _store_annotated(data_dir)
+    built: list[str] = []
+    _fake_gazetteer(monkeypatch, built)
+    monkeypatch.setenv("URBEX_OSM_EXTRACT", "")
+    get_settings.cache_clear()
+    assert CliRunner().invoke(app, ["georef", "run"]).exit_code == 0
+    assert built == ["overpass"]
 
 
 def test_georef_run_writes_a_georeferenced_map_using_the_configured_prior(

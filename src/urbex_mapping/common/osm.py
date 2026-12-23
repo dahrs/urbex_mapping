@@ -94,6 +94,52 @@ QUERIES: dict[str, tuple[str, ...]] = {
     ),
 }
 
+ElementType = Literal["node", "way", "relation"]
+# Every key a QUERIES clause tests: a cheap first cut for readers of a whole extract (common/osm_extract.py).
+QUERY_KEYS = (
+    "amenity",
+    "building",
+    "historic",
+    "landuse",
+    "office",
+    "man_made",
+    "power",
+    "railway",
+    "bridge",
+    "tunnel",
+    "natural",
+    "waterway",
+    "leisure",
+)
+_CIVIC_AMENITIES = frozenset(
+    "school university college kindergarten townhall police post_office hospital clinic prison courthouse".split()
+)
+
+
+def selected(element_type: ElementType, tags: dict[str, str]) -> bool:
+    """Whether one of QUERIES selects this element: the same rules for an offline extract as for Overpass.
+    Keep the two in step (test_osm checks one element per clause)."""
+    get = tags.get
+    historic = get("historic")
+    named = "name" in tags
+    return (
+        get("amenity") in _CIVIC_AMENITIES | {"place_of_worship", "grave_yard"}
+        or get("building") in ("temple", "shrine", "church", "industrial")
+        or (historic is not None and historic != "memorial")
+        or get("landuse") in ("cemetery", "military", "industrial", "quarry")
+        or get("office") == "government"
+        or get("man_made") in ("works", "bridge")
+        or get("power") in ("plant", "substation")
+        or get("railway") in ("station", "halt")
+        or get("natural") in ("water", "peak", "saddle", "spring")
+        or get("leisure") == "park"
+        or (get("landuse") == "forest" and named)
+        or (element_type == "way" and named and ("bridge" in tags or "tunnel" in tags))
+        or (element_type == "way" and named and get("waterway") in ("river", "stream", "canal"))
+        or (element_type == "node" and get("waterway") == "waterfall")
+    )
+
+
 _SIMPLE_KINDS: dict[tuple[str, str], OsmKind] = {
     ("landuse", "cemetery"): "cemetery",
     ("amenity", "grave_yard"): "cemetery",
@@ -236,6 +282,11 @@ class OsmGazetteer:
         self._cache_dir = cache_dir
         self._endpoints = endpoints
 
+    @property
+    def source_version(self) -> str:
+        """Live data: answers drift with OSM edits, so only the source is named."""
+        return "overpass"
+
     def features(self, bbox: BBox) -> list[OsmFeature]:
         """Every feature of a known kind in `bbox`, each once (queries overlap)."""
         elements: dict[str, dict[str, Any]] = {}
@@ -243,7 +294,7 @@ class OsmGazetteer:
             for name, clauses in QUERIES.items():
                 for element in self._elements(name, clauses, tile):
                     elements[f"{element['type']}/{element['id']}"] = element
-        features = [f for f in parse_elements(list(elements.values())) if _touches(f.bounds, bbox)]
+        features = [f for f in parse_elements(list(elements.values())) if touches(f.bounds, bbox)]
         log.info("osm: %d features in %s", len(features), bbox.as_tuple())
         return features
 
@@ -292,6 +343,6 @@ def grid_tiles(bbox: BBox) -> Iterator[BBox]:
             )
 
 
-def _touches(bounds: tuple[float, float, float, float], bbox: BBox) -> bool:
+def touches(bounds: tuple[float, float, float, float], bbox: BBox) -> bool:
     west, south, east, north = bounds
     return west <= bbox.east and bbox.west <= east and south <= bbox.north and bbox.south <= north

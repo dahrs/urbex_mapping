@@ -262,6 +262,10 @@ class FakeGazetteer:
         self._features = features
         self.calls: list[BBox] = []
 
+    @property
+    def source_version(self) -> str:
+        return "fake"
+
     def features(self, bbox: BBox) -> list[OsmFeature]:
         self.calls.append(bbox)
         return self._features

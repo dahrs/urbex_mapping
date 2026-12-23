@@ -313,10 +313,13 @@ From spike 07, steps 1–7 of the plan above except the TPS (not better on a sur
 symbol-only anchors:
 - Prior: `--prior` / `URBEX_GEOREF_PRIOR_BBOX` (default: the ~35 km Kyoto region; spike 07 found it
   as good as the printed corners).
-- Gazetteer: `common/osm.py`, six small Overpass queries per 0.1° grid cell, cached per query; partial answers
-  rejected. overpass-api.de first, then private.coffee and kumi.systems. Its robots.txt disallows
-  `/api/`; decided 2026-12-17 that the rule targets crawlers, so the API is used within its usage
-  policy instead (six queries per area, cached for good) with robots checks off for this fetcher only.
+- Gazetteer (2026-12-22): a Geofabrik extract read offline (`common/osm_extract.py`, pyosmium), the
+  default since every public Overpass instance was at capacity or down for 5 days. Same selection as
+  the Overpass queries (`osm.selected`); on spike 07's area 6,733 of 6,748 features shared, identical
+  fit (31 anchors, 68 / 110 / 151 m). Missing vs Overpass: relations that are not areas (old highway
+  routes such as 京街道). Fallback `URBEX_OSM_EXTRACT=""`: `common/osm.py`, six Overpass queries per
+  0.1° grid cell, cached; partial answers rejected; overpass-api.de within its usage policy, its robots
+  rule read as aimed at crawlers (decision 2026-12-17).
 - A contained name (東福寺 in 東福寺本堂) matches only when the OSM kind fits the POI's class (spike 08:
   清閑寺 vs the underpass 清閑寺横断地下道); `common.osm.KINDS_OF_ICON_CLASS` is the shared class → kind map.
 - Gates: ≥6 anchors and leave-one-out p90 ≤ 300 m, else `low_confidence`. Radius per POI: LOO p90 +
@@ -324,6 +327,11 @@ symbol-only anchors:
   `source_provided` / `unverified`.
 - On spike 07's sheet: 31 anchors, 68 m median / 110 m p90 / 151 m worst against the printed corners
   (acceptance test `tests/acceptance/test_georeference.py`, on a fixture of that sheet).
+- **The 10 pilot Stanford sheets (2026-12-22)**, prior = the sheets + ~5 km: 7 `ok` (7–37 anchors,
+  leave-one-out p90 124–226 m), 3 `low_confidence` (京都近傍 3/4, 奈良近傍 6: 4–5 anchors). Every sheet's
+  places land inside its own catalogue frame (+500 m), a coarse check only. With the first Kyoto-only
+  prior, the Osaka/Nara sheets lay mostly outside it and 3 failed: the per-sheet prior from Stanford's
+  index bounds (§10) would remove this hand-set box.
 
 #### Spike 07 result (2026-12-17): the plan works on a real sheet
 

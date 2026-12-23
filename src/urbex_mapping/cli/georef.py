@@ -10,8 +10,9 @@ from urbex_mapping.common.config import get_settings
 from urbex_mapping.common.geo import BBox
 from urbex_mapping.common.http import PoliteFetcher
 from urbex_mapping.common.osm import OsmGazetteer
+from urbex_mapping.common.osm_extract import OsmExtractGazetteer
 from urbex_mapping.contracts.raw_map_asset import read_raw_assets
-from urbex_mapping.georeference.georeference import STAGE_NAME, Georeferencer, georeference_assets
+from urbex_mapping.georeference.georeference import STAGE_NAME, Gazetteer, Georeferencer, georeference_assets
 
 georef_app = typer.Typer(no_args_is_help=True, help="Stage 3: place each annotated map on today's map (spec §3).")
 
@@ -37,11 +38,15 @@ def georef_run(
     if not assets:
         raise typer.BadParameter("no stored asset matches", param_hint="--source / --source-ref")
     out_dir = settings.processed_dir / STAGE_NAME
-    # Overpass API: its robots rule targets crawlers, its usage policy is followed instead (common/osm.py).
-    fetcher = PoliteFetcher(
-        settings.user_agent, settings.http_min_interval_s, settings.osm_timeout_s, obey_robots=False
-    )
-    gazetteer = OsmGazetteer(fetcher, out_dir / "osm_cache")
+    gazetteer: Gazetteer
+    if settings.osm_extract_path is not None:
+        gazetteer = OsmExtractGazetteer(settings.osm_extract_path)
+    else:
+        # Overpass API: its robots rule targets crawlers, its usage policy is followed instead (common/osm.py).
+        fetcher = PoliteFetcher(
+            settings.user_agent, settings.http_min_interval_s, settings.osm_timeout_s, obey_robots=False
+        )
+        gazetteer = OsmGazetteer(fetcher, out_dir / "osm_cache")
     report = georeference_assets(
         assets,
         settings.processed_dir / "understanding",

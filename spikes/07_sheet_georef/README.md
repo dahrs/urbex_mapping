@@ -75,3 +75,20 @@ no judge: 40 anchors, 95 m median / 195 m worst (v7 without judge: 102 / 251 m).
 > Note (2026-12-17): the Overpass answers here (and in spikes 04 and 08) came from overpass-api.de,
 > whose robots.txt disallows `/api/` for every user agent; this was checked only afterwards. The
 > scripts now use instances that allow it, and production refuses disallowed ones.
+
+## Part 4: the Geofabrik extract instead of Overpass (`check_extract.py`, 2026-12-22)
+
+Same sheet, spike 08's query area (frame + 0.01°), the same selection rules, Geofabrik's
+kansai-261221 against the Overpass answers cached on 2026-12-17:
+
+| | Overpass | extract |
+|---|---|---|
+| features | 6,748 | 6,754 |
+| shared | 6,733 | 6,733 |
+| anchors | 31 | 31 |
+| median / p90 / worst | 68 / 110 / 151 m | 68 / 110 / 151 m |
+
+No shared feature moved (centres equal to 1e-5°). Only in Overpass (15): 8 relations that are not
+areas (old highway routes 京街道, 鯖街道, and one building relation) plus a few features edited in the
+five days between the two copies; only in the extract (21): small water nodes and new historic nodes.
+The extract is now production's default gazetteer.

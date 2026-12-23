@@ -226,3 +226,4 @@ __marimo__/
 logs
 data/raw
 data/processed
+data/osm

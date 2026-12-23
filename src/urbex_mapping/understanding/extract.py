@@ -96,6 +96,16 @@ class CropDetection(BaseModel):
             return "other"
         return value
 
+    @field_validator("label", "secondary_label", mode="before")
+    @classmethod
+    def _label_list_is_its_one_string(cls, value: object) -> object:
+        """Opus sometimes wraps a label in a list (~6 of 1,059 replies, Stanford night 2): [] is no
+        label, ["京都"] is 京都. A list of several strings stays invalid, so the reply is re-asked."""
+        if isinstance(value, list) and len(value) <= 1 and all(isinstance(v, str) for v in value):
+            log.debug("label given as a list %r, unwrapped", value)
+            return value[0] if value else None
+        return value
+
 
 class _CropReply(BaseModel):
     pois: list[CropDetection]

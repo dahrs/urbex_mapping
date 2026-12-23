@@ -94,7 +94,7 @@ model is `URBEX_LLM_TIE_BREAKER_MODEL` (default `sonnet`).
 ## Placing maps on today's map (stage 3)
 
 ```bash
-uv run urbex georef run --source stanford                       # prior: URBEX_GEOREF_PRIOR_BBOX (Kyoto region)
+uv run urbex georef run --source stanford                       # prior: URBEX_GEOREF_PRIOR_BBOX (Kyoto–Osaka–Nara)
 uv run urbex georef run --prior 135.70,34.90,135.90,35.05       # another area the maps lie in
 ```
 
@@ -103,9 +103,24 @@ inside the prior box; only names found once seed the fit, and RANSAC keeps the p
 geometrically. Result per image: `data/processed/georeference/<image hash>.json` with the affine
 pixel → lon/lat transform, the control points with their leave-one-out error, every POI's lon/lat
 with an uncertainty radius, and a quality flag (`ok`, `low_confidence` below 6 anchors or above
-300 m leave-one-out p90, `failed`, `unverified` for tile sources already aligned). OpenStreetMap
-answers are cached in `data/processed/georeference/osm_cache/`. overpass-api.de is used within its
-usage policy, its robots.txt rule read as aimed at crawlers (`common/osm.py`).
+300 m leave-one-out p90, `failed`, `unverified` for tile sources already aligned). A sheet already
+placed is skipped unless its annotation or the code/data changed; a different `--prior` alone does
+not count, so delete its result to refit it.
+
+Today's OpenStreetMap comes from a Geofabrik extract read offline (`common/osm_extract.py`, pyosmium):
+the public Overpass servers were at capacity or down for days. One manual download per region, into
+`data/osm/` (a symlink to the external drive), checked against its `.md5`:
+
+```bash
+d=data/osm; f=kansai-261221.osm.pbf   # Geofabrik's dated name; set URBEX_OSM_EXTRACT to a newer one
+curl -L -o $d/$f https://download.geofabrik.de/asia/japan/kansai/$f
+curl -L -o $d/$f.md5 https://download.geofabrik.de/asia/japan/kansai/$f.md5 && (cd $d && md5sum -c $f.md5)
+```
+
+The first stage 3 run indexes it once (~7 min, ~1.3 GB RAM for Kansai's 358 MB) into
+`<extract>.<hash>.features.json` beside it. A new extract file name re-runs every fit.
+`URBEX_OSM_EXTRACT=""` asks overpass-api.de live instead, within its usage policy (its robots.txt
+rule read as aimed at crawlers), with answers cached in `data/processed/georeference/osm_cache/`.
 
 ## Environment on the Raspberry Pi (external drive)
 
@@ -118,6 +133,7 @@ touching map data fail:
 | `.venv` | `/media/dahrs/My_passport/urbex_mapping-venv` |
 | `data/raw` | `/media/dahrs/My_passport/urbex_mapping-data/raw` |
 | `data/processed` | `/media/dahrs/My_passport/urbex_mapping-data/processed` |
+| `data/osm` | `/media/dahrs/My_passport/urbex_mapping-data/osm` |
 | `logs` | `/media/dahrs/My_passport/urbex_mapping-data/logs` |
 | `.cache` (mypy/ruff/pytest caches, see `pyproject.toml`) | `/media/dahrs/My_passport/urbex_mapping-cache` |
 | `~/.cache/pre-commit` (machine-wide) | `/media/dahrs/My_passport/pre-commit-cache` |

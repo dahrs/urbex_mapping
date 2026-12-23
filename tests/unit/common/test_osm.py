@@ -8,7 +8,7 @@ import pytest
 
 from urbex_mapping.common.geo import BBox
 from urbex_mapping.common.http import HttpResponse
-from urbex_mapping.common.osm import QUERIES, OsmGazetteer, grid_tiles, kinds_of, parse_elements
+from urbex_mapping.common.osm import QUERIES, ElementType, OsmGazetteer, grid_tiles, kinds_of, parse_elements, selected
 
 BOX = BBox(135.7, 34.9, 135.8, 35.0)  # exactly one grid tile
 
@@ -143,3 +143,52 @@ def test_gazetteer_queries_each_tile_and_keeps_only_features_in_the_box(tmp_path
     features = OsmGazetteer(fetcher, tmp_path, endpoints=("https://a/api",)).features(BBox(135.65, 34.9, 135.75, 35.0))
     assert len(fetcher.urls) == 2 * len(QUERIES)
     assert [f.ref for f in features] == ["osm:node/10"]
+
+
+# One element per QUERIES clause, in order: the offline selection must take each of them.
+_ONE_PER_CLAUSE: list[tuple[ElementType, dict[str, str]]] = [
+    ("node", {"amenity": "place_of_worship"}),
+    ("way", {"building": "shrine"}),
+    ("node", {"historic": "castle"}),
+    ("way", {"landuse": "cemetery"}),
+    ("node", {"amenity": "grave_yard"}),
+    ("node", {"amenity": "courthouse"}),
+    ("node", {"office": "government"}),
+    ("way", {"landuse": "quarry"}),
+    ("way", {"man_made": "works"}),
+    ("way", {"building": "industrial"}),
+    ("node", {"power": "substation"}),
+    ("node", {"railway": "halt"}),
+    ("way", {"bridge": "yes", "name": "五条大橋"}),
+    ("node", {"man_made": "bridge"}),
+    ("way", {"tunnel": "yes", "name": "東山トンネル"}),
+    ("node", {"natural": "saddle"}),
+    ("way", {"waterway": "canal", "name": "琵琶湖疏水"}),
+    ("node", {"waterway": "waterfall"}),
+    ("way", {"leisure": "park"}),
+    ("relation", {"landuse": "forest", "name": "醍醐山國有林"}),
+]
+
+
+def test_one_example_per_query_clause() -> None:
+    assert len(_ONE_PER_CLAUSE) == sum(len(clauses) for clauses in QUERIES.values())
+
+
+@pytest.mark.parametrize(("element_type", "tags"), _ONE_PER_CLAUSE)
+def test_selected_takes_what_an_overpass_clause_selects(element_type: ElementType, tags: dict[str, str]) -> None:
+    assert selected(element_type, tags)
+
+
+@pytest.mark.parametrize(
+    ("element_type", "tags"),
+    [
+        ("node", {"historic": "memorial"}),
+        ("way", {"bridge": "yes"}),  # unnamed
+        ("node", {"bridge": "yes", "name": "x"}),  # bridges and tunnels: ways only
+        ("node", {"waterway": "river", "name": "鴨川"}),  # rivers: ways only
+        ("way", {"landuse": "forest"}),  # unnamed
+        ("way", {"highway": "primary", "name": "東大路通"}),
+    ],
+)
+def test_selected_leaves_out_what_no_clause_selects(element_type: ElementType, tags: dict[str, str]) -> None:
+    assert not selected(element_type, tags)

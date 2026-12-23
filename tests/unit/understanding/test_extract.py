@@ -152,6 +152,16 @@ def test_crop_detection_maps_unknown_category_to_other() -> None:
     assert CropDetection.model_validate({"x": 0, "y": 0, "category": "brewery"}).category == "other"
 
 
+def test_crop_detection_unwraps_a_label_given_as_a_one_item_list() -> None:
+    assert CropDetection.model_validate({"x": 1, "y": 2, "label": ["京都驛"]}).label == "京都驛"
+    assert CropDetection.model_validate({"x": 1, "y": 2, "label": [], "secondary_label": []}).label is None
+
+
+def test_crop_detection_rejects_a_label_list_of_several_strings() -> None:
+    with pytest.raises(ValueError, match="valid string"):
+        CropDetection.model_validate({"x": 1, "y": 2, "label": ["京都", "驛"]})
+
+
 def test_response_cache_reuses_reply_and_separates_salts(tmp_path: Path) -> None:
     replies = iter(["a", "b", "c"])
     llm = FakeLlm(lambda text, images: next(replies))
