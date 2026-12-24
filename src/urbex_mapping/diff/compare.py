@@ -10,6 +10,9 @@ In order, a POI is:
 - matched by kind: a feature of a corresponding kind within its radius (weak evidence in a dense city);
 - missing_in_modern: none, with a priority by kind of place — lost buildings and sites (1) before transport (2)
   before terrain (3), most of whose "losses" are OSM gaps (spike 08: 31 peaks mapped vs ~90 on the sheet).
+  Flagged `likely_osm_gap` where OSM is sparse around it (fewer than SPARSE_MAPPED features of a mapped kind within
+  1 km): on rural sheets most "missing" shrines and temples are unmapped, not lost. Measured on the 10 Kyoto-area
+  sheets: around missing places, a median of 95–147 such features in town, 13–25 on rural sheets.
 
 A missing claim is made only from an `ok` fit (spec §3); otherwise it becomes unclear, saying why. Modern features
 of a corresponding kind inside the map's footprint that no POI matched are new_in_modern (spec §4: only mapped
@@ -50,6 +53,8 @@ PRIORITY_OF_GROUP: dict[IconGroup, Priority] = {
     "other": 3,
 }
 MAPPED_KINDS: frozenset[OsmKind] = frozenset().union(*KINDS_OF_ICON_CLASS.values())
+DENSITY_RADIUS_M = 1000.0
+SPARSE_MAPPED = 30
 
 
 @dataclass(frozen=True)
@@ -59,6 +64,7 @@ class ModernLayer:
     features: list[OsmFeature]
     projection: LocalProjection
     box_m: npt.NDArray[np.float64]  # (n, 4): min x, min y, max x, max y in metres
+    mapped: npt.NDArray[np.bool_]  # (n,): of a kind some icon class corresponds to
 
     @classmethod
     def build(cls, features: list[OsmFeature], projection: LocalProjection) -> ModernLayer:
@@ -69,7 +75,8 @@ class ModernLayer:
             ],
             dtype=float,
         ).reshape(-1, 4)
-        return cls(features, projection, box)
+        mapped = np.array([bool(MAPPED_KINDS & set(f.kinds)) for f in features], dtype=bool)
+        return cls(features, projection, box, mapped)
 
     def distances_m(self, lonlat: LonLat) -> npt.NDArray[np.float64]:
         x, y = self.projection.to_m(*lonlat)
@@ -135,7 +142,14 @@ def compare_map(
             entries.append(_entry(base, "unclear", reason=reason))
         else:
             priority = PRIORITY_OF_GROUP[ICON_GROUPS[poi.icon_class]]
-            entries.append(_entry(base, "missing_in_modern", priority=priority))
+            nearby = int(np.count_nonzero(layer.mapped & (distances <= DENSITY_RADIUS_M)))
+            entries.append(
+                _entry(
+                    base | {"mapped_within_1km": nearby, "likely_osm_gap": nearby < SPARSE_MAPPED},
+                    "missing_in_modern",
+                    priority=priority,
+                )
+            )
     entries += _new_in_modern(layer, footprint, used)
     return entries
 

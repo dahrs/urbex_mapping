@@ -49,7 +49,11 @@ def _diff(*entries: DiffEntry) -> MapDiff:
 def test_to_geojson_gives_the_footprint_polygon_and_one_flat_point_per_entry() -> None:
     match = ModernMatch(ref="osm:node/1", name="東福寺", distance_m=12.0)
     collection = to_geojson(
-        [_diff(_entry("missing_in_modern", "鶴床午砲台"), _entry("matched", "東福寺", match=match))]
+        [
+            _diff(
+                _entry("missing_in_modern", "鶴床午砲台", likely_osm_gap=True), _entry("matched", "東福寺", match=match)
+            )
+        ]
     )
 
     footprint, missing, matched = collection["features"]
@@ -58,6 +62,7 @@ def test_to_geojson_gives_the_footprint_polygon_and_one_flat_point_per_entry() -
     assert missing["geometry"] == {"type": "Point", "coordinates": [135.8, 35.0]}  # lon, lat (spec §0)
     assert missing["properties"]["highlight_priority"] == 1 and missing["properties"]["source_ref"] == "test:sheet"
     assert matched["properties"]["match_name"] == "東福寺" and "match" not in matched["properties"]
+    assert missing["properties"]["likely_osm_gap"] is True and matched["properties"]["likely_osm_gap"] is False
     json.dumps(collection)  # plain JSON all the way down
 
 

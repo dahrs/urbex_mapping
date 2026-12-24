@@ -135,6 +135,8 @@ change just because an implementation detail does.
   modern shop and bus stop would be flagged as "new".
 - Matching must respect each POI's `uncertainty_radius_m` from §3 — a nearest-neighbor match
   outside that radius is not a match.
+- A `missing_in_modern` POI where the modern layer is sparse around it is flagged `likely_osm_gap`
+  (amended 2026-12-23): in rural areas an absence from OSM is weak evidence of a loss.
 - A `missing_in_modern` POI must be visually distinguishable at higher priority than a terrain
   change — terrain-change signals are secondary and must not compete visually with missing POIs.
 - Output must be valid GeoJSON, directly loadable in QGIS or a plain web map, with no

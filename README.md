@@ -142,7 +142,9 @@ Every placed place is compared with today's OpenStreetMap: `control_point` (used
 `missing_in_modern` (nothing of its kind within its radius) with a priority — 1 buildings and sites,
 2 transport, 3 terrain, where most "losses" are places OSM never mapped — or `unclear` (nothing to
 compare, outside the map frame, or a sheet whose fit isn't `ok`, which gets no missing claims).
-Unconfirmed detections (seen by one reading pass) stay in, marked as such.
+Unconfirmed detections (seen by one reading pass) stay in, marked as such. A missing place where OSM
+is sparse (fewer than 30 mapped places of any compared kind within 1 km — typical of rural sheets) is
+flagged `likely_osm_gap`: more likely unmapped than lost. The review page lists those last and can hide them.
 
 Per image: `data/processed/diff/<image hash>.json` and `.geojson` (also every modern feature of a
 compared kind that nothing old matched, `new_in_modern`); for all sheets: `all.geojson` (for QGIS) and

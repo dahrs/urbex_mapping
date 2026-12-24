@@ -50,6 +50,12 @@ class DiffEntry(BaseModel):
                                       "new_in_modern entry the feature itself")  # fmt: skip
     nearest_same_kind_m: float | None = Field(description="distance to the nearest modern feature of its kind")
     reason: str | None = Field(description="why unclear")
+    mapped_within_1km: int | None = Field(
+        default=None, description="missing only: modern features of a mapped kind within 1 km (OSM's density here)"
+    )
+    likely_osm_gap: bool = Field(
+        default=False, description="missing only, OSM sparse around it: more likely unmapped than lost (rural areas)"
+    )
 
 
 class MapDiff(BaseModel):

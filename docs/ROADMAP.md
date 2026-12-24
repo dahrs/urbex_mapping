@@ -539,7 +539,10 @@ must flag it as missing (no modern counterpart) while ignoring the real modern s
 - Whether the frame check may *lift* a `low_confidence` sheet whose frame error is small (奈良近傍 6, 京都近傍 4):
   spec §3 currently says no.
 - OSM gaps in rural areas: "missing" temples and shrines km from any mapped one are mostly unmapped, not
-  lost. A second source (GSI 基盤地図情報, Wikidata) or an "isolated, rural" flag would separate them.
+  lost. ~~Density flag~~ done 2026-12-23 (`likely_osm_gap`: < 30 mapped features within 1 km; 274 of 656
+  missing flagged, 105 of 163 on rural 京都近傍 14). Still open: a second modern source to actually check
+  them — GSI's vector tiles (national survey map, same symbol set as the old sheets) first; Google Places
+  only if its terms allow this use (it forbids building a dataset from it or showing it on a non-Google map).
 
 - ~~Pilot region/era~~ — decided 2026-12-06: Japan, pre-1937 army survey maps; see §6.1 results.
   Kyoto first, then every region the sources cover.

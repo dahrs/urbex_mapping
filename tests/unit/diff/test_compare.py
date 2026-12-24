@@ -11,7 +11,7 @@ from urbex_mapping.common.projection import LocalProjection
 from urbex_mapping.contracts.georeferenced_map import ControlPoint, GeoreferencedMap, Quality, WarpedPOI
 from urbex_mapping.contracts.map_annotation import MapAnnotation, POICandidate
 from urbex_mapping.contracts.map_diff import DiffEntry
-from urbex_mapping.diff.compare import ModernLayer, compare_map, inside_ring
+from urbex_mapping.diff.compare import SPARSE_MAPPED, ModernLayer, compare_map, inside_ring
 
 ORIGIN = (135.80, 35.00)
 PROJECTION = LocalProjection(*ORIGIN)
@@ -84,6 +84,20 @@ def test_compare_map_the_same_kind_within_the_radius_matches_by_kind_beyond_it_i
     symbol = georef_poi(2, None, (0, 0)).model_copy(update={"symbol": "卍"})
     matched = _compare([symbol], [osm_feature(1, "別寺", _at(150))])["s-2"]
     assert (matched.status, matched.match_kind) == ("matched", "kind")
+
+
+def test_compare_map_a_missing_place_where_osm_is_sparse_is_a_likely_osm_gap() -> None:
+    poi = georef_poi(1, "某寺", (0, 0))
+    # Shrines 300–600 m away (beyond the radius, so no match); those past 1 km don't count.
+    shrines = [osm_feature(n, f"社{n}", _at(300 + 10 * n), kinds=("shrine",)) for n in range(SPARSE_MAPPED)]
+    far = [osm_feature(100 + n, f"遠{n}", _at(1500 + n), kinds=("shrine",)) for n in range(50)]
+
+    sparse = _compare([poi], shrines[1:] + far)["s-1"]
+    dense = _compare([poi], shrines)["s-1"]
+
+    assert sparse.status == dense.status == "missing_in_modern"
+    assert (sparse.mapped_within_1km, sparse.likely_osm_gap) == (SPARSE_MAPPED - 1, True)
+    assert (dense.mapped_within_1km, dense.likely_osm_gap) == (SPARSE_MAPPED, False)
 
 
 def test_compare_map_priority_puts_sites_before_transport_before_terrain() -> None:

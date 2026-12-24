@@ -61,7 +61,7 @@ const STATUS = {
 };
 const PRIORITY = { 1: ["building or site", "var(--p1)"], 2: ["transport", "var(--p2)"], 3: ["terrain / other", "var(--p3)"] };
 const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v.slice(4, -1)).trim();
-const state = { status: Object.fromEntries(Object.entries(STATUS).map(([k, v]) => [k, v.on])), confirmedOnly: false };
+const state = { status: Object.fromEntries(Object.entries(STATUS).map(([k, v]) => [k, v.on])), confirmedOnly: false, hideGaps: false };
 
 const map = L.map("map", { preferCanvas: true });
 L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
@@ -101,6 +101,7 @@ function popup(f) {
   if (p.review_status === "needs_review") box.append(el("div", "detection unconfirmed: seen by one reading pass only", "meta"));
   if (p.match_name || p.match_ref) box.append(el("div", `today: ${p.match_name || p.match_ref}${p.match_distance_m ? ` (${Math.round(p.match_distance_m)} m)` : ""}`, "meta"));
   if (p.status === "missing_in_modern" && p.nearest_same_kind_m != null) box.append(el("div", `nearest ${p.icon_class} today: ${Math.round(p.nearest_same_kind_m)} m (radius ${Math.round(p.uncertainty_radius_m)} m)`, "meta"));
+  if (p.likely_osm_gap) box.append(el("div", `probably just unmapped: only ${p.mapped_within_1km} mapped place(s) of any kind within 1 km in OpenStreetMap`, "meta"));
   if (p.reason) box.append(el("div", p.reason, "meta"));
   const crop = DATA.crops[`${p.source_ref}|${p.poi_id}`];
   if (crop) { const img = el("img"); img.src = crop; img.alt = "old sheet around this place"; box.append(img); }
@@ -114,7 +115,8 @@ function popup(f) {
 const layer = L.layerGroup().addTo(map);
 const markers = new Map();
 function visible(p) {
-  return state.status[p.status] && !(state.confirmedOnly && p.review_status === "needs_review");
+  return state.status[p.status] && !(state.confirmedOnly && p.review_status === "needs_review")
+    && !(state.hideGaps && p.likely_osm_gap);
 }
 function render() {
   layer.clearLayers(); markers.clear();
@@ -134,6 +136,7 @@ function renderList() {
   const list = document.getElementById("list"); list.replaceChildren();
   const missing = entries.filter((f) => f.properties.status === "missing_in_modern" && visible(f.properties))
     .sort((a, b) => a.properties.highlight_priority - b.properties.highlight_priority
+      || Boolean(a.properties.likely_osm_gap) - Boolean(b.properties.likely_osm_gap)
       || (a.properties.review_status === "needs_review") - (b.properties.review_status === "needs_review"));
   for (const f of missing) {
     const p = f.properties, li = el("li");
@@ -143,6 +146,7 @@ function renderList() {
     const tags = el("div");
     const pr = el("span", `P${p.highlight_priority}`, "tag"); pr.style.background = css(PRIORITY[p.highlight_priority][1]); tags.append(pr);
     if (p.review_status === "needs_review") tags.append(el("span", "unconfirmed", "tag unconfirmed"));
+    if (p.likely_osm_gap) tags.append(el("span", "OSM sparse here", "tag unconfirmed"));
     text.append(tags, el("div", [p.icon_class, p.description].filter(Boolean).join(" · "), "meta"));
     li.append(img, text);
     li.onclick = () => {
@@ -164,6 +168,9 @@ for (const [key, s] of Object.entries(STATUS)) {
 const conf = el("label"), confBox = el("input"); confBox.type = "checkbox";
 confBox.onchange = () => { state.confirmedOnly = confBox.checked; render(); };
 conf.append(confBox, document.createTextNode("confirmed detections only")); filters.append(conf);
+const gaps = el("label"), gapsBox = el("input"); gapsBox.type = "checkbox";
+gapsBox.onchange = () => { state.hideGaps = gapsBox.checked; render(); };
+gaps.append(gapsBox, document.createTextNode("hide where OSM is sparse")); filters.append(gaps);
 
 const count = (s) => entries.filter((f) => f.properties.status === s).length;
 document.getElementById("summary").textContent =
