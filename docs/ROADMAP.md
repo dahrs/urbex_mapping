@@ -571,9 +571,9 @@ Next steps found 2026-12-26 (stage 4, not yet decided or done):
   - 禪 → 禅 added to `common.cjk`'s old-to-new table (禪定寺峠 matched GSI's 禅定寺峠 only by kind); other
     missing pairs will show up the same way.
   - 260 mountains/passes are still missing: most have no height that could be read, or GSI's point lies elsewhere.
-- The review page (`data/processed/diff/index.html`, ~14 MB) has never been opened in a browser: check it. No
-  browser on the Pi (no Node, no Playwright); open it on the phone/desktop, or install Playwright + Chromium
-  (a few hundred MB, on the external drive) to check it here.
+- ~~Check the review page~~ — done 2026-12-26 with headless Chromium (README, "Environment on the Raspberry Pi"):
+  the 14 MB page loads in a few seconds, no script errors, 590 list entries (457 missing + 133 weak) all with
+  crops, popups and filters work, the layout stacks on a phone-width screen.
 - Housekeeping: `data/raw/manifest.jsonl.bak-20261222` (pre-`catalogue_extent` backfill) can go once trusted.
 
 - ~~Pilot region/era~~ — decided 2026-12-06: Japan, pre-1937 army survey maps; see §6.1 results.

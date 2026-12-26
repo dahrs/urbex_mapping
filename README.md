@@ -179,3 +179,10 @@ The `uv` package cache is also there (machine-wide `UV_CACHE_DIR` in `~/.bashrc`
 pytest's temp dirs under `/tmp`, which is RAM (tmpfs) on this Pi, not the SD card. On a fresh
 clone elsewhere, skip the symlinks: `uv sync` creates a normal `.venv`, and `data/`, `logs/` and
 `.cache/` are created on first use.
+
+To check the review page headlessly on the Pi, Playwright and its Chromium sit in `.cache/` too, outside the
+project's dependencies (not in `pyproject.toml`; ~460 MB): `.cache/playwright-venv` and `.cache/ms-playwright`.
+Run a script with `PLAYWRIGHT_BROWSERS_PATH=.cache/ms-playwright .cache/playwright-venv/bin/python <script>`.
+To set it up again: `uv venv .cache/playwright-venv && uv pip install --python .cache/playwright-venv/bin/python
+playwright`, then `PLAYWRIGHT_BROWSERS_PATH=.cache/ms-playwright .cache/playwright-venv/bin/playwright install
+chromium-headless-shell`.
