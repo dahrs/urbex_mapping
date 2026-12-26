@@ -34,7 +34,7 @@ from urbex_mapping.diff.export import crop_data_uri, to_geojson, viewer_html, wi
 log = logging.getLogger(__name__)
 
 STAGE_NAME = "diff"
-CODE_VERSION = "3"
+CODE_VERSION = "4"
 # Features this far around the footprint: a POI on the frame's edge with a ~500 m radius still sees its neighbours.
 AREA_PAD_DEG = 0.01
 # A POI this far past the frame still counts as inside it: a label printed across the frame line.

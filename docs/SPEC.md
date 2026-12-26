@@ -140,6 +140,10 @@ change just because an implementation detail does.
 - The modern layer may combine sources (amended 2026-12-25): OSM, plus GSI's current-map symbols and
   temple/shrine names (国土地理院 vector tiles, attribution required). A POI matched by any source is not
   missing; `new_in_modern` comes from OSM only, so a feature both sources map is not reported twice.
+- A mountain or pass with a printed height may match a surveyed point (GSI's triangulation points, benchmarks
+  and spot heights) of the same height, ±5 m, within its radius capped at 600 m (amended 2026-12-26): a
+  height agreeing that closely is strong evidence, chance about 1 in 300 at an `ok` fit's radius. A surveyed
+  point never matches by kind alone.
 - A `missing_in_modern` POI must be visually distinguishable at higher priority than a terrain
   change — terrain-change signals are secondary and must not compete visually with missing POIs.
 - Output must be valid GeoJSON, directly loadable in QGIS or a plain web map, with no

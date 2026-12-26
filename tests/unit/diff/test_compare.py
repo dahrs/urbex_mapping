@@ -11,7 +11,14 @@ from urbex_mapping.common.projection import LocalProjection
 from urbex_mapping.contracts.georeferenced_map import ControlPoint, GeoreferencedMap, Quality, WarpedPOI
 from urbex_mapping.contracts.map_annotation import MapAnnotation, POICandidate
 from urbex_mapping.contracts.map_diff import DiffEntry
-from urbex_mapping.diff.compare import SPARSE_MAPPED, ModernLayer, compare_map, inside_ring
+from urbex_mapping.diff.compare import (
+    HEIGHT_MAX_RADIUS_M,
+    SPARSE_MAPPED,
+    ModernLayer,
+    compare_map,
+    inside_ring,
+    printed_height_m,
+)
 
 ORIGIN = (135.80, 35.00)
 PROJECTION = LocalProjection(*ORIGIN)
@@ -30,8 +37,9 @@ def _compare(
     controls: list[ControlPoint] | None = None,
     footprint: list[tuple[float, float]] | None = None,
     in_frame: object = None,
+    radius_m: float = RADIUS_M,
 ) -> dict[str | None, DiffEntry]:
-    """Every POI placed at the origin with RADIUS_M."""
+    """Every POI placed at the origin with `radius_m`."""
     annotation = MapAnnotation(
         source_ref="test:sheet",
         asset_content_hash="h",
@@ -52,7 +60,7 @@ def _compare(
         holdout_error_m_p90=100.0,
         quality=quality,
         quality_reasons=[],
-        pois_modern=[WarpedPOI(poi_id=p.poi_id, lonlat=ORIGIN, uncertainty_radius_m=RADIUS_M) for p in pois],
+        pois_modern=[WarpedPOI(poi_id=p.poi_id, lonlat=ORIGIN, uncertainty_radius_m=radius_m) for p in pois],
         georeferenced_at=datetime(2026, 12, 22, tzinfo=UTC),
         stage_version="georeference@test",
     )
@@ -168,6 +176,67 @@ def test_compare_map_a_gsi_symbol_matches_by_kind_but_is_never_new_nor_counted_a
     assert entries["s-1"].match is not None and entries["s-1"].match.ref == "gsi:symbol/16/1/1/0"
     assert "gsi:symbol/16/1/1/1" not in entries  # not new_in_modern: that is OSM's to say
     assert alone.status == "missing_in_modern" and alone.mapped_within_1km == 0  # GSI's symbol 850 m off: not OSM
+
+
+def _survey_point(ref: int, height_m: float, lonlat: tuple[float, float]) -> OsmFeature:
+    return osm_feature(ref, None, lonlat, ("survey_point",)).model_copy(
+        update={"ref": f"gsi:elevation/16/1/1/{ref}", "height_m": height_m}
+    )
+
+
+def test_compare_map_a_mountain_matches_a_survey_point_of_its_printed_height_within_the_radius() -> None:
+    peak = georef_poi(1, None, (0, 0), icon_class="mountain").model_copy(
+        update={"symbol": "△", "description": "triangulation point 451.8 m"}
+    )
+    agrees = _survey_point(1, 453.2, _at(150))
+    differs = _survey_point(2, 440.0, _at(50))
+    beyond = _survey_point(3, 451.8, _at(RADIUS_M + 50))
+
+    matched = _compare([peak], [differs, agrees, beyond])["s-1"]
+    missing = _compare([peak], [differs, beyond])["s-1"]
+
+    assert (matched.status, matched.match_kind) == ("matched", "height")
+    assert matched.match is not None and (matched.match.ref, matched.match.height_m) == (agrees.ref, 453.2)
+    assert missing.status == "missing_in_modern"
+
+
+def test_compare_map_a_height_match_is_sought_no_farther_than_the_cap_whatever_the_radius() -> None:
+    peak = georef_poi(1, None, (0, 0), icon_class="mountain").model_copy(update={"symbol": "・380.9"})
+    far = _survey_point(1, 380.9, _at(HEIGHT_MAX_RADIUS_M + 100))
+
+    entry = _compare([peak], [far], radius_m=HEIGHT_MAX_RADIUS_M * 3)["s-1"]
+
+    assert entry.status == "missing_in_modern"
+
+
+def test_compare_map_a_survey_point_never_matches_by_kind_nor_counts_as_mapped() -> None:
+    peak = georef_poi(1, None, (0, 0), icon_class="mountain").model_copy(update={"symbol": "△"})  # no height read
+    temple = georef_poi(2, "某寺", (0, 0)).model_copy(update={"description": "temple at 120 m"})
+
+    entries = _compare([peak, temple], [_survey_point(1, 120.0, _at(10))])
+
+    assert entries["s-1"].status == "missing_in_modern" and entries["s-1"].mapped_within_1km == 0
+    assert entries["s-2"].status == "missing_in_modern"  # a temple is not compared by height
+
+
+@pytest.mark.parametrize(
+    ("symbol", "description", "height"),
+    [
+        ("・380.9", "elevation point 380.9 m", 380.9),
+        ("△", "triangulation point marked 681.1 m on a wooded ridge", 681.1),
+        ("・", "spot height 136 m beside the valley road", 136.0),
+        ("・", "elevation point 21?.? m at map edge", None),
+        ("△", "triangulation point marked △ with height", None),
+        (None, "2 tracks cross the ridge", None),
+    ],
+)
+def test_printed_height_m_reads_the_figure_from_the_symbol_or_description(
+    symbol: str | None, description: str, height: float | None
+) -> None:
+    poi = georef_poi(1, None, (0, 0), icon_class="mountain").model_copy(
+        update={"symbol": symbol, "description": description}
+    )
+    assert printed_height_m(poi) == height
 
 
 def test_modern_layer_distance_is_zero_inside_a_feature_and_to_its_edge_outside() -> None:

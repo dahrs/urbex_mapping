@@ -5,6 +5,12 @@ In order, a POI is:
 - unclear when it lies outside the map frame (the sheet's printed legend and margin notes are not places);
 - matched by name: a feature of the same name (`common.cjk.name_matches`; a contained name only of the same kind)
   within 2 × its radius — the radius covers the fit's error, a name match may also sit a label's offset away;
+- matched by height: a mountain or pass with a printed height (a triangulation point △ or spot height ・ with its
+  figure) and a surveyed point of today's (GSI's) within its radius, capped at HEIGHT_MAX_RADIUS_M, whose height
+  agrees to HEIGHT_TOLERANCE_M. Measured on the 10 Kyoto-area sheets: 76 of 294 missing mountains with a height
+  matched, 1 with every place moved 3 km (chance). The cap is above every radius of an `ok` fit (≤ 553 m); at a
+  poor fit's ~3.3 km radius a point of the same height turned up by chance 26 times in 30. The height is read
+  from stage 2's symbol or description, which hold it as text;
 - unclear: its class has no modern counterpart (`common.osm.KINDS_OF_ICON_CLASS`: buildings, "other", ...), or it
   has neither a label nor a symbol to go on;
 - matched by kind: a feature of a corresponding kind within its radius (weak evidence in a dense city);
@@ -24,6 +30,7 @@ Distances are from the POI to a feature's extent (0 inside it): a temple's groun
 
 from __future__ import annotations
 
+import re
 from collections.abc import Callable
 from dataclasses import dataclass
 
@@ -57,6 +64,12 @@ MAPPED_KINDS: frozenset[OsmKind] = frozenset().union(*KINDS_OF_ICON_CLASS.values
 OSM_REF = "osm:"
 DENSITY_RADIUS_M = 1000.0
 SPARSE_MAPPED = 30
+HEIGHT_KINDS: frozenset[OsmKind] = frozenset({"peak"})  # POIs of these kinds may match a survey point by height
+HEIGHT_TOLERANCE_M = 5.0
+HEIGHT_MAX_RADIUS_M = 600.0
+# A figure such as 451.8; not part of a longer number, nor one with an illegible digit (21?.?). One digit is
+# a count in a description ("2 tracks"), not a height.
+_HEIGHT = re.compile(r"(?<![\d.?])\d{2,4}(?:\.\d{1,2})?(?![\d.?])")
 
 
 @dataclass(frozen=True)
@@ -134,6 +147,8 @@ def compare_map(
         elif named is not None:
             used.add(layer.features[named].ref)
             entries.append(_entry(base, "matched", match_kind="name", match=_match(layer, named, distances)))
+        elif (surveyed := _height_match(poi, kinds, layer, distances, warped.uncertainty_radius_m)) is not None:
+            entries.append(_entry(base, "matched", match_kind="height", match=_match(layer, surveyed, distances)))
         elif not kinds:
             entries.append(_entry(base, "unclear", reason=f"no modern counterpart for {poi.icon_class}"))
         elif poi.label_text is None and poi.symbol is None:
@@ -173,6 +188,32 @@ def _named_match(
         and name_matches(label, layer.features[i].name or "", same_kind=bool(kinds & set(layer.features[i].kinds)))
     ]
     return min(found, key=lambda i: distances[i], default=None)
+
+
+def printed_height_m(poi: POICandidate) -> float | None:
+    """The height printed beside a mountain's symbol, as stage 2 wrote it into the symbol or description."""
+    for text in (poi.symbol, poi.description):
+        if figure := _HEIGHT.search(text or ""):
+            return float(figure.group())
+    return None
+
+
+def _height_match(
+    poi: POICandidate,
+    kinds: frozenset[OsmKind],
+    layer: ModernLayer,
+    distances: npt.NDArray[np.float64],
+    within_m: float,
+) -> int | None:
+    height = printed_height_m(poi) if kinds & HEIGHT_KINDS else None
+    if height is None:
+        return None
+    found = [
+        i
+        for i in np.nonzero(distances <= min(within_m, HEIGHT_MAX_RADIUS_M))[0]
+        if (h := layer.features[int(i)].height_m) is not None and abs(h - height) <= HEIGHT_TOLERANCE_M
+    ]
+    return min((int(i) for i in found), key=lambda i: distances[i], default=None)
 
 
 def _new_in_modern(layer: ModernLayer, footprint: list[LonLat], used: set[str]) -> list[DiffEntry]:
@@ -229,7 +270,9 @@ def _entry(
 
 def _match(layer: ModernLayer, i: int, distances: npt.NDArray[np.float64]) -> ModernMatch:
     feature = layer.features[i]
-    return ModernMatch(ref=feature.ref, name=feature.name, distance_m=round(float(distances[i]), 1))
+    return ModernMatch(
+        ref=feature.ref, name=feature.name, distance_m=round(float(distances[i]), 1), height_m=feature.height_m
+    )
 
 
 def _metres(projection: LocalProjection, a: LonLat, b: LonLat) -> float:

@@ -512,7 +512,10 @@ must flag it as missing (no modern counterpart) while ignoring the real modern s
   and temple/shrine names (`common/gsi.py`, spike 11): 196 places matched by GSI, missing 656 → 553 over the 10
   sheets (京都近傍 14: 163 → 124, its missing temples/shrines 56 → 17); the five headline finds stay missing.
   Caveat: 179 of the 196 are kind-only temple/shrine matches, which in a dense city can be chance (priority 1
-  confirmed: 154 → 79). Not yet: terrain-change diffing, GSI mountain names (86 of 京都近傍 14's 124 left).*
+  confirmed: 154 → 79). Mountains added 2026-12-26: GSI's mountain/pass names and its surveyed heights
+  (triangulation points, benchmarks, spot heights), matched to a mountain's printed height ±5 m within its radius
+  (≤ 600 m): missing 553 → 457, mountains/passes 356 → 260 (京都近傍 14: 124 → 89). Chance, with every place moved
+  3 km: 1 of 294. Not yet: terrain-change diffing.*
 - **Phase 6 — Orchestrator**: `run-all`, Spec §5 skip logic, end-to-end acceptance test on the
   spike §7.4 map as a fixture.
 - **Phase 7 — Hardening**: cost/caching pass, docs pass, a second and third site adapter to prove
@@ -553,8 +556,13 @@ Next steps found 2026-12-26 (stage 4, not yet decided or done):
   154 → 79; 179 of GSI's 196 matches are temple/shrine *kind* matches (no name). Rurally a GSI temple within
   300 m is ~16 % by chance (spike 11), but in Kyoto/Osaka far more. Unmeasured: sample the dropped places by eye,
   then e.g. shrink the kind-match radius where same-kind symbols are dense.
-- **GSI mountain names** (`label`/annotation layers) for terrain: 86 of 京都近傍 14's 124 remaining missing are
-  mountains, most likely OSM peak gaps.
+- ~~GSI mountain names~~ — done 2026-12-26 (Phase 5). Names alone would have matched only 8 of 356: 315 missing
+  mountains have no label, they are triangulation points and spot heights, matched by height instead. Left over:
+  - The height is parsed from stage 2's free-text symbol/description. A `height_m` field in stage 2's schema would be
+    cleaner, but changing the prompt re-reads every sheet (~2,100 calls): fold it into the next stage 2 re-run.
+  - 禪 → 禅 added to `common.cjk`'s old-to-new table (禪定寺峠 matched GSI's 禅定寺峠 only by kind); other
+    missing pairs will show up the same way.
+  - 260 mountains/passes are still missing: most have no height that could be read, or GSI's point lies elsewhere.
 - The review page (`data/processed/diff/index.html`, ~14 MB) has never been opened in a browser: check it.
 - Housekeeping: `data/raw/manifest.jsonl.bak-20261222` (pre-`catalogue_extent` backfill) can go once trusted.
 

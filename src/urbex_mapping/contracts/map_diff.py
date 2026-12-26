@@ -15,9 +15,10 @@ from urbex_mapping.contracts.map_annotation import IconClass, IconGroup, ReviewS
 # unclear: nothing to compare (no modern counterpart for its kind, no label and no symbol), or a missing claim
 # withheld because the map's fit is not `ok` (spec §3).
 DiffStatus = Literal["matched", "missing_in_modern", "new_in_modern", "control_point", "unclear"]
-# How a match was made: the same name nearby (strong), or only the same kind within the radius (weak in a dense city:
-# 2,069 temples on one Kyoto sheet, spike 08).
-MatchKind = Literal["name", "kind"]
+# How a match was made: the same name nearby (strong), a surveyed point of the same height within the radius (strong:
+# a mountain's printed height, spec §4), or only the same kind within the radius (weak in a dense city: 2,069
+# temples on one Kyoto sheet, spike 08).
+MatchKind = Literal["name", "height", "kind"]
 # 1 lost buildings and sites, 2 transport, 3 terrain and the rest (spec §4: terrain never competes with missing POIs).
 Priority = Literal[1, 2, 3]
 
@@ -28,6 +29,7 @@ class ModernMatch(BaseModel):
     ref: str = Field(description="e.g. osm:way/123")
     name: str | None
     distance_m: float = Field(ge=0, description="from the warped POI to the feature's extent (0 inside it)")
+    height_m: float | None = Field(default=None, description="a surveyed point's height (a height match)")
 
 
 class DiffEntry(BaseModel):

@@ -99,7 +99,9 @@ function popup(f) {
   box.append(el("div", [what, p.icon_class, p.edition_year].filter(Boolean).join(" · "), "meta"));
   if (p.description) box.append(el("div", p.description, "meta"));
   if (p.review_status === "needs_review") box.append(el("div", "detection unconfirmed: seen by one reading pass only", "meta"));
-  const today = p.match_name || (String(p.match_ref || "").startsWith("gsi:") ? `${p.icon_class} symbol on the GSI map` : p.match_ref);
+  const today = p.match_name
+    || (p.match_height_m != null ? `surveyed point of ${p.match_height_m} m on the GSI map`
+      : String(p.match_ref || "").startsWith("gsi:") ? `${p.icon_class} symbol on the GSI map` : p.match_ref);
   if (today) box.append(el("div", `today: ${today}${p.match_distance_m ? ` (${Math.round(p.match_distance_m)} m)` : ""}`, "meta"));
   if (p.status === "missing_in_modern" && p.nearest_same_kind_m != null) box.append(el("div", `nearest ${p.icon_class} today: ${Math.round(p.nearest_same_kind_m)} m (radius ${Math.round(p.uncertainty_radius_m)} m)`, "meta"));
   if (p.likely_osm_gap) box.append(el("div", `probably just unmapped: only ${p.mapped_within_1km} mapped place(s) of any kind within 1 km in OpenStreetMap`, "meta"));

@@ -25,21 +25,32 @@ def _fetcher() -> FakeFetcher:
                 ((1000, 1000), {"ftCode": 3232}),  # temple
                 ((2000, 2000), {"ftCode": 6311}),  # a rice field: not a kind stage 4 compares
                 ((3000, 3000), {"ftCode": 3231}),  # shrine
+                ((3100, 3000), {"ftCode": 7102, "alti": 452}),  # triangulation point
             ],
             "label": [
                 ((1100, 1000), {"knj": "東福寺", "annoCtg": 662}),
                 ((1200, 1000), {"knj": "某町", "annoCtg": 210}),  # an area name
+                ((1300, 1000), {"knj": "行者山", "annoCtg": 312}),
+                ((1300, 1000), {"knj": "行者山", "annoCtg": 810}),  # the same name again, without kana
             ],
+            "elevation": [((1400, 1400), {"ftCode": 7201, "alti": 230})],
         }
     )
     fetcher.add(_url(), tile)
     return fetcher
 
 
-def test_gsi_gazetteer_gives_symbols_and_temple_names_of_compared_kinds(tmp_path: Path) -> None:
+def test_gsi_gazetteer_gives_symbols_names_and_surveyed_heights_of_compared_kinds(tmp_path: Path) -> None:
     features = GsiGazetteer(_fetcher(), tmp_path).features(INSIDE)
 
-    assert [(f.kinds, f.name) for f in features] == [(("temple",), None), (("shrine",), None), (("temple",), "東福寺")]
+    assert [(f.kinds, f.name, f.height_m) for f in features] == [
+        (("temple",), None, None),
+        (("shrine",), None, None),
+        (("survey_point",), None, 452.0),
+        (("temple",), "東福寺", None),
+        (("peak",), "行者山", None),
+        (("survey_point",), None, 230.0),
+    ]
     assert all(f.ref.startswith("gsi:") for f in features)
     assert all(INSIDE.west <= f.lonlat[0] <= INSIDE.east for f in features)
 
@@ -52,7 +63,7 @@ def test_gsi_gazetteer_fetches_each_tile_once_and_caches_a_404_as_no_data(tmp_pa
     second = GsiGazetteer(fetcher, tmp_path).features(two_tiles)
 
     assert fetcher.requested == [_url(), _url(X + 1)]  # the second tile is a 404, also cached
-    assert first == second and len(first) == 3
+    assert first == second and len(first) == 6
 
 
 def test_gsi_gazetteer_raises_on_a_server_error_and_caches_nothing(tmp_path: Path) -> None:

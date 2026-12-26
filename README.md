@@ -138,13 +138,14 @@ xdg-open data/processed/diff/index.html      # or copy it anywhere: the page is 
 ```
 
 Every placed place is compared with today's OpenStreetMap: `control_point` (used to place the sheet),
-`matched` (same name within twice its radius, or the same kind of place within its radius),
+`matched` (same name within twice its radius, a surveyed point of the same printed height within its radius
+for a mountain, or the same kind of place within its radius),
 `missing_in_modern` (nothing of its kind within its radius) with a priority — 1 buildings and sites,
 2 transport, 3 terrain, where most "losses" are places OSM never mapped — or `unclear` (nothing to
 compare, outside the map frame, or a sheet whose fit isn't `ok`, which gets no missing claims).
 Today's map is OSM plus GSI's current map (国土地理院 vector tiles, `common/gsi.py`): its temple, shrine,
-school, post office, police, hospital and office symbols and its temple/shrine names, which cover the countryside
-OSM misses (spike 11). A place either source has nearby is not missing. GSI tiles are fetched once per sheet
+school, post office, police, hospital and office symbols, its temple, shrine, mountain and pass names, and its
+triangulation points and spot heights, which cover the countryside OSM misses (spike 11). A place either source has nearby is not missing. GSI tiles are fetched once per sheet
 (~550 tiles, ~25 MB, ~10 min at one request a second) into `data/processed/diff/gsi_cache/`; turn it off with
 `URBEX_DIFF_GSI=false`. Unconfirmed detections (seen by one reading pass) stay in, marked as such.
 A missing place where OSM is sparse (fewer than 30 mapped places of any compared kind within 1 km — typical of

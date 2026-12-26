@@ -16,11 +16,11 @@ from urbex_mapping.contracts.map_annotation import ILLEGIBLE_CHAR
 # Extend when a sheet shows a pair that is missing; a missing pair makes a correct reading look wrong.
 _OLD = (
     "寶隨驛學黑舊廣國圖臺會藏傳嶋嶽龍澤濱邊齋櫻萬號樂禮靈鐵當稻佛德眞圓龜總條瀧壽榮豐"
-    "將應攝濟縣廳燈勸覺滿惠嚴戰歸氣醫參單兒莊增獻淺稱"
+    "將應攝濟縣廳燈勸覺滿惠嚴戰歸氣醫參單兒莊增獻淺稱禪"
 )
 _NEW = (
     "宝随駅学黒旧広国図台会蔵伝島岳竜沢浜辺斎桜万号楽礼霊鉄当稲仏徳真円亀総条滝寿栄豊"
-    "将応摂済県庁灯勧覚満恵厳戦帰気医参単児荘増献浅称"
+    "将応摂済県庁灯勧覚満恵厳戦帰気医参単児荘増献浅称禅"
 )
 _OLD_TO_NEW = str.maketrans(_OLD, _NEW)
 _KANA = re.compile("[\\u3040-\\u30ff]")  # hiragana and katakana

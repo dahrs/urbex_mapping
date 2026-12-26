@@ -63,6 +63,9 @@ OsmKind = Literal[
     "peak",
     "park",
     "forest",
+    # A surveyed height (GSI's triangulation points, benchmarks, spot heights): matched only by its height, never
+    # by kind — on a hilly sheet there is one every few hundred metres.
+    "survey_point",
 ]
 
 # Overpass clauses per query; each gets the bbox appended.
@@ -209,6 +212,7 @@ class OsmFeature(BaseModel):
     kinds: tuple[OsmKind, ...]
     lonlat: tuple[float, float]  # centre (spec §0: lon, lat)
     bounds: tuple[float, float, float, float]  # west, south, east, north; a point for nodes
+    height_m: float | None = None  # a survey_point's surveyed height
 
 
 def kinds_of(tags: dict[str, str]) -> set[OsmKind]:
