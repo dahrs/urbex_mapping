@@ -61,7 +61,7 @@ const STATUS = {
 };
 const PRIORITY = { 1: ["building or site", "var(--p1)"], 2: ["transport", "var(--p2)"], 3: ["terrain / other", "var(--p3)"] };
 const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v.slice(4, -1)).trim();
-const state = { status: Object.fromEntries(Object.entries(STATUS).map(([k, v]) => [k, v.on])), confirmedOnly: false, hideGaps: false };
+const state = { status: Object.fromEntries(Object.entries(STATUS).map(([k, v]) => [k, v.on])), weak: true, confirmedOnly: false, hideGaps: false };
 
 const map = L.map("map", { preferCanvas: true });
 L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
@@ -78,10 +78,12 @@ const outline = L.geoJSON({ type: "FeatureCollection", features: footprints }, {
 if (footprints.length) map.fitBounds(outline.getBounds()); else map.setView([35.0, 135.75], 11);
 
 function colorOf(p) {
+  if (p.weak_match) return css(PRIORITY[1][1]);
   if (p.status === "missing_in_modern") return css(PRIORITY[p.highlight_priority][1]);
   return css(STATUS[p.status].color);
 }
 function radiusOf(p) {
+  if (p.weak_match) return 6;
   if (p.status === "missing_in_modern") return { 1: 8, 2: 7, 3: 4 }[p.highlight_priority];
   return 3.5;
 }
@@ -104,6 +106,7 @@ function popup(f) {
       : String(p.match_ref || "").startsWith("gsi:") ? `${p.icon_class} symbol on the GSI map` : p.match_ref);
   if (today) box.append(el("div", `today: ${today}${p.match_distance_m ? ` (${Math.round(p.match_distance_m)} m)` : ""}`, "meta"));
   if (p.status === "missing_in_modern" && p.nearest_same_kind_m != null) box.append(el("div", `nearest ${p.icon_class} today: ${Math.round(p.nearest_same_kind_m)} m (radius ${Math.round(p.uncertainty_radius_m)} m)`, "meta"));
+  if (p.weak_match) box.append(el("div", `weak match: only a ${p.icon_class} ${Math.round(p.match_distance_m)} m away, far out in its ${Math.round(p.uncertainty_radius_m)} m radius (about 1 in 3 such matches is chance): possibly lost`, "meta"));
   if (p.likely_osm_gap) box.append(el("div", `probably just unmapped: only ${p.mapped_within_1km} mapped place(s) of any kind within 1 km in OpenStreetMap`, "meta"));
   if (p.reason) box.append(el("div", p.reason, "meta"));
   const crop = DATA.crops[`${p.source_ref}|${p.poi_id}`];
@@ -119,18 +122,18 @@ function popup(f) {
 const layer = L.layerGroup().addTo(map);
 const markers = new Map();
 function visible(p) {
-  return state.status[p.status] && !(state.confirmedOnly && p.review_status === "needs_review")
+  return (state.status[p.status] || (state.weak && p.weak_match)) && !(state.confirmedOnly && p.review_status === "needs_review")
     && !(state.hideGaps && p.likely_osm_gap);
 }
 function render() {
   layer.clearLayers(); markers.clear();
-  const order = (f) => (f.properties.status === "missing_in_modern" ? 10 - f.properties.highlight_priority : 0);
+  const order = (f) => (f.properties.status === "missing_in_modern" ? 10 - f.properties.highlight_priority : f.properties.weak_match ? 5 : 0);
   for (const f of entries.filter((f) => visible(f.properties)).sort((a, b) => order(a) - order(b))) {
     const p = f.properties, [lon, lat] = f.geometry.coordinates, color = colorOf(p);
     const m = L.circleMarker([lat, lon], {
       radius: radiusOf(p), color, weight: p.review_status === "needs_review" ? 1 : 2,
       dashArray: p.review_status === "needs_review" ? "2 2" : null, fillColor: color,
-      fillOpacity: p.review_status === "needs_review" ? 0.25 : 0.75,
+      fillOpacity: p.weak_match ? 0 : p.review_status === "needs_review" ? 0.25 : 0.75,
     }).bindPopup(() => popup(f), { maxWidth: 260 });
     m.addTo(layer); markers.set(f, m);
   }
@@ -138,8 +141,10 @@ function render() {
 }
 function renderList() {
   const list = document.getElementById("list"); list.replaceChildren();
-  const missing = entries.filter((f) => f.properties.status === "missing_in_modern" && visible(f.properties))
-    .sort((a, b) => a.properties.highlight_priority - b.properties.highlight_priority
+  // Missing places by priority, then weak matches (possibly lost, less likely than a missing one).
+  const rank = (p) => (p.status === "missing_in_modern" ? p.highlight_priority : 1.5);
+  const missing = entries.filter((f) => (f.properties.status === "missing_in_modern" || f.properties.weak_match) && visible(f.properties))
+    .sort((a, b) => rank(a.properties) - rank(b.properties)
       || Boolean(a.properties.likely_osm_gap) - Boolean(b.properties.likely_osm_gap)
       || (a.properties.review_status === "needs_review") - (b.properties.review_status === "needs_review"));
   for (const f of missing) {
@@ -148,7 +153,8 @@ function renderList() {
     const text = el("div");
     text.append(el("div", p.label || `(${p.icon_class} symbol)`, "name"));
     const tags = el("div");
-    const pr = el("span", `P${p.highlight_priority}`, "tag"); pr.style.background = css(PRIORITY[p.highlight_priority][1]); tags.append(pr);
+    if (p.weak_match) tags.append(el("span", "weak match", "tag unconfirmed"));
+    else { const pr = el("span", `P${p.highlight_priority}`, "tag"); pr.style.background = css(PRIORITY[p.highlight_priority][1]); tags.append(pr); }
     if (p.review_status === "needs_review") tags.append(el("span", "unconfirmed", "tag unconfirmed"));
     if (p.likely_osm_gap) tags.append(el("span", "OSM sparse here", "tag unconfirmed"));
     text.append(tags, el("div", [p.icon_class, p.description].filter(Boolean).join(" · "), "meta"));
@@ -169,6 +175,10 @@ for (const [key, s] of Object.entries(STATUS)) {
   const dot = el("span", null, "dot"); dot.style.background = key === "missing_in_modern" ? css("var(--p1)") : css(s.color);
   label.append(box, dot, document.createTextNode(s.label)); filters.append(label);
 }
+const weak = el("label"), weakBox = el("input"); weakBox.type = "checkbox"; weakBox.checked = state.weak;
+weakBox.onchange = () => { state.weak = weakBox.checked; render(); };
+const ring = el("span", null, "dot"); ring.style.border = `2px solid ${css("var(--p1)")}`;
+weak.append(weakBox, ring, document.createTextNode("weak matches")); filters.append(weak);
 const conf = el("label"), confBox = el("input"); confBox.type = "checkbox";
 confBox.onchange = () => { state.confirmedOnly = confBox.checked; render(); };
 conf.append(confBox, document.createTextNode("confirmed detections only")); filters.append(conf);
@@ -178,7 +188,8 @@ gaps.append(gapsBox, document.createTextNode("hide where OSM is sparse")); filte
 
 const count = (s) => entries.filter((f) => f.properties.status === s).length;
 document.getElementById("summary").textContent =
-  `${footprints.length} sheets · ${count("missing_in_modern")} missing · ${count("matched")} matched · ` +
+  `${footprints.length} sheets · ${count("missing_in_modern")} missing · ` +
+  `${count("matched")} matched (${entries.filter((f) => f.properties.weak_match).length} weakly) · ` +
   `${count("control_point")} anchors · ${count("unclear")} unclear`;
 render();
 </script>

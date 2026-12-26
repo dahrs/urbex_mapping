@@ -13,7 +13,12 @@ In order, a POI is:
   from stage 2's symbol or description, which hold it as text;
 - unclear: its class has no modern counterpart (`common.osm.KINDS_OF_ICON_CLASS`: buildings, "other", ...), or it
   has neither a label nor a symbol to go on;
-- matched by kind: a feature of a corresponding kind within its radius (weak evidence in a dense city);
+- matched by kind: a feature of a corresponding kind within its radius (weak evidence in a dense city). On an `ok`
+  fit, a building or site (priority 1) matched only beyond WEAK_MATCH_FRACTION of its radius is a `weak_match`,
+  worth a look as possibly lost: a survivor tends to lie near its old position, a chance neighbour anywhere in the
+  circle. Measured on 433 temples/shrines of 8 sheets (every place moved 3 km for chance): ~4 % of kind matches
+  in the inner quarter of the radius are chance, ~30 % in the outer half. Shrinking the radius instead would
+  surface ~18 of the ~46 hidden losses at half the radius but call ~70 survivors missing;
 - missing_in_modern: none, with a priority by kind of place — lost buildings and sites (1) before transport (2)
   before terrain (3), most of whose "losses" are OSM gaps (spike 08: 31 peaks mapped vs ~90 on the sheet).
   Flagged `likely_osm_gap` where OSM (not GSI) is sparse around it (fewer than SPARSE_MAPPED features of a mapped
@@ -64,6 +69,7 @@ MAPPED_KINDS: frozenset[OsmKind] = frozenset().union(*KINDS_OF_ICON_CLASS.values
 OSM_REF = "osm:"
 DENSITY_RADIUS_M = 1000.0
 SPARSE_MAPPED = 30
+WEAK_MATCH_FRACTION = 0.5
 HEIGHT_KINDS: frozenset[OsmKind] = frozenset({"peak"})  # POIs of these kinds may match a survey point by height
 HEIGHT_TOLERANCE_M = 5.0
 HEIGHT_MAX_RADIUS_M = 600.0
@@ -155,7 +161,13 @@ def compare_map(
             entries.append(_entry(base, "unclear", reason="neither a label nor a symbol to compare"))
         elif nearest_kind is not None and distances[nearest_kind] <= warped.uncertainty_radius_m:
             used.add(layer.features[nearest_kind].ref)
-            entries.append(_entry(base, "matched", match_kind="kind", match=_match(layer, nearest_kind, distances)))
+            weak = (
+                georeferenced.quality == "ok"
+                and PRIORITY_OF_GROUP[ICON_GROUPS[poi.icon_class]] == 1
+                and distances[nearest_kind] > WEAK_MATCH_FRACTION * warped.uncertainty_radius_m
+            )
+            match = _match(layer, nearest_kind, distances)
+            entries.append(_entry(base | {"weak_match": bool(weak)}, "matched", match_kind="kind", match=match))
         elif georeferenced.quality != "ok":
             reason = f"map {georeferenced.quality}: no missing claims (spec §3)"
             entries.append(_entry(base, "unclear", reason=reason))

@@ -144,6 +144,9 @@ change just because an implementation detail does.
   and spot heights) of the same height, ±5 m, within its radius capped at 600 m (amended 2026-12-26): a
   height agreeing that closely is strong evidence, chance about 1 in 300 at an `ok` fit's radius. A surveyed
   point never matches by kind alone.
+- On an `ok` fit, a building or site (priority 1) matched only by kind beyond half its radius is flagged
+  `weak_match` (amended 2026-12-26): it stays `matched`, but about 1 in 3 such matches is chance, so the
+  review page lists it after the missing places as possibly lost.
 - A `missing_in_modern` POI must be visually distinguishable at higher priority than a terrain
   change — terrain-change signals are secondary and must not compete visually with missing POIs.
 - Output must be valid GeoJSON, directly loadable in QGIS or a plain web map, with no

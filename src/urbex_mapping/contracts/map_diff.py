@@ -58,6 +58,10 @@ class DiffEntry(BaseModel):
     likely_osm_gap: bool = Field(
         default=False, description="missing only, OSM sparse around it: more likely unmapped than lost (rural areas)"
     )
+    weak_match: bool = Field(
+        default=False,
+        description="a building or site matched only by kind, far out in its radius: ~30 % chance, possibly lost",
+    )
 
 
 class MapDiff(BaseModel):

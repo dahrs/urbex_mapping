@@ -150,7 +150,9 @@ triangulation points and spot heights, which cover the countryside OSM misses (s
 `URBEX_DIFF_GSI=false`. Unconfirmed detections (seen by one reading pass) stay in, marked as such.
 A missing place where OSM is sparse (fewer than 30 mapped places of any compared kind within 1 km — typical of
 rural sheets) is flagged `likely_osm_gap`: GSI had nothing there either, but OSM's silence says little. The
-review page lists those last and can hide them.
+review page lists those last and can hide them. A building or site matched only by kind far out in its radius
+(beyond half of it: about 1 in 3 such matches is chance) is a `weak_match`, listed after the missing places as
+possibly lost.
 
 Per image: `data/processed/diff/<image hash>.json` and `.geojson` (also every modern feature of a
 compared kind that nothing old matched, `new_in_modern`); for all sheets: `all.geojson` (for QGIS) and

@@ -512,7 +512,7 @@ must flag it as missing (no modern counterpart) while ignoring the real modern s
   and temple/shrine names (`common/gsi.py`, spike 11): 196 places matched by GSI, missing 656 → 553 over the 10
   sheets (京都近傍 14: 163 → 124, its missing temples/shrines 56 → 17); the five headline finds stay missing.
   Caveat: 179 of the 196 are kind-only temple/shrine matches, which in a dense city can be chance (priority 1
-  confirmed: 154 → 79). Mountains added 2026-12-26: GSI's mountain/pass names and its surveyed heights
+  confirmed: 154 → 79; measured 2026-12-26, see `weak_match` below). Mountains added 2026-12-26: GSI's mountain/pass names and its surveyed heights
   (triangulation points, benchmarks, spot heights), matched to a mountain's printed height ±5 m within its radius
   (≤ 600 m): missing 553 → 457, mountains/passes 356 → 260 (京都近傍 14: 124 → 89). Chance, with every place moved
   3 km: 1 of 294. Not yet: terrain-change diffing.*
@@ -552,10 +552,18 @@ must flag it as missing (no modern counterpart) while ignoring the real modern s
   **Rural results matter a lot to the owner** (2026-12-23): weigh rural recall when choosing between options.
 
 Next steps found 2026-12-26 (stage 4, not yet decided or done):
-- **Kind-only matches in dense areas may hide real losses.** With GSI, confirmed priority-1 missing fell
-  154 → 79; 179 of GSI's 196 matches are temple/shrine *kind* matches (no name). Rurally a GSI temple within
-  300 m is ~16 % by chance (spike 11), but in Kyoto/Osaka far more. Unmeasured: sample the dropped places by eye,
-  then e.g. shrink the kind-match radius where same-kind symbols are dense.
+- ~~Kind-only matches may hide real losses~~ — measured and handled 2026-12-26. 433 temples/shrines on the 8 `ok`
+  sheets, every place moved 3 km in 4 directions for chance: 77 % matched (any source) vs 31 % by chance (dense,
+  ≥ 30 within 1 km: 84 vs 37 %; 京都近傍 7: 87 vs 53 %). Estimated ~46 real losses hidden behind chance kind
+  matches, against 101 visibly missing. GSI-only matches: 27 % vs 9 % chance for temples, so GSI adds real signal.
+  - Shrinking the radius loses more than it finds in every density band (half the radius: ~18 more losses
+    found, ~70 survivors called missing). A density formula (1 − e^(−n r²/10⁶)) predicts chance badly
+    (dense: 89 % predicted, 37 % measured): temples cluster.
+  - Names don't separate them either: only 61 of 433 have a legible label, and "matched to a differently named
+    temple" is often the same place under another name (大佛 / 方廣寺, 獅々窟寺 / 獅子窟寺).
+  - What works: distance. Kind matches in the inner quarter of the radius are ~4 % chance, the outer half ~30 %.
+    So a priority-1 kind match beyond half its radius on an `ok` fit is now `weak_match` (spec §4): still matched,
+    listed on the review page after the missing places. 133 on the 8 sheets, holding ~27 of the ~46 hidden losses.
 - ~~GSI mountain names~~ — done 2026-12-26 (Phase 5). Names alone would have matched only 8 of 356: 315 missing
   mountains have no label, they are triangulation points and spot heights, matched by height instead. Left over:
   - The height is parsed from stage 2's free-text symbol/description. A `height_m` field in stage 2's schema would be
@@ -563,7 +571,9 @@ Next steps found 2026-12-26 (stage 4, not yet decided or done):
   - 禪 → 禅 added to `common.cjk`'s old-to-new table (禪定寺峠 matched GSI's 禅定寺峠 only by kind); other
     missing pairs will show up the same way.
   - 260 mountains/passes are still missing: most have no height that could be read, or GSI's point lies elsewhere.
-- The review page (`data/processed/diff/index.html`, ~14 MB) has never been opened in a browser: check it.
+- The review page (`data/processed/diff/index.html`, ~14 MB) has never been opened in a browser: check it. No
+  browser on the Pi (no Node, no Playwright); open it on the phone/desktop, or install Playwright + Chromium
+  (a few hundred MB, on the external drive) to check it here.
 - Housekeeping: `data/raw/manifest.jsonl.bak-20261222` (pre-`catalogue_extent` backfill) can go once trusted.
 
 - ~~Pilot region/era~~ — decided 2026-12-06: Japan, pre-1937 army survey maps; see §6.1 results.

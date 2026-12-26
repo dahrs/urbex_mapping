@@ -14,6 +14,7 @@ from urbex_mapping.contracts.map_diff import DiffEntry
 from urbex_mapping.diff.compare import (
     HEIGHT_MAX_RADIUS_M,
     SPARSE_MAPPED,
+    WEAK_MATCH_FRACTION,
     ModernLayer,
     compare_map,
     inside_ring,
@@ -176,6 +177,22 @@ def test_compare_map_a_gsi_symbol_matches_by_kind_but_is_never_new_nor_counted_a
     assert entries["s-1"].match is not None and entries["s-1"].match.ref == "gsi:symbol/16/1/1/0"
     assert "gsi:symbol/16/1/1/1" not in entries  # not new_in_modern: that is OSM's to say
     assert alone.status == "missing_in_modern" and alone.mapped_within_1km == 0  # GSI's symbol 850 m off: not OSM
+
+
+def test_compare_map_a_site_matched_by_kind_far_out_in_its_radius_is_a_weak_match_on_an_ok_fit() -> None:
+    temple = georef_poi(1, None, (0, 0)).model_copy(update={"symbol": "卍"})
+    pond = georef_poi(2, None, (0, 0), icon_class="pond").model_copy(update={"symbol": "池"})
+    edge = WEAK_MATCH_FRACTION * RADIUS_M + 20
+    features = [osm_feature(1, None, _at(edge)), osm_feature(2, None, _at(edge), kinds=("water",))]
+
+    far = _compare([temple, pond], features)
+    close = _compare([temple], [osm_feature(1, None, _at(WEAK_MATCH_FRACTION * RADIUS_M - 20))])["s-1"]
+    poor_fit = _compare([temple], features[:1], quality="low_confidence")["s-1"]
+
+    assert (far["s-1"].status, far["s-1"].match_kind, far["s-1"].weak_match) == ("matched", "kind", True)
+    assert not far["s-2"].weak_match  # terrain: not a site that could be lost
+    assert close.status == "matched" and not close.weak_match
+    assert poor_fit.status == "matched" and not poor_fit.weak_match  # no loss claims from a poor fit (spec §3)
 
 
 def _survey_point(ref: int, height_m: float, lonlat: tuple[float, float]) -> OsmFeature:

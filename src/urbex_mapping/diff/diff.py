@@ -34,7 +34,7 @@ from urbex_mapping.diff.export import crop_data_uri, to_geojson, viewer_html, wi
 log = logging.getLogger(__name__)
 
 STAGE_NAME = "diff"
-CODE_VERSION = "4"
+CODE_VERSION = "5"
 # Features this far around the footprint: a POI on the frame's edge with a ~500 m radius still sees its neighbours.
 AREA_PAD_DEG = 0.01
 # A POI this far past the frame still counts as inside it: a label printed across the frame line.
@@ -181,10 +181,10 @@ def diff_assets(
 
 
 def _crops(done: list[tuple[RawMapAsset, MapDiff]], processed_dir: Path, raw_dir: Path) -> dict[str, str]:
-    """A crop of the old sheet per missing place, keyed `source_ref|poi_id`."""
+    """A crop of the old sheet per missing place and weak match, keyed `source_ref|poi_id`."""
     crops: dict[str, str] = {}
     for asset, diff in done:
-        missing = {e.poi_id for e in diff.entries if e.status == "missing_in_modern" and e.poi_id}
+        missing = {e.poi_id for e in diff.entries if (e.status == "missing_in_modern" or e.weak_match) and e.poi_id}
         if not missing:
             continue
         annotation_path = processed_dir / "understanding" / f"{asset.content_hash}.json"
