@@ -49,6 +49,9 @@ class Settings(BaseSettings):
     # A pass that missed a place gets one more look at that spot: ~200 places a sheet were seen by one pass
     # only (spike 09). One call per tile and pass with such places, plus judging the newly accepted ones.
     understanding_recheck: bool = True
+    # Stage 4 also checks GSI's map symbols (temples, shrines, schools, ...): OSM misses much of the countryside
+    # (spike 11). ~550 vector tiles (~25 MB, ~10 min) a sheet the first time, cached under processed/diff/gsi_cache.
+    diff_gsi: bool = True
 
     # Stanford sheets: IIIF width fetched (half the ~14,600 px scan keeps names ~20–30 px, spike 04) and the
     # model that transcribes each sheet's printed date note (one call per sheet, cached).

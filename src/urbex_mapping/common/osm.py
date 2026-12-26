@@ -357,3 +357,17 @@ def grid_tiles(bbox: BBox) -> Iterator[BBox]:
 def touches(bounds: tuple[float, float, float, float], bbox: BBox) -> bool:
     west, south, east, north = bounds
     return west <= bbox.east and bbox.west <= east and south <= bbox.north and bbox.south <= north
+
+
+class CombinedGazetteer:
+    """Several modern sources as one: every source's features (e.g. OSM's, then GSI's)."""
+
+    def __init__(self, *gazetteers: Gazetteer) -> None:
+        self._gazetteers = gazetteers
+
+    @property
+    def source_version(self) -> str:
+        return "+".join(g.source_version for g in self._gazetteers)
+
+    def features(self, bbox: BBox) -> list[OsmFeature]:
+        return [f for g in self._gazetteers for f in g.features(bbox)]

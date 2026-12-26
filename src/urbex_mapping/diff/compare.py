@@ -10,13 +10,14 @@ In order, a POI is:
 - matched by kind: a feature of a corresponding kind within its radius (weak evidence in a dense city);
 - missing_in_modern: none, with a priority by kind of place — lost buildings and sites (1) before transport (2)
   before terrain (3), most of whose "losses" are OSM gaps (spike 08: 31 peaks mapped vs ~90 on the sheet).
-  Flagged `likely_osm_gap` where OSM is sparse around it (fewer than SPARSE_MAPPED features of a mapped kind within
-  1 km): on rural sheets most "missing" shrines and temples are unmapped, not lost. Measured on the 10 Kyoto-area
-  sheets: around missing places, a median of 95–147 such features in town, 13–25 on rural sheets.
+  Flagged `likely_osm_gap` where OSM (not GSI) is sparse around it (fewer than SPARSE_MAPPED features of a mapped
+  kind within 1 km): on rural sheets most "missing" shrines and temples are unmapped, not lost. Measured on the
+  10 Kyoto-area sheets: around missing places, a median of 95–147 such features in town, 13–25 on rural sheets.
 
-A missing claim is made only from an `ok` fit (spec §3); otherwise it becomes unclear, saying why. Modern features
+A missing claim is made only from an `ok` fit (spec §3); otherwise it becomes unclear, saying why. OSM features
 of a corresponding kind inside the map's footprint that no POI matched are new_in_modern (spec §4: only mapped
-categories, so shops and bus stops never count).
+categories, so shops and bus stops never count). A second source's features (GSI's symbols, `common.gsi`) match
+like OSM's but are never new_in_modern (they would repeat OSM's) and don't count towards `likely_osm_gap`.
 
 Distances are from the POI to a feature's extent (0 inside it): a temple's grounds count as the temple.
 """
@@ -53,6 +54,7 @@ PRIORITY_OF_GROUP: dict[IconGroup, Priority] = {
     "other": 3,
 }
 MAPPED_KINDS: frozenset[OsmKind] = frozenset().union(*KINDS_OF_ICON_CLASS.values())
+OSM_REF = "osm:"
 DENSITY_RADIUS_M = 1000.0
 SPARSE_MAPPED = 30
 
@@ -65,6 +67,7 @@ class ModernLayer:
     projection: LocalProjection
     box_m: npt.NDArray[np.float64]  # (n, 4): min x, min y, max x, max y in metres
     mapped: npt.NDArray[np.bool_]  # (n,): of a kind some icon class corresponds to
+    osm: npt.NDArray[np.bool_]  # (n,): from OSM (not a second source such as GSI)
 
     @classmethod
     def build(cls, features: list[OsmFeature], projection: LocalProjection) -> ModernLayer:
@@ -76,7 +79,8 @@ class ModernLayer:
             dtype=float,
         ).reshape(-1, 4)
         mapped = np.array([bool(MAPPED_KINDS & set(f.kinds)) for f in features], dtype=bool)
-        return cls(features, projection, box, mapped)
+        osm = np.array([f.ref.startswith(OSM_REF) for f in features], dtype=bool)
+        return cls(features, projection, box, mapped, osm)
 
     def distances_m(self, lonlat: LonLat) -> npt.NDArray[np.float64]:
         x, y = self.projection.to_m(*lonlat)
@@ -142,7 +146,7 @@ def compare_map(
             entries.append(_entry(base, "unclear", reason=reason))
         else:
             priority = PRIORITY_OF_GROUP[ICON_GROUPS[poi.icon_class]]
-            nearby = int(np.count_nonzero(layer.mapped & (distances <= DENSITY_RADIUS_M)))
+            nearby = int(np.count_nonzero(layer.mapped & layer.osm & (distances <= DENSITY_RADIUS_M)))
             entries.append(
                 _entry(
                     base | {"mapped_within_1km": nearby, "likely_osm_gap": nearby < SPARSE_MAPPED},
@@ -177,7 +181,7 @@ def _new_in_modern(layer: ModernLayer, footprint: list[LonLat], used: set[str]) 
     ring = np.array([layer.projection.to_m(*p) for p in footprint])
     entries = []
     for feature in layer.features:
-        if feature.ref in used or not MAPPED_KINDS & set(feature.kinds):
+        if feature.ref in used or not feature.ref.startswith(OSM_REF) or not MAPPED_KINDS & set(feature.kinds):
             continue
         if not inside_ring(ring, layer.projection.to_m(*feature.lonlat)):
             continue

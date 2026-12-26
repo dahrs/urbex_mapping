@@ -79,7 +79,7 @@ src/urbex_mapping/
   understanding/       stage 2 (planned): extraction loop, prompts/, response cache, review queue
   georeference/        stage 3: anchors.py (names → candidate control points), fit.py (RANSAC + affine,
                        leave-one-out), frame.py (printed-frame check), georeference.py (runner, gates)
-  diff/                stage 4: compare.py (POI vs OSM, statuses), diff.py (runner), export.py (GeoJSON),
+  diff/                stage 4: compare.py (POI vs OSM + GSI, statuses), diff.py (runner), export.py (GeoJSON),
                        viewer.html (review page template)
   orchestrator/        (planned, Phase 6): run-all + skip logic (spec §5)
 data/                  raw/ and processed/ are gitignored symlinks to the external drive
@@ -508,8 +508,11 @@ must flag it as missing (no modern counterpart) while ignoring the real modern s
   *v1 built (2026-12-17): names → OSM → RANSAC + affine, LOO, gates, warped POIs (§4 Stage 3). Not
   yet: raster warp (not needed for the diff), manual control points, symbol-only anchors.*
 - **Phase 5 — Diff**: category mapping, OSM-based comparison, GeoJSON output, minimal viewer.
-  *v1 built (2026-12-22): `urbex diff run` (§4 Stage 4). Not yet: terrain-change diffing, a second modern
-  source where OSM is thin.*
+  *v1 built (2026-12-22): `urbex diff run` (§4 Stage 4). Second source added 2026-12-25: GSI's map symbols
+  and temple/shrine names (`common/gsi.py`, spike 11): 196 places matched by GSI, missing 656 → 553 over the 10
+  sheets (京都近傍 14: 163 → 124, its missing temples/shrines 56 → 17); the five headline finds stay missing.
+  Caveat: 179 of the 196 are kind-only temple/shrine matches, which in a dense city can be chance (priority 1
+  confirmed: 154 → 79). Not yet: terrain-change diffing, GSI mountain names (86 of 京都近傍 14's 124 left).*
 - **Phase 6 — Orchestrator**: `run-all`, Spec §5 skip logic, end-to-end acceptance test on the
   spike §7.4 map as a fixture.
 - **Phase 7 — Hardening**: cost/caching pass, docs pass, a second and third site adapter to prove
@@ -540,9 +543,8 @@ must flag it as missing (no modern counterpart) while ignoring the real modern s
   spec §3 currently says no.
 - OSM gaps in rural areas: "missing" temples and shrines km from any mapped one are mostly unmapped, not
   lost. ~~Density flag~~ done 2026-12-23 (`likely_osm_gap`: < 30 mapped features within 1 km; 274 of 656
-  missing flagged, 105 of 163 on rural 京都近傍 14). Still open: a second modern source to actually check
-  them — GSI's vector tiles (national survey map, same symbol set as the old sheets) first; Google Places
-  only if its terms allow this use (it forbids building a dataset from it or showing it on a non-Google map).
+  missing flagged, 105 of 163 on rural 京都近傍 14). ~~Second source~~ done 2026-12-25: GSI's vector tiles (Phase 5).
+  Google Places was ruled out: its terms forbid building a dataset from it or showing it on a non-Google map.
 
 - ~~Pilot region/era~~ — decided 2026-12-06: Japan, pre-1937 army survey maps; see §6.1 results.
   Kyoto first, then every region the sources cover.

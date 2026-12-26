@@ -6,9 +6,19 @@ from urllib.parse import parse_qs, urlsplit
 
 import pytest
 
+from tests.fakes import FakeGazetteer, osm_feature
 from urbex_mapping.common.geo import BBox
 from urbex_mapping.common.http import HttpResponse
-from urbex_mapping.common.osm import QUERIES, ElementType, OsmGazetteer, grid_tiles, kinds_of, parse_elements, selected
+from urbex_mapping.common.osm import (
+    QUERIES,
+    CombinedGazetteer,
+    ElementType,
+    OsmGazetteer,
+    grid_tiles,
+    kinds_of,
+    parse_elements,
+    selected,
+)
 
 BOX = BBox(135.7, 34.9, 135.8, 35.0)  # exactly one grid tile
 
@@ -192,3 +202,12 @@ def test_selected_takes_what_an_overpass_clause_selects(element_type: ElementTyp
 )
 def test_selected_leaves_out_what_no_clause_selects(element_type: ElementType, tags: dict[str, str]) -> None:
     assert not selected(element_type, tags)
+
+
+def test_combined_gazetteer_gives_every_sources_features_and_names_them_all() -> None:
+    osm = FakeGazetteer([osm_feature(1, "東福寺", (135.77, 34.98))])
+    other = FakeGazetteer([osm_feature(2, "某寺", (135.78, 34.98))])
+    combined = CombinedGazetteer(osm, other)
+
+    assert [f.ref for f in combined.features(BBox(135.7, 34.9, 135.8, 35.0))] == ["osm:node/1", "osm:node/2"]
+    assert combined.source_version == "fake+fake"

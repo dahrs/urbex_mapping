@@ -137,6 +137,9 @@ change just because an implementation detail does.
   outside that radius is not a match.
 - A `missing_in_modern` POI where the modern layer is sparse around it is flagged `likely_osm_gap`
   (amended 2026-12-23): in rural areas an absence from OSM is weak evidence of a loss.
+- The modern layer may combine sources (amended 2026-12-25): OSM, plus GSI's current-map symbols and
+  temple/shrine names (国土地理院 vector tiles, attribution required). A POI matched by any source is not
+  missing; `new_in_modern` comes from OSM only, so a feature both sources map is not reported twice.
 - A `missing_in_modern` POI must be visually distinguishable at higher priority than a terrain
   change — terrain-change signals are secondary and must not compete visually with missing POIs.
 - Output must be valid GeoJSON, directly loadable in QGIS or a plain web map, with no

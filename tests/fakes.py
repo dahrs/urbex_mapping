@@ -290,3 +290,43 @@ def store_annotated(data_dir: Path) -> str:
     out.mkdir(parents=True)
     (out / f"{asset.content_hash}.json").write_text(annotation.model_dump_json(), "utf-8")
     return asset.content_hash
+
+
+def _pb_varint(n: int) -> bytes:
+    out = bytearray()
+    while True:
+        b = n & 0x7F
+        n >>= 7
+        out.append(b | (0x80 if n else 0))
+        if not n:
+            return bytes(out)
+
+
+def _pb_field(number: int, payload: bytes | int) -> bytes:
+    if isinstance(payload, int):
+        return _pb_varint(number << 3) + _pb_varint(payload)
+    return _pb_varint(number << 3 | 2) + _pb_varint(len(payload)) + payload
+
+
+def mvt_tile(layers: dict[str, list[tuple[tuple[int, int], dict[str, str | int]]]], extent: int = 4096) -> bytes:
+    """A Mapbox Vector Tile: per layer, point features at tile pixel (x, y) with string or uint tags."""
+    tile = b""
+    for name, features in layers.items():
+        keys: list[str] = []
+        values: list[str | int] = []
+        body = _pb_field(15, 2) + _pb_field(1, name.encode())
+        for (x, y), tags in features:
+            packed = b""
+            for key, value in tags.items():
+                keys += [key] if key not in keys else []
+                values += [value] if value not in values else []
+                packed += _pb_varint(keys.index(key)) + _pb_varint(values.index(value))
+            geometry = b"".join(_pb_varint(v) for v in (9, (x << 1) ^ (x >> 31), (y << 1) ^ (y >> 31)))
+            body += _pb_field(2, _pb_field(2, packed) + _pb_field(3, 1) + _pb_field(4, geometry))
+        body += b"".join(_pb_field(3, k.encode()) for k in keys)
+        body += b"".join(
+            _pb_field(4, _pb_field(1, v.encode()) if isinstance(v, str) else _pb_field(5, v)) for v in values
+        )
+        body += _pb_field(5, extent)
+        tile += _pb_field(3, body)
+    return tile

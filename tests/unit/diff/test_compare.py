@@ -154,6 +154,22 @@ def test_compare_map_unmatched_features_of_mapped_kinds_inside_the_footprint_are
     assert "osm:node/1" not in entries and "osm:node/3" not in entries
 
 
+def test_compare_map_a_gsi_symbol_matches_by_kind_but_is_never_new_nor_counted_as_osm() -> None:
+    footprint = [_at(-1000, -1000), _at(1000, -1000), _at(1000, 1000), _at(-1000, 1000), _at(-1000, -1000)]
+    symbol = osm_feature(1, None, _at(120)).model_copy(update={"ref": "gsi:symbol/16/1/1/0"})
+    unused = osm_feature(2, None, _at(600, 600)).model_copy(update={"ref": "gsi:symbol/16/1/1/1"})
+    pois = [georef_poi(1, "某寺", (0, 0)).model_copy(update={"symbol": "卍"}), georef_poi(2, "遠寺", (0, 0))]
+    far = osm_feature(3, None, _at(5000, 5000))  # keeps the layer non-empty around POI 2's check
+
+    entries = _compare(pois[:1], [symbol, unused], footprint=footprint)
+    alone = _compare(pois[1:], [unused, far])["s-2"]
+
+    assert (entries["s-1"].status, entries["s-1"].match_kind) == ("matched", "kind")
+    assert entries["s-1"].match is not None and entries["s-1"].match.ref == "gsi:symbol/16/1/1/0"
+    assert "gsi:symbol/16/1/1/1" not in entries  # not new_in_modern: that is OSM's to say
+    assert alone.status == "missing_in_modern" and alone.mapped_within_1km == 0  # GSI's symbol 850 m off: not OSM
+
+
 def test_modern_layer_distance_is_zero_inside_a_feature_and_to_its_edge_outside() -> None:
     (w, s), (e, n) = _at(-100, -100), _at(100, 100)
     grounds = OsmFeature(ref="osm:way/1", name=None, kinds=("temple",), lonlat=ORIGIN, bounds=(w, s, e, n))

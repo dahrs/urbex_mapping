@@ -17,6 +17,7 @@ def test_diff_run_compares_each_placed_map_and_writes_the_review_page(
     content_hash = store_annotated(data_dir)
     for stage in (georef, diff):
         monkeypatch.setattr(stage, "OsmExtractGazetteer", lambda path: FakeGazetteer(synthetic_sheet()[1]))
+    monkeypatch.setattr(diff, "GsiGazetteer", lambda fetcher, cache_dir: FakeGazetteer([]))
     assert CliRunner().invoke(app, ["georef", "run"]).exit_code == 0
 
     result = CliRunner().invoke(app, ["diff", "run"])

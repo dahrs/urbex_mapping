@@ -65,7 +65,7 @@ const state = { status: Object.fromEntries(Object.entries(STATUS).map(([k, v]) =
 
 const map = L.map("map", { preferCanvas: true });
 L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-  maxZoom: 19, attribution: "&copy; OpenStreetMap contributors",
+  maxZoom: 19, attribution: "&copy; OpenStreetMap contributors · symbols checked against 出典：国土地理院ベクトルタイル提供実験",
 }).addTo(map);
 
 const footprints = DATA.geojson.features.filter((f) => f.properties.kind === "footprint");
@@ -99,7 +99,8 @@ function popup(f) {
   box.append(el("div", [what, p.icon_class, p.edition_year].filter(Boolean).join(" · "), "meta"));
   if (p.description) box.append(el("div", p.description, "meta"));
   if (p.review_status === "needs_review") box.append(el("div", "detection unconfirmed: seen by one reading pass only", "meta"));
-  if (p.match_name || p.match_ref) box.append(el("div", `today: ${p.match_name || p.match_ref}${p.match_distance_m ? ` (${Math.round(p.match_distance_m)} m)` : ""}`, "meta"));
+  const today = p.match_name || (String(p.match_ref || "").startsWith("gsi:") ? `${p.icon_class} symbol on the GSI map` : p.match_ref);
+  if (today) box.append(el("div", `today: ${today}${p.match_distance_m ? ` (${Math.round(p.match_distance_m)} m)` : ""}`, "meta"));
   if (p.status === "missing_in_modern" && p.nearest_same_kind_m != null) box.append(el("div", `nearest ${p.icon_class} today: ${Math.round(p.nearest_same_kind_m)} m (radius ${Math.round(p.uncertainty_radius_m)} m)`, "meta"));
   if (p.likely_osm_gap) box.append(el("div", `probably just unmapped: only ${p.mapped_within_1km} mapped place(s) of any kind within 1 km in OpenStreetMap`, "meta"));
   if (p.reason) box.append(el("div", p.reason, "meta"));
@@ -108,7 +109,8 @@ function popup(f) {
   const links = el("div");
   const osm = el("a", "OpenStreetMap"); osm.href = `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lon}#map=17/${lat}/${lon}`; osm.target = "_blank";
   const gm = el("a", "Google Maps"); gm.href = `https://www.google.com/maps/search/?api=1&query=${lat},${lon}`; gm.target = "_blank";
-  links.append(osm, gm); box.append(links);
+  const gsi = el("a", "GSI map"); gsi.href = `https://maps.gsi.go.jp/#17/${lat}/${lon}/`; gsi.target = "_blank";
+  links.append(osm, gsi, gm); box.append(links);
   return box;
 }
 
