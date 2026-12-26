@@ -539,12 +539,24 @@ must flag it as missing (no modern counterpart) while ignoring the real modern s
 - **Fit Stanford sheets from their frame**: the found frame + catalogue corners give a georeference good to
   ~10–20 m (paper shrink aside), against ~55–160 m median for the names fit. The names would become the
   check instead of the fit. Changes spec §3 (a new control-point source); not done without a decision.
-- Whether the frame check may *lift* a `low_confidence` sheet whose frame error is small (奈良近傍 6, 京都近傍 4):
-  spec §3 currently says no.
+- Whether the frame check may *lift* a `low_confidence` sheet whose frame error is small (京都近傍 4: 4 anchors,
+  159 m median frame error; 奈良近傍 6 became `ok` on its own after the 2026-12-22 recheck): spec §3 says no.
+  Mostly moot if sheets are fitted from their frame (above).
 - OSM gaps in rural areas: "missing" temples and shrines km from any mapped one are mostly unmapped, not
   lost. ~~Density flag~~ done 2026-12-23 (`likely_osm_gap`: < 30 mapped features within 1 km; 274 of 656
   missing flagged, 105 of 163 on rural 京都近傍 14). ~~Second source~~ done 2026-12-25: GSI's vector tiles (Phase 5).
   Google Places was ruled out: its terms forbid building a dataset from it or showing it on a non-Google map.
+  **Rural results matter a lot to the owner** (2026-12-23): weigh rural recall when choosing between options.
+
+Next steps found 2026-12-26 (stage 4, not yet decided or done):
+- **Kind-only matches in dense areas may hide real losses.** With GSI, confirmed priority-1 missing fell
+  154 → 79; 179 of GSI's 196 matches are temple/shrine *kind* matches (no name). Rurally a GSI temple within
+  300 m is ~16 % by chance (spike 11), but in Kyoto/Osaka far more. Unmeasured: sample the dropped places by eye,
+  then e.g. shrink the kind-match radius where same-kind symbols are dense.
+- **GSI mountain names** (`label`/annotation layers) for terrain: 86 of 京都近傍 14's 124 remaining missing are
+  mountains, most likely OSM peak gaps.
+- The review page (`data/processed/diff/index.html`, ~14 MB) has never been opened in a browser: check it.
+- Housekeeping: `data/raw/manifest.jsonl.bak-20261222` (pre-`catalogue_extent` backfill) can go once trusted.
 
 - ~~Pilot region/era~~ — decided 2026-12-06: Japan, pre-1937 army survey maps; see §6.1 results.
   Kyoto first, then every region the sources cover.
