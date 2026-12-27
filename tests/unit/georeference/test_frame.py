@@ -103,6 +103,30 @@ def test_check_frame_measures_how_far_off_the_fit_is(tmp_path: Path) -> None:
     assert shifted.corners_px[0] == pytest.approx(CORNERS["tl"], abs=2.5)
 
 
+def test_check_frame_finds_an_edge_whose_frame_line_prints_too_light_for_the_others_level(tmp_path: Path) -> None:
+    image = _sheet(road_x=None)
+    tl, bl = CORNERS["tl"], CORNERS["bl"]
+    ImageDraw.Draw(image).line([tl, bl], fill=175, width=4)  # the left frame line: ink only below grey 180
+    path = tmp_path / "sheet.png"
+    image.save(path)
+
+    found = check_frame(path, EXTENT, _affine())
+
+    assert found is not None
+    assert found.corners_px[2] == pytest.approx(CORNERS["bl"], abs=3.5)
+
+
+def test_find_corners_takes_the_printed_border_not_a_wider_scan_margin_past_it() -> None:
+    image = _sheet(road_x=None)
+    ImageDraw.Draw(image).rectangle((0, 20, 1600, 110), fill=30)  # the scanner's margin above the paper, 90 px
+    dark = np.asarray(image) < 128
+
+    found = find_corners(dark, dict(CORNERS), M_PER_PX)
+
+    assert found is not None
+    assert found["tl"] == pytest.approx(CORNERS["tl"], abs=3.5)
+
+
 def test_check_frame_none_without_a_frame_in_the_image(tmp_path: Path) -> None:
     path = tmp_path / "blank.png"
     Image.new("L", (1600, 1300), 215).save(path)

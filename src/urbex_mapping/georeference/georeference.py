@@ -49,7 +49,7 @@ from urbex_mapping.georeference.frame_fit import FrameFit, fit_frame
 log = logging.getLogger(__name__)
 
 STAGE_NAME = "georeference"
-CODE_VERSION = "3"
+CODE_VERSION = "4"
 MIN_ANCHORS = 6  # ROADMAP: leave-one-out is meaningless below ~6 points
 MAX_HOLDOUT_P90_M = 300.0  # spike 07: 110 m median, ~220 m p90 on a good sheet
 # Away from the anchors the affine extrapolates: +5 cm per metre to the nearest anchor (provisional).

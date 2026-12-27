@@ -507,7 +507,7 @@ must flag it as missing (no modern counterpart) while ignoring the real modern s
   leave-one-out QA.
   *v1 built (2026-12-17): names → OSM → RANSAC + affine, LOO, gates, warped POIs (§4 Stage 3). Frame fit
   added 2026-12-26 (§10). Not yet: raster warp (not needed for the diff), manual control points, symbol-only
-  anchors, finding the frame on the 2 sheets where it isn't found.*
+  anchors.*
 - **Phase 5 — Diff**: category mapping, OSM-based comparison, GeoJSON output, minimal viewer.
   *v1 built (2026-12-22): `urbex diff run` (§4 Stage 4). Second source added 2026-12-25: GSI's map symbols
   and temple/shrine names (`common/gsi.py`, spike 11): 196 places matched by GSI, missing 656 → 553 over the 10
@@ -541,8 +541,13 @@ must flag it as missing (no modern counterpart) while ignoring the real modern s
 - ~~Per-sheet prior from Stanford's index bounds~~ and ~~stage 2 one-pass misses~~ — done 2026-12-22
   (`catalogue_extent`, frame check; recheck).
 - ~~Fit Stanford sheets from their frame~~ — done 2026-12-26 (spec §3 amended, `georeference/frame_fit.py`).
-  7 of the 10 sheets now fitted from their frame; 京都近傍 4 `low_confidence` → `ok` (4 names, LOO p90 144 m);
-  the frame wasn't found on 2 (sk812bn3642, bk486bx9923), which keep the names fit. Measured:
+  All 10 Stanford sheets now fitted from their frame; 京都近傍 4 and 京都近傍 3 `low_confidence` → `ok` (4 names
+  each, LOO p90 144 / 98 m). The frame was first missed on 2 sheets, fixed 2026-12-26 in `frame.py`: frame
+  lines printed light (only ink below grey 170–180) and the scanner's grey margin taken for the border at those
+  levels. Now a grey level per edge when one level for the whole frame fails, a border at most 40 m wide, and
+  bands wider than that ignored when straightening the scan's lean; the 8 sheets found before give identical
+  corners. 京都近傍 3: 0 → 64 missing (18 priority 1), 15 height matches confirming the fit; 大阪近傍 1: radius
+  median 344 → 216 m, 44 → 63 missing. All sheets: missing 451 → 534, priority 1 157 → 189. Measured:
   - The corners fit an affine to 2–9 m, but features lie a consistent ~40 m south of the frame alone on all 8
     sheets with a frame, symbols as much as labels: a datum or stage 2 position bias, cause unresolved. So the
     names set the position (median offset), the frame the rest.
