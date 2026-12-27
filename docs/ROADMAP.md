@@ -505,8 +505,9 @@ must flag it as missing (no modern counterpart) while ignoring the real modern s
   multi-pass confidence, reply cache. Not yet done: zoom-in refinement (§7.3), review queue.*
 - **Phase 4 — Georeference**: GDAL-based warp, control-point model (geocoded + manual import),
   leave-one-out QA.
-  *v1 built (2026-12-17): names → OSM → RANSAC + affine, LOO, gates, warped POIs (§4 Stage 3). Not
-  yet: raster warp (not needed for the diff), manual control points, symbol-only anchors.*
+  *v1 built (2026-12-17): names → OSM → RANSAC + affine, LOO, gates, warped POIs (§4 Stage 3). Frame fit
+  added 2026-12-26 (§10). Not yet: raster warp (not needed for the diff), manual control points, symbol-only
+  anchors, finding the frame on the 2 sheets where it isn't found.*
 - **Phase 5 — Diff**: category mapping, OSM-based comparison, GeoJSON output, minimal viewer.
   *v1 built (2026-12-22): `urbex diff run` (§4 Stage 4). Second source added 2026-12-25: GSI's map symbols
   and temple/shrine names (`common/gsi.py`, spike 11): 196 places matched by GSI, missing 656 → 553 over the 10
@@ -539,12 +540,20 @@ must flag it as missing (no modern counterpart) while ignoring the real modern s
 
 - ~~Per-sheet prior from Stanford's index bounds~~ and ~~stage 2 one-pass misses~~ — done 2026-12-22
   (`catalogue_extent`, frame check; recheck).
-- **Fit Stanford sheets from their frame**: the found frame + catalogue corners give a georeference good to
-  ~10–20 m (paper shrink aside), against ~55–160 m median for the names fit. The names would become the
-  check instead of the fit. Changes spec §3 (a new control-point source); not done without a decision.
-- Whether the frame check may *lift* a `low_confidence` sheet whose frame error is small (京都近傍 4: 4 anchors,
-  159 m median frame error; 奈良近傍 6 became `ok` on its own after the 2026-12-22 recheck): spec §3 says no.
-  Mostly moot if sheets are fitted from their frame (above).
+- ~~Fit Stanford sheets from their frame~~ — done 2026-12-26 (spec §3 amended, `georeference/frame_fit.py`).
+  7 of the 10 sheets now fitted from their frame; 京都近傍 4 `low_confidence` → `ok` (4 names, LOO p90 144 m);
+  the frame wasn't found on 2 (sk812bn3642, bk486bx9923), which keep the names fit. Measured:
+  - The corners fit an affine to 2–9 m, but features lie a consistent ~40 m south of the frame alone on all 8
+    sheets with a frame, symbols as much as labels: a datum or stage 2 position bias, cause unresolved. So the
+    names set the position (median offset), the frame the rest.
+  - 179 POIs with a name or height match: median distance to their feature 85 → 65 m (triangulation points
+    78 → 58 m), closer under the frame fit 58 % of the time.
+  - The hoped-for smaller radius did not come: covering the same 89 % of those survivors takes as large a
+    radius as before (~270 m median). The tail is where stage 2 puts a place on the sheet (label offsets,
+    reading positions), not the fit. So chance kind matches are not reduced by this.
+  - Stage 4 on the 10 sheets: name matches 85 → 91, height 130 → 133, weak matches 133 → 112, missing 457 → 451
+    (京都近傍 4 newly 26; the already-`ok` sheets −32).
+- ~~Whether the frame check may lift a `low_confidence` sheet~~ — settled by the frame fit (above).
 - OSM gaps in rural areas: "missing" temples and shrines km from any mapped one are mostly unmapped, not
   lost. ~~Density flag~~ done 2026-12-23 (`likely_osm_gap`: < 30 mapped features within 1 km; 274 of 656
   missing flagged, 105 of 163 on rural 京都近傍 14). ~~Second source~~ done 2026-12-25: GSI's vector tiles (Phase 5).

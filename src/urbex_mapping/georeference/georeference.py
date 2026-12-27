@@ -8,9 +8,10 @@ Per map (ROADMAP stage 3 plan, steps 1–7):
 4. gates: too few anchors or a high LOO error → `low_confidence` (stage 4 claims nothing missing);
 5. every POI warped, with an uncertainty radius: the LOO 90th percentile, growing with the distance to
    the nearest anchor (provisional, research spot §6.4);
-6. with catalogue corners, the fit is measured against the printed frame (`frame.check_frame`): each
-   POI's radius is at least the error measured at its pixel, and a median error over the gate sends the
-   map to `low_confidence`. It never lifts a map the other gates flagged (spec §3).
+6. with catalogue corners, the printed frame is looked for where the fit puts them (`frame.check_frame`). Found,
+   the sheet is fitted from it instead (`frame_fit`): the frame fixes scale, rotation and shape, the names
+   only its position, and its own gates decide its quality (spec §3, amended 2026-12-26). Not found, the names
+   fit stands, its radius at least the error measured against the frame where it was measured.
 
 A source that already aligns its image (Konjaku tiles) is adopted as `source_provided` / `unverified`.
 """
@@ -40,14 +41,15 @@ from urbex_mapping.contracts.georeferenced_map import (
 )
 from urbex_mapping.contracts.map_annotation import MapAnnotation
 from urbex_mapping.contracts.raw_map_asset import RawMapAsset
-from urbex_mapping.georeference.anchors import find_candidates
-from urbex_mapping.georeference.fit import Fit, apply, leave_one_out, ransac
-from urbex_mapping.georeference.frame import check_frame, frame_error_m
+from urbex_mapping.georeference.anchors import Place, find_candidates
+from urbex_mapping.georeference.fit import Anchor, Fit, apply, leave_one_out, ransac
+from urbex_mapping.georeference.frame import check_frame, frame_error_m, measure_against_frame
+from urbex_mapping.georeference.frame_fit import FrameFit, fit_frame
 
 log = logging.getLogger(__name__)
 
 STAGE_NAME = "georeference"
-CODE_VERSION = "2"
+CODE_VERSION = "3"
 MIN_ANCHORS = 6  # ROADMAP: leave-one-out is meaningless below ~6 points
 MAX_HOLDOUT_P90_M = 300.0  # spike 07: 110 m median, ~220 m p90 on a good sheet
 # Away from the anchors the affine extrapolates: +5 cm per metre to the nearest anchor (provisional).
@@ -56,6 +58,14 @@ SOURCE_PROVIDED_RADIUS_M = 100.0  # Konjaku's alignment, unchecked: about one la
 # Catalogue frame + this: a name may match a feature whose centre lies just outside the sheet.
 SHEET_PRIOR_PAD_DEG = 0.01
 MAX_FRAME_ERROR_M = MAX_HOLDOUT_P90_M
+# A frame fit's position rests on a median of names, so fewer suffice than for the names' own 6-parameter affine.
+MIN_FRAME_ANCHORS = 4
+# The names' offset from the frame: 39–84 m on the 8 pilot sheets; much more means a wrong frame line or wrong names.
+MAX_FRAME_SHIFT_M = 150.0
+# A frame fit's radius: its names' LOO p90 × this. The names that set it were chosen within INLIER_M, so their
+# spread understates the error; ×1.6 puts 89 % of the POIs a name or height matched (179 on 8 sheets) within
+# their radius, as the names fit's radius did (leave one sheet out: factor 1.2–1.95).
+FRAME_RADIUS_FACTOR = 1.6
 
 
 @dataclass
@@ -129,6 +139,11 @@ class Georeferencer:
         frame: FrameCheck | None = None
         if asset.catalogue_extent is not None and image_path is not None:
             frame = check_frame(image_path, asset.catalogue_extent, matrix)
+            if frame is not None:
+                framed = fit_frame(frame.corners_px, asset.catalogue_extent, fit.anchors, places, projection)
+                if framed is not None:
+                    log.debug("%s: names fit %.0f m from the frame", asset.source_ref, frame.error_m_median)
+                    return self._from_frame(annotation, asset, base, places, framed, projection)
             if frame is not None and frame.error_m_median > MAX_FRAME_ERROR_M:
                 reasons.append(f"printed frame: median error {frame.error_m_median:.0f} m > {MAX_FRAME_ERROR_M:g} m")
         quality: Quality = "low_confidence" if reasons else "ok"
@@ -137,33 +152,66 @@ class Georeferencer:
             **base,
             transform_kind="affine",
             pixel_to_lonlat=matrix,
-            control_points=[
-                ControlPoint(
-                    old_pixel_xy=a.place.poi.pixel_xy,
-                    modern_lonlat=a.candidate.feature.lonlat,
-                    source="poi_name",
-                    from_poi_id=a.place.poi.poi_id,
-                    modern_ref=a.candidate.feature.ref,
-                    modern_name=a.candidate.feature.name,
-                    holdout_error_m=round(e, 1),
-                )
-                for a, e in zip(fit.anchors, errors, strict=True)
-            ],
-            rejected_candidates=[
-                RejectedCandidate(
-                    poi_id=p.poi.poi_id,
-                    label=p.poi.label_text or "",
-                    reason="outside_fit",
-                    candidates=len(p.candidates),
-                )
-                for p in places
-                if p.poi.poi_id not in anchor_ids
-            ],
+            control_points=_name_control_points(fit.anchors, errors),
+            rejected_candidates=_outside_fit(places, anchor_ids),
             holdout_error_m_p90=round(p90, 1),
             quality=quality,
             quality_reasons=reasons,
             frame_check=frame,
             pois_modern=_warp(annotation, fit, projection, p90, _frame_error(asset, frame, matrix)),
+        )
+
+    def _from_frame(
+        self,
+        annotation: MapAnnotation,
+        asset: RawMapAsset,
+        base: dict[str, object],
+        places: list[Place],
+        framed: FrameFit,
+        projection: LocalProjection,
+    ) -> GeoreferencedMap:
+        assert asset.catalogue_extent is not None
+        p90 = float(np.percentile(framed.anchor_errors_m, 90))
+        shift = math.hypot(*framed.shift_m)
+        reasons = []
+        if len(framed.anchors) < MIN_FRAME_ANCHORS:
+            reasons.append(f"{len(framed.anchors)} anchors < {MIN_FRAME_ANCHORS}")
+        if p90 > self._max_p90:
+            reasons.append(f"leave-one-out p90 {p90:.0f} m > {self._max_p90:g} m")
+        if shift > MAX_FRAME_SHIFT_M:
+            reasons.append(f"names {shift:.0f} m off the printed frame > {MAX_FRAME_SHIFT_M:g} m")
+        matrix = _to_lonlat_affine(Fit(framed.matrix, framed.anchors), projection)
+        corners = [
+            ControlPoint(
+                old_pixel_xy=px,
+                modern_lonlat=(round(ll[0], 7), round(ll[1], 7)),
+                source="frame_corner",
+                from_poi_id=None,
+                modern_ref=None,
+                modern_name=None,
+                holdout_error_m=round(e, 1),
+            )
+            for px, ll, e in zip(framed.corners_px, framed.corner_lonlat, framed.corner_errors_m, strict=True)
+        ]
+        anchor_ids = {a.place.poi.poi_id for a in framed.anchors}
+        return GeoreferencedMap(
+            **base,
+            transform_kind="frame",
+            pixel_to_lonlat=matrix,
+            control_points=corners + _name_control_points(framed.anchors, framed.anchor_errors_m),
+            rejected_candidates=_outside_fit(places, anchor_ids),
+            holdout_error_m_p90=round(p90, 1),
+            quality="low_confidence" if reasons else "ok",
+            quality_reasons=reasons,
+            frame_check=measure_against_frame(framed.corners_px, asset.catalogue_extent, matrix),
+            pois_modern=[
+                WarpedPOI(
+                    poi_id=poi.poi_id,
+                    lonlat=_rounded(projection.to_lonlat(*apply(framed.matrix, *poi.pixel_xy))),
+                    uncertainty_radius_m=round(FRAME_RADIUS_FACTOR * p90, 1),
+                )
+                for poi in annotation.pois
+            ],
         )
 
     def _source_provided(
@@ -195,6 +243,35 @@ class Georeferencer:
             quality_reasons=[f"alignment from the source ({asset.georeference.crs}), not checked"],
             pois_modern=pois,
         )
+
+
+def _name_control_points(anchors: tuple[Anchor, ...], errors: list[float]) -> list[ControlPoint]:
+    return [
+        ControlPoint(
+            old_pixel_xy=a.place.poi.pixel_xy,
+            modern_lonlat=a.candidate.feature.lonlat,
+            source="poi_name",
+            from_poi_id=a.place.poi.poi_id,
+            modern_ref=a.candidate.feature.ref,
+            modern_name=a.candidate.feature.name,
+            holdout_error_m=round(e, 1),
+        )
+        for a, e in zip(anchors, errors, strict=True)
+    ]
+
+
+def _outside_fit(places: list[Place], anchor_ids: set[str]) -> list[RejectedCandidate]:
+    return [
+        RejectedCandidate(
+            poi_id=p.poi.poi_id, label=p.poi.label_text or "", reason="outside_fit", candidates=len(p.candidates)
+        )
+        for p in places
+        if p.poi.poi_id not in anchor_ids
+    ]
+
+
+def _rounded(lonlat: tuple[float, float]) -> tuple[float, float]:
+    return round(lonlat[0], 7), round(lonlat[1], 7)
 
 
 def sheet_prior(asset: RawMapAsset) -> BBox | None:

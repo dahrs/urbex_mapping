@@ -7,7 +7,8 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
-TransformKind = Literal["affine", "source_provided", "none"]
+# affine: fitted to the names. frame: from the printed frame's corners, shifted onto the names (spec §3).
+TransformKind = Literal["affine", "frame", "source_provided", "none"]
 # ok: enough anchors, low leave-one-out error. low_confidence: a fit exists but fails a gate — stage 4 must
 # not claim anything missing from it. unverified: adopted from the source, never checked. failed: no fit.
 Quality = Literal["ok", "low_confidence", "unverified", "failed"]
@@ -18,12 +19,18 @@ class ControlPoint(BaseModel):
     model_config = ConfigDict(frozen=True, extra="forbid")
 
     old_pixel_xy: tuple[float, float] = Field(description="full-resolution asset pixels (spec §0)")
-    modern_lonlat: LonLat = Field(description="WGS84 (lon, lat) of the matched modern feature")
-    source: Literal["poi_name", "manual"]
+    modern_lonlat: LonLat = Field(
+        description="WGS84 (lon, lat) of the matched modern feature, or the catalogue's corner"
+    )
+    source: Literal["poi_name", "frame_corner", "manual"]
     from_poi_id: str | None = Field(description="the §2 POI it came from; stage 4 reports it as control_point")
     modern_ref: str | None = Field(description="e.g. osm:node/123")
     modern_name: str | None
-    holdout_error_m: float = Field(ge=0, description="distance from the fit without this point to the point (LOO)")
+    holdout_error_m: float = Field(
+        ge=0,
+        description="distance from the fit without this point to the point (LOO); a frame corner's: from the "
+        "affine through the other three corners",
+    )
 
 
 class RejectedCandidate(BaseModel):
@@ -68,7 +75,10 @@ class GeoreferencedMap(BaseModel):
     )
     control_points: list[ControlPoint]
     rejected_candidates: list[RejectedCandidate]
-    holdout_error_m_p90: float | None = Field(description="90th percentile of the control points' LOO errors")
+    holdout_error_m_p90: float | None = Field(
+        description="90th percentile of the name control points' LOO errors (a frame fit's corners fix its shape, "
+        "not its position, so they don't count)"
+    )
     quality: Quality
     quality_reasons: list[str]
     # None: no catalogue corners, no fit, or the frame not found where the fit puts it.

@@ -222,10 +222,47 @@ def _frame_found_at_the_sheet_corners(path: Path, extent: CatalogueExtent, matri
     return FrameCheck(corners_px=[(0, 0), (5000, 0), (0, 4000), (5000, 4000)], error_m_median=0, error_m_max=0)
 
 
+def _frame_fit(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, catalogue_east_m: float) -> GeoreferencedMap:
+    """The synthetic sheet with its frame found at the image corners, the catalogue's frame `catalogue_east_m` east."""
+    monkeypatch.setattr(georeference_module, "check_frame", _frame_found_at_the_sheet_corners)
+    pois, features = synthetic_sheet()
+    shift = catalogue_east_m / LocalProjection(135.8, 35.0).m_per_deg_lon
+    asset = _asset(tmp_path, catalogue_extent=_sheet_extent(shift))
+    return Georeferencer(FakeGazetteer(features)).georeference(
+        _annotation(asset, pois), "h", asset, PRIOR, image_path=tmp_path / "x.png"
+    )
+
+
+def test_georeference_fits_the_sheet_from_its_printed_frame_shifted_onto_the_names(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    result = _frame_fit(tmp_path, monkeypatch, catalogue_east_m=60)
+
+    corners = [cp for cp in result.control_points if cp.source == "frame_corner"]
+    names = [cp for cp in result.control_points if cp.source == "poi_name"]
+    warped = {w.poi_id: w for w in result.pois_modern}
+    assert (result.transform_kind, result.quality) == ("frame", "ok")
+    assert len(corners) == 4 and all(cp.holdout_error_m < 1 and cp.from_poi_id is None for cp in corners)
+    assert len(names) >= 8
+    assert _metres(warped["s-40"].lonlat, sheet_lonlat(900, 900)) < 50  # the names took the 60 m back
+    assert len({w.uncertainty_radius_m for w in result.pois_modern}) == 1  # no growth away from the anchors
+    assert result.frame_check is not None and result.frame_check.error_m_median < 90
+
+
+def test_georeference_gates_a_frame_fit_whose_names_lie_far_off_the_frame(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    result = _frame_fit(tmp_path, monkeypatch, catalogue_east_m=500)
+
+    assert (result.transform_kind, result.quality) == ("frame", "low_confidence")
+    assert len(result.quality_reasons) == 1 and result.quality_reasons[0].endswith("off the printed frame > 150 m")
+
+
 def test_georeference_radius_is_at_least_the_error_the_printed_frame_shows(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     monkeypatch.setattr(georeference_module, "check_frame", _frame_found_at_the_sheet_corners)
+    monkeypatch.setattr(georeference_module, "fit_frame", lambda *a, **k: None)  # the names fit stands
     pois, features = synthetic_sheet()
     shift = 500 / LocalProjection(135.8, 35.0).m_per_deg_lon  # the catalogue frame 500 m east of the drawn one
     asset = _asset(tmp_path, catalogue_extent=_sheet_extent(shift))
@@ -244,6 +281,7 @@ def test_georeference_gates_a_high_median_error_against_the_printed_frame(
         return FrameCheck(corners_px=[(0, 0), (5000, 0), (0, 4000), (5000, 4000)], error_m_median=400, error_m_max=600)
 
     monkeypatch.setattr(georeference_module, "check_frame", far_off)
+    monkeypatch.setattr(georeference_module, "fit_frame", lambda *a, **k: None)
     pois, features = synthetic_sheet()
     asset = _asset(tmp_path, catalogue_extent=_sheet_extent())
     result = Georeferencer(FakeGazetteer(features)).georeference(

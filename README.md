@@ -110,10 +110,14 @@ with an uncertainty radius, and a quality flag (`ok`, `low_confidence` below 6 a
 placed is skipped unless its annotation or the code/data changed; a different `--prior` alone does
 not count, so delete its result to refit it.
 
-With catalogue corners, the fit is also checked against the sheet's printed frame, found in the image
-near where the fit puts the corners: `frame_check` gives the median and worst error over the frame, a
-median above 300 m makes the sheet `low_confidence`, and no place's radius is smaller than the error
-measured where it is.
+With catalogue corners, the sheet's printed frame is looked for in the image near where the names fit puts
+the corners. Found, the sheet is fitted from it instead (`transform_kind: frame`): the four corners fix its
+scale, rotation and shape, the names only its position (features lie ~40 m south of the frame alone). Its
+names' leave-one-out error is the QA: `low_confidence` below 4 names, above 300 m p90, or with the names more
+than 150 m off the frame; every place gets the same radius (1.6 × that p90). On the Kyoto pilot this placed
+places closer to their known features (median 65 m against 85 m) and turned 京都近傍 4 from `low_confidence`
+to `ok`. Frame not found, the names fit stands: `frame_check` then gives its median and worst error against
+the frame where measured, above 300 m median is `low_confidence`, and no radius is below the error there.
 
 Today's OpenStreetMap comes from a Geofabrik extract read offline (`common/osm_extract.py`, pyosmium):
 the public Overpass servers were at capacity or down for days. One manual download per region, into

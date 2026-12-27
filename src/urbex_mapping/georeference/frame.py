@@ -77,7 +77,15 @@ def check_frame(image_path: Path, extent: CatalogueExtent, pixel_to_lonlat: Affi
             break
     else:
         return None
-    corners_px = [(round(found[k][0], 1), round(found[k][1], 1)) for k in CORNERS]
+    return measure_against_frame(
+        [(round(found[k][0], 1), round(found[k][1], 1)) for k in CORNERS], extent, pixel_to_lonlat
+    )
+
+
+def measure_against_frame(
+    corners_px: list[tuple[float, float]], extent: CatalogueExtent, pixel_to_lonlat: Affine
+) -> FrameCheck:
+    """A fit's error against frame corners already found (tl, tr, bl, br), over a GRID × GRID grid of the frame."""
     to_px = _homography(_UNIT_SQUARE, corners_px)
     errors = [
         frame_error_m(corners_px, extent, pixel_to_lonlat, *_project(to_px, u, v))

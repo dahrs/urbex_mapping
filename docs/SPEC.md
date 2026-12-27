@@ -110,10 +110,17 @@ change just because an implementation detail does.
 - A control point from a §2 name is only proposed by the name; it is accepted when it agrees
   geometrically with the others (RANSAC), and names that repeat in the search area never seed the
   fit (amended 2026-12-17, spike 07).
-- With a `catalogue_extent` (§1), anchors are searched for only in that frame (plus a margin), and the fit
-  is measured against the printed frame found in the image (`frame_check`): a median error over the
-  leave-one-out gate flags the map `low_confidence`, and no POI's radius is smaller than the error measured
-  at its pixel. The check never lifts a map the other gates flagged (amended 2026-12-22).
+- With a `catalogue_extent` (§1), anchors are searched for only in that frame (plus a margin), and the
+  printed frame is looked for in the image where the names fit puts its corners (amended 2026-12-22).
+- When the printed frame is found, the map is fitted from it (amended 2026-12-26): the four corners
+  (`source = frame_corner`) fix scale, rotation and shape; the §2 names only its position, by their median
+  offset. The names become the check: their leave-one-out error, as the error of the position the others
+  give, sets the radius and the gates (too few names, too high an error, or names too far off the frame →
+  `low_confidence`). Such a map is judged by these gates, not the names fit's, so a sheet the names alone
+  placed badly can be `ok`.
+- When it is not found, the names fit stands, measured against the frame where it was (`frame_check`): a
+  median error over the leave-one-out gate flags the map `low_confidence`, and no POI's radius is smaller
+  than the error measured at its pixel.
 - If the `RawMapAsset` carries a source `georeference` (§1), stage 3 may adopt it
   (`transform_kind = source_provided`) instead of fitting control points. With no control points
   there's no holdout error, so such a map is marked `unverified` unless it has been checked
