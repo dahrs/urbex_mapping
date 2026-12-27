@@ -4,7 +4,9 @@ The four frame corners found in the image (`frame.check_frame`) and the catalogu
 sheet's scale, rotation and shape: an affine through them is within 2–9 m of the corners on the 8 Kyoto-area
 sheets where the frame was found. Only its position is then taken from the names: features lie a consistent
 ~40 m south of where the frame alone puts them (all 8 sheets, symbols as much as labels, so not label offset;
-the catalogue corners' or stage 2's positions, unresolved). The shift is the median, over the accepted names,
+the catalogue corners' or stage 2's positions, unresolved). How far depends on the reference (spike 12):
+survey points 1 m, GSI temple/shrine symbols 14–20 m, names 44 m. With no shift at all stage 4 found fewer
+matches (missing 534 → 555), so the names' shift is kept. The shift is the median, over the accepted names,
 of feature minus frame position; a name is accepted when its nearest candidate lies within `INLIER_M` of the
 shifted frame, re-chosen twice like the names fit's refits.
 

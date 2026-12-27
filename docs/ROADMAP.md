@@ -502,7 +502,10 @@ must flag it as missing (no modern counterpart) while ignoring the real modern s
 - **Phase 3 — Understanding**: schema + prompt + coordinate mapping + response caching, approach
   chosen by spike §7.3; review queue.
   *v1 built (2026-12-07): claude CLI on subscription, grid-on-crop positions (spike §7.1),
-  multi-pass confidence, reply cache. Not yet done: zoom-in refinement (§7.3), review queue.*
+  multi-pass confidence, reply cache. Not yet done: zoom-in refinement (§7.3), review queue.
+  Not adopted (2026-12-27): zoom-in refinement (spike 12). A 3× crop asked for the symbol's centre takes the
+  median error of height POIs from ~45 m to ~27 m, but the p90 (150–260 m) and the radius (~270 m) stay put. It
+  isn't worth one extra call per POI. Stage 3's names shift is kept: with no shift, missing went 534 → 555.*
 - **Phase 4 — Georeference**: GDAL-based warp, control-point model (geocoded + manual import),
   leave-one-out QA.
   *v1 built (2026-12-17): names → OSM → RANSAC + affine, LOO, gates, warped POIs (§4 Stage 3). Frame fit

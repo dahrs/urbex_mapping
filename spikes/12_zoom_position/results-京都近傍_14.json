@@ -1,0 +1,1129 @@
+[
+ {
+  "poi_id": "f5f8326d3bb0-23",
+  "match": "height",
+  "icon_class": "mountain",
+  "symbol": "△",
+  "label": null,
+  "before_px": 20.6,
+  "after_px": 14.6,
+  "moved_px": 23.7,
+  "seen": "spot height dot left of the figure 241.4",
+  "stage2_xy": [
+   4077,
+   788
+  ],
+  "zoom_xy": [
+   4053.3,
+   788.3
+  ],
+  "feature_xy": [
+   4060.5,
+   775.6
+  ]
+ },
+ {
+  "poi_id": "f5f8326d3bb0-29",
+  "match": "height",
+  "icon_class": "mountain",
+  "symbol": "・",
+  "label": null,
+  "before_px": 26.5,
+  "after_px": 10.4,
+  "moved_px": 17.7,
+  "seen": "spot height dot left of the figure 180.0, inside the summit contour",
+  "stage2_xy": [
+   1789,
+   807
+  ],
+  "zoom_xy": [
+   1771.3,
+   808.7
+  ],
+  "feature_xy": [
+   1764.2,
+   816.3
+  ]
+ },
+ {
+  "poi_id": "f5f8326d3bb0-34",
+  "match": "height",
+  "icon_class": "mountain",
+  "symbol": "△",
+  "label": null,
+  "before_px": 9.3,
+  "after_px": 7.7,
+  "moved_px": 15.6,
+  "seen": "spot height dot on the ridge boundary line, just left of the figure 852.3",
+  "stage2_xy": [
+   6507,
+   868
+  ],
+  "zoom_xy": [
+   6491.7,
+   870.7
+  ],
+  "feature_xy": [
+   6497.9,
+   866.2
+  ]
+ },
+ {
+  "poi_id": "f5f8326d3bb0-45",
+  "match": "name",
+  "icon_class": "shrine",
+  "symbol": "⛩",
+  "label": "松尾神社",
+  "before_px": 70.2,
+  "after_px": 6.8,
+  "moved_px": 75.3,
+  "seen": "small dark blurred shrine mark just below the vertical label, at the end of the embanked road (best guess, torii shape not clearly legible)",
+  "stage2_xy": [
+   4163,
+   977
+  ],
+  "zoom_xy": [
+   4162.0,
+   1052.3
+  ],
+  "feature_xy": [
+   4166.4,
+   1047.2
+  ]
+ },
+ {
+  "poi_id": "f5f8326d3bb0-49",
+  "match": "height",
+  "icon_class": "mountain",
+  "symbol": "·",
+  "label": null,
+  "before_px": 25.8,
+  "after_px": 23.0,
+  "moved_px": 4.1,
+  "seen": "small square with central dot (benchmark symbol) immediately left of the figure 110.32",
+  "stage2_xy": [
+   2118,
+   1029
+  ],
+  "zoom_xy": [
+   2119.0,
+   1033.0
+  ],
+  "feature_xy": [
+   2140.0,
+   1042.5
+  ]
+ },
+ {
+  "poi_id": "f5f8326d3bb0-56",
+  "match": "height",
+  "icon_class": "mountain",
+  "symbol": "△",
+  "label": null,
+  "before_px": 19.9,
+  "after_px": 12.1,
+  "moved_px": 21.5,
+  "seen": "spot-height dot just left of the figure 493.4 on the ridge summit (no triangle drawn)",
+  "stage2_xy": [
+   4570,
+   1074
+  ],
+  "zoom_xy": [
+   4548.7,
+   1077.0
+  ],
+  "feature_xy": [
+   4552.1,
+   1065.4
+  ]
+ },
+ {
+  "poi_id": "f5f8326d3bb0-64",
+  "match": "height",
+  "icon_class": "mountain",
+  "symbol": "△",
+  "label": null,
+  "before_px": 14.6,
+  "after_px": 9.8,
+  "moved_px": 13.8,
+  "seen": "small blurred triangulation/spot-height mark immediately left of the figure 628.6, overlapped by the boundary line",
+  "stage2_xy": [
+   5083,
+   1166
+  ],
+  "zoom_xy": [
+   5069.3,
+   1168.0
+  ],
+  "feature_xy": [
+   5070.6,
+   1158.3
+  ]
+ },
+ {
+  "poi_id": "f5f8326d3bb0-71",
+  "match": "height",
+  "icon_class": "mountain",
+  "symbol": "△",
+  "label": "二郎嶽",
+  "before_px": 9.0,
+  "after_px": 19.1,
+  "moved_px": 24.3,
+  "seen": "triangulation point △ beside 613.7",
+  "stage2_xy": [
+   4768,
+   1237
+  ],
+  "zoom_xy": [
+   4761.3,
+   1260.3
+  ],
+  "feature_xy": [
+   4772.5,
+   1244.8
+  ]
+ },
+ {
+  "poi_id": "f5f8326d3bb0-73",
+  "match": "height",
+  "icon_class": "mountain",
+  "symbol": "△",
+  "label": null,
+  "before_px": 8.4,
+  "after_px": 6.2,
+  "moved_px": 11.7,
+  "seen": "spot height dot beside figure 153.6, inside small closed contour",
+  "stage2_xy": [
+   3170,
+   1258
+  ],
+  "zoom_xy": [
+   3158.3,
+   1257.3
+  ],
+  "feature_xy": [
+   3162.6,
+   1261.9
+  ]
+ },
+ {
+  "poi_id": "f5f8326d3bb0-77",
+  "match": "height",
+  "icon_class": "mountain",
+  "symbol": "・",
+  "label": null,
+  "before_px": 113.8,
+  "after_px": 130.8,
+  "moved_px": 23.6,
+  "seen": "small spot-height dot at the road junction just left of the figure 117.4",
+  "stage2_xy": [
+   3886,
+   1290
+  ],
+  "zoom_xy": [
+   3865.0,
+   1279.3
+  ],
+  "feature_xy": [
+   3992.3,
+   1249.3
+  ]
+ },
+ {
+  "poi_id": "f5f8326d3bb0-82",
+  "match": "height",
+  "icon_class": "mountain",
+  "symbol": "・",
+  "label": null,
+  "before_px": 118.2,
+  "after_px": 105.2,
+  "moved_px": 15.3,
+  "seen": "small spot-height dot on the road bend, just left of the figure 114,6 (partly merged with the dashed line)",
+  "stage2_xy": [
+   3581,
+   1377
+  ],
+  "zoom_xy": [
+   3595.3,
+   1371.7
+  ],
+  "feature_xy": [
+   3697.6,
+   1396.0
+  ]
+ },
+ {
+  "poi_id": "f5f8326d3bb0-99",
+  "match": "height",
+  "icon_class": "mountain",
+  "symbol": "△",
+  "label": null,
+  "before_px": 1.7,
+  "after_px": 3.6,
+  "moved_px": 4.3,
+  "seen": "triangulation point triangle left of the figure 378.3",
+  "stage2_xy": [
+   1418,
+   1586
+  ],
+  "zoom_xy": [
+   1414.0,
+   1584.3
+  ],
+  "feature_xy": [
+   1416.5,
+   1586.9
+  ]
+ },
+ {
+  "poi_id": "f5f8326d3bb0-121",
+  "match": "height",
+  "icon_class": "mountain",
+  "symbol": "・",
+  "label": null,
+  "before_px": 27.3,
+  "after_px": 8.2,
+  "moved_px": 19.3,
+  "seen": "spot height dot just left of the figure 411.2",
+  "stage2_xy": [
+   1369,
+   1866
+  ],
+  "zoom_xy": [
+   1349.7,
+   1866.3
+  ],
+  "feature_xy": [
+   1341.8,
+   1863.9
+  ]
+ },
+ {
+  "poi_id": "f5f8326d3bb0-124",
+  "match": "height",
+  "icon_class": "mountain",
+  "symbol": "·643.9",
+  "label": null,
+  "before_px": 18.3,
+  "after_px": 6.4,
+  "moved_px": 22.7,
+  "seen": "small spot-height dot just left of the figure 643.9, at the ridge path junction",
+  "stage2_xy": [
+   5714,
+   1934
+  ],
+  "zoom_xy": [
+   5691.3,
+   1932.3
+  ],
+  "feature_xy": [
+   5696.5,
+   1928.5
+  ]
+ },
+ {
+  "poi_id": "f5f8326d3bb0-126",
+  "match": "name",
+  "icon_class": "mountain",
+  "symbol": "・",
+  "label": "城山",
+  "before_px": 30.3,
+  "after_px": 5.9,
+  "moved_px": 26.3,
+  "seen": "spot-height dot just left of the figure 330.0, on the hilltop below the name 城山",
+  "stage2_xy": [
+   2192,
+   1953
+  ],
+  "zoom_xy": [
+   2166.0,
+   1957.0
+  ],
+  "feature_xy": [
+   2161.7,
+   1953.0
+  ]
+ },
+ {
+  "poi_id": "f5f8326d3bb0-128",
+  "match": "height",
+  "icon_class": "mountain",
+  "symbol": "・",
+  "label": null,
+  "before_px": 17.0,
+  "after_px": 2.1,
+  "moved_px": 14.9,
+  "seen": "spot height dot just left of the figure 338.0",
+  "stage2_xy": [
+   1868,
+   1971
+  ],
+  "zoom_xy": [
+   1853.3,
+   1968.7
+  ],
+  "feature_xy": [
+   1851.2,
+   1968.5
+  ]
+ },
+ {
+  "poi_id": "f5f8326d3bb0-129",
+  "match": "height",
+  "icon_class": "mountain",
+  "symbol": "△",
+  "label": null,
+  "before_px": 33.1,
+  "after_px": 8.1,
+  "moved_px": 25.9,
+  "seen": "triangulation point triangle (△) left of the figure 197.3",
+  "stage2_xy": [
+   2994,
+   2014
+  ],
+  "zoom_xy": [
+   2968.3,
+   2017.7
+  ],
+  "feature_xy": [
+   2960.9,
+   2014.3
+  ]
+ },
+ {
+  "poi_id": "f5f8326d3bb0-152",
+  "match": "name",
+  "icon_class": "temple",
+  "symbol": "卍",
+  "label": "長林寺",
+  "before_px": 25.7,
+  "after_px": 8.1,
+  "moved_px": 31.0,
+  "seen": "small temple mark (卍, blurred) inside the walled compound just right of the name 長林寺",
+  "stage2_xy": [
+   3786,
+   2300
+  ],
+  "zoom_xy": [
+   3817.0,
+   2299.0
+  ],
+  "feature_xy": [
+   3810.9,
+   2293.7
+  ]
+ },
+ {
+  "poi_id": "f5f8326d3bb0-160",
+  "match": "height",
+  "icon_class": "mountain",
+  "symbol": null,
+  "label": null,
+  "before_px": 31.5,
+  "after_px": 9.9,
+  "moved_px": 21.8,
+  "seen": "spot height dot just left of the figure 533,2, inside the closed summit contour",
+  "stage2_xy": [
+   5356,
+   2412
+  ],
+  "zoom_xy": [
+   5334.3,
+   2409.7
+  ],
+  "feature_xy": [
+   5325.0,
+   2406.6
+  ]
+ },
+ {
+  "poi_id": "f5f8326d3bb0-168",
+  "match": "height",
+  "icon_class": "mountain",
+  "symbol": "△",
+  "label": null,
+  "before_px": 17.6,
+  "after_px": 9.4,
+  "moved_px": 14.3,
+  "seen": "spot height dot just left of the figure 575.9, inside the summit contour at the end of the dashed path",
+  "stage2_xy": [
+   5710,
+   2516
+  ],
+  "zoom_xy": [
+   5695.7,
+   2516.7
+  ],
+  "feature_xy": [
+   5694.6,
+   2507.4
+  ]
+ },
+ {
+  "poi_id": "f5f8326d3bb0-170",
+  "match": "height",
+  "icon_class": "mountain",
+  "symbol": "·400.7",
+  "label": null,
+  "before_px": 9.9,
+  "after_px": 25.5,
+  "moved_px": 17.9,
+  "seen": "spot height dot left of the figure 400.7, at the saddle where the paths meet",
+  "stage2_xy": [
+   6248,
+   2520
+  ],
+  "zoom_xy": [
+   6230.3,
+   2523.0
+  ],
+  "feature_xy": [
+   6253.1,
+   2511.5
+  ]
+ },
+ {
+  "poi_id": "f5f8326d3bb0-177",
+  "match": "name",
+  "icon_class": "river",
+  "symbol": null,
+  "label": "古川",
+  "before_px": 178.8,
+  "after_px": 180.6,
+  "moved_px": 3.6,
+  "seen": "centre of the vertical river name 古川 (古 at about 375,218; 川 at about 402,530), no symbol drawn",
+  "stage2_xy": [
+   4026,
+   2590
+  ],
+  "zoom_xy": [
+   4027.3,
+   2586.7
+  ],
+  "feature_xy": [
+   3849.0,
+   2615.1
+  ]
+ },
+ {
+  "poi_id": "f5f8326d3bb0-186",
+  "match": "name",
+  "icon_class": "tomb",
+  "symbol": "⛩",
+  "label": "清和天皇陵",
+  "before_px": 63.4,
+  "after_px": 13.7,
+  "moved_px": 65.0,
+  "seen": "torii-like mausoleum symbol directly below the vertical label 清和天皇陵",
+  "stage2_xy": [
+   6400,
+   2697
+  ],
+  "zoom_xy": [
+   6401.0,
+   2762.0
+  ],
+  "feature_xy": [
+   6387.6,
+   2759.2
+  ]
+ },
+ {
+  "poi_id": "f5f8326d3bb0-197",
+  "match": "height",
+  "icon_class": "mountain",
+  "symbol": "△",
+  "label": null,
+  "before_px": 12.2,
+  "after_px": 17.7,
+  "moved_px": 28.5,
+  "seen": "small triangulation point symbol, partly obscured by the boundary line, inside the closed summit contour just left of the figure 486.5",
+  "stage2_xy": [
+   6253,
+   2832
+  ],
+  "zoom_xy": [
+   6224.7,
+   2835.3
+  ],
+  "feature_xy": [
+   6241.2,
+   2829.1
+  ]
+ },
+ {
+  "poi_id": "f5f8326d3bb0-200",
+  "match": "height",
+  "icon_class": "mountain",
+  "symbol": "・",
+  "label": null,
+  "before_px": 43.2,
+  "after_px": 36.5,
+  "moved_px": 30.7,
+  "seen": "spot height dot left of the figure 273,2",
+  "stage2_xy": [
+   2396,
+   2854
+  ],
+  "zoom_xy": [
+   2365.3,
+   2853.0
+  ],
+  "feature_xy": [
+   2373.0,
+   2817.3
+  ]
+ },
+ {
+  "poi_id": "f5f8326d3bb0-219",
+  "match": "height",
+  "icon_class": "mountain",
+  "symbol": "·",
+  "label": null,
+  "before_px": 15.3,
+  "after_px": 17.0,
+  "moved_px": 12.3,
+  "seen": "spot height dot just left of the figure 458.8",
+  "stage2_xy": [
+   1400,
+   3140
+  ],
+  "zoom_xy": [
+   1388.7,
+   3144.7
+  ],
+  "feature_xy": [
+   1390.8,
+   3127.8
+  ]
+ },
+ {
+  "poi_id": "f5f8326d3bb0-220",
+  "match": "name",
+  "icon_class": "mountain",
+  "symbol": "△",
+  "label": "行者山",
+  "before_px": 47.0,
+  "after_px": 21.8,
+  "moved_px": 47.7,
+  "seen": "triangulation point △ beside the figure 431.0",
+  "stage2_xy": [
+   2323,
+   3147
+  ],
+  "zoom_xy": [
+   2275.3,
+   3148.3
+  ],
+  "feature_xy": [
+   2280.4,
+   3127.1
+  ]
+ },
+ {
+  "poi_id": "f5f8326d3bb0-222",
+  "match": "height",
+  "icon_class": "mountain",
+  "symbol": "△",
+  "label": null,
+  "before_px": 36.2,
+  "after_px": 10.2,
+  "moved_px": 36.7,
+  "seen": "triangulation point triangle right of the figure 97.8",
+  "stage2_xy": [
+   3654,
+   3194
+  ],
+  "zoom_xy": [
+   3690.7,
+   3192.7
+  ],
+  "feature_xy": [
+   3688.4,
+   3182.7
+  ]
+ },
+ {
+  "poi_id": "f5f8326d3bb0-223",
+  "match": "height",
+  "icon_class": "mountain",
+  "symbol": "△",
+  "label": null,
+  "before_px": 129.2,
+  "after_px": 109.4,
+  "moved_px": 19.8,
+  "seen": "spot height point at the path junction just left of the figure 94.8; no △ or separate dot is clearly visible",
+  "stage2_xy": [
+   4480,
+   3202
+  ],
+  "zoom_xy": [
+   4466.7,
+   3187.3
+  ],
+  "feature_xy": [
+   4390.9,
+   3108.4
+  ]
+ },
+ {
+  "poi_id": "f5f8326d3bb0-227",
+  "match": "height",
+  "icon_class": "mountain",
+  "symbol": "・",
+  "label": null,
+  "before_px": 30.9,
+  "after_px": 21.9,
+  "moved_px": 19.4,
+  "seen": "spot height dot immediately left of the figure 445.5",
+  "stage2_xy": [
+   1903,
+   3270
+  ],
+  "zoom_xy": [
+   1883.7,
+   3271.3
+  ],
+  "feature_xy": [
+   1879.6,
+   3249.8
+  ]
+ },
+ {
+  "poi_id": "f5f8326d3bb0-230",
+  "match": "height",
+  "icon_class": "mountain",
+  "symbol": "△",
+  "label": null,
+  "before_px": 31.6,
+  "after_px": 13.5,
+  "moved_px": 22.0,
+  "seen": "small spot-height dot on the road just left of the figure 94.3 (no triangle visible; dot is faint, position approximate)",
+  "stage2_xy": [
+   4131,
+   3357
+  ],
+  "zoom_xy": [
+   4109.0,
+   3358.0
+  ],
+  "feature_xy": [
+   4101.0,
+   3347.1
+  ]
+ },
+ {
+  "poi_id": "f5f8326d3bb0-249",
+  "match": "height",
+  "icon_class": "mountain",
+  "symbol": "·",
+  "label": null,
+  "before_px": 46.3,
+  "after_px": 56.4,
+  "moved_px": 13.3,
+  "seen": "small spot-height dot just left of the figure 91,3",
+  "stage2_xy": [
+   4472,
+   3566
+  ],
+  "zoom_xy": [
+   4460.0,
+   3560.3
+  ],
+  "feature_xy": [
+   4515.4,
+   3549.8
+  ]
+ },
+ {
+  "poi_id": "f5f8326d3bb0-251",
+  "match": "height",
+  "icon_class": "mountain",
+  "symbol": "・297.0",
+  "label": null,
+  "before_px": 23.3,
+  "after_px": 32.0,
+  "moved_px": 13.2,
+  "seen": "spot height dot left of the figure 297.0, inside the small summit contour",
+  "stage2_xy": [
+   1232,
+   3572
+  ],
+  "zoom_xy": [
+   1221.0,
+   3579.3
+  ],
+  "feature_xy": [
+   1230.6,
+   3548.8
+  ]
+ },
+ {
+  "poi_id": "f5f8326d3bb0-253",
+  "match": "height",
+  "icon_class": "mountain",
+  "symbol": "・",
+  "label": null,
+  "before_px": 59.6,
+  "after_px": 53.1,
+  "moved_px": 27.7,
+  "seen": "small spot-height dot left of the figure 417.5, inside the closed summit contour",
+  "stage2_xy": [
+   6062,
+   3594
+  ],
+  "zoom_xy": [
+   6034.3,
+   3595.3
+  ],
+  "feature_xy": [
+   6032.5,
+   3542.2
+  ]
+ },
+ {
+  "poi_id": "f5f8326d3bb0-285",
+  "match": "height",
+  "icon_class": "mountain",
+  "symbol": "·",
+  "label": null,
+  "before_px": 122.2,
+  "after_px": 98.9,
+  "moved_px": 33.4,
+  "seen": "small dot at the road junction just upper right of the figure 95.7 (faint, best estimate)",
+  "stage2_xy": [
+   4918,
+   3884
+  ],
+  "zoom_xy": [
+   4947.7,
+   3868.7
+  ],
+  "feature_xy": [
+   5037.2,
+   3910.7
+  ]
+ },
+ {
+  "poi_id": "f5f8326d3bb0-304",
+  "match": "height",
+  "icon_class": "mountain",
+  "symbol": "・91.7",
+  "label": null,
+  "before_px": 76.9,
+  "after_px": 70.3,
+  "moved_px": 12.4,
+  "seen": "spot-height dot just left of the figure 91.7 (faint, position approximate)",
+  "stage2_xy": [
+   6295,
+   4014
+  ],
+  "zoom_xy": [
+   6282.7,
+   4015.0
+  ],
+  "feature_xy": [
+   6244.7,
+   3955.9
+  ]
+ },
+ {
+  "poi_id": "f5f8326d3bb0-312",
+  "match": "height",
+  "icon_class": "mountain",
+  "symbol": "△",
+  "label": null,
+  "before_px": 19.4,
+  "after_px": 9.5,
+  "moved_px": 10.2,
+  "seen": "triangulation point triangle left of the figure 89.8",
+  "stage2_xy": [
+   4811,
+   4084
+  ],
+  "zoom_xy": [
+   4801.0,
+   4082.0
+  ],
+  "feature_xy": [
+   4793.0,
+   4076.8
+  ]
+ },
+ {
+  "poi_id": "f5f8326d3bb0-314",
+  "match": "height",
+  "icon_class": "mountain",
+  "symbol": "・261.2",
+  "label": null,
+  "before_px": 90.8,
+  "after_px": 73.6,
+  "moved_px": 18.3,
+  "seen": "small spot-height dot just left of the figure 261.2",
+  "stage2_xy": [
+   1943,
+   4099
+  ],
+  "zoom_xy": [
+   1924.7,
+   4099.0
+  ],
+  "feature_xy": [
+   1856.6,
+   4071.0
+  ]
+ },
+ {
+  "poi_id": "f5f8326d3bb0-345",
+  "match": "height",
+  "icon_class": "mountain",
+  "symbol": "・320.2",
+  "label": null,
+  "before_px": 24.5,
+  "after_px": 26.2,
+  "moved_px": 19.5,
+  "seen": "spot height dot just left of the figure 320.2",
+  "stage2_xy": [
+   1817,
+   4375
+  ],
+  "zoom_xy": [
+   1798.3,
+   4380.7
+  ],
+  "feature_xy": [
+   1803.0,
+   4354.9
+  ]
+ },
+ {
+  "poi_id": "f5f8326d3bb0-357",
+  "match": "height",
+  "icon_class": "mountain",
+  "symbol": "·",
+  "label": null,
+  "before_px": 39.7,
+  "after_px": 13.9,
+  "moved_px": 46.8,
+  "seen": "small square with a dot (benchmark-type mark) on the road, just right of the figure 98.86",
+  "stage2_xy": [
+   4440,
+   4446
+  ],
+  "zoom_xy": [
+   4486.7,
+   4442.3
+  ],
+  "feature_xy": [
+   4477.2,
+   4432.1
+  ]
+ },
+ {
+  "poi_id": "f5f8326d3bb0-363",
+  "match": "height",
+  "icon_class": "mountain",
+  "symbol": "△",
+  "label": null,
+  "before_px": 12.8,
+  "after_px": 11.0,
+  "moved_px": 9.7,
+  "seen": "triangulation point △ with centre dot, left of the figure 430.2",
+  "stage2_xy": [
+   6390,
+   4496
+  ],
+  "zoom_xy": [
+   6381.3,
+   4500.3
+  ],
+  "feature_xy": [
+   6379.0,
+   4489.6
+  ]
+ },
+ {
+  "poi_id": "f5f8326d3bb0-366",
+  "match": "height",
+  "icon_class": "mountain",
+  "symbol": null,
+  "label": null,
+  "before_px": 65.9,
+  "after_px": 88.9,
+  "moved_px": 36.7,
+  "seen": "probable spot-height dot at the road/railway crossing just left of the figure, which reads more like 128.6; dot not clearly distinct",
+  "stage2_xy": [
+   2253,
+   4517
+  ],
+  "zoom_xy": [
+   2216.3,
+   4517.0
+  ],
+  "feature_xy": [
+   2283.2,
+   4458.4
+  ]
+ },
+ {
+  "poi_id": "f5f8326d3bb0-368",
+  "match": "name",
+  "icon_class": "temple",
+  "symbol": "卍",
+  "label": "神藏寺",
+  "before_px": 39.9,
+  "after_px": 22.3,
+  "moved_px": 52.0,
+  "seen": "temple mark/building symbol just below the name 神藏寺, left of the two small marks; 卍 not clearly legible",
+  "stage2_xy": [
+   1922,
+   4550
+  ],
+  "zoom_xy": [
+   1923.3,
+   4602.0
+  ],
+  "feature_xy": [
+   1938.9,
+   4586.1
+  ]
+ },
+ {
+  "poi_id": "f5f8326d3bb0-371",
+  "match": "height",
+  "icon_class": "mountain",
+  "symbol": "△",
+  "label": null,
+  "before_px": 18.1,
+  "after_px": 18.3,
+  "moved_px": 5.4,
+  "seen": "triangulation point triangle (△) left of the figure 441.8",
+  "stage2_xy": [
+   1392,
+   4582
+  ],
+  "zoom_xy": [
+   1386.7,
+   4581.0
+  ],
+  "feature_xy": [
+   1393.3,
+   4564.0
+  ]
+ },
+ {
+  "poi_id": "f5f8326d3bb0-372",
+  "match": "name",
+  "icon_class": "river",
+  "symbol": null,
+  "label": "年谷川",
+  "before_px": 108.0,
+  "after_px": 117.7,
+  "moved_px": 11.6,
+  "seen": "no symbol; centre of the vertically spaced river name 年谷川 (年 at top, 谷 in middle, 川 at bottom)",
+  "stage2_xy": [
+   5207,
+   4588
+  ],
+  "zoom_xy": [
+   5199.7,
+   4597.0
+  ],
+  "feature_xy": [
+   5311.1,
+   4559.3
+  ]
+ },
+ {
+  "poi_id": "f5f8326d3bb0-380",
+  "match": "name",
+  "icon_class": "mountain",
+  "symbol": "・",
+  "label": "朝日山",
+  "before_px": 71.3,
+  "after_px": 114.9,
+  "moved_px": 50.3,
+  "seen": "small spot-height dot immediately left of the figure 449.7, on the boundary line along the ridge",
+  "stage2_xy": [
+   1641,
+   4663
+  ],
+  "zoom_xy": [
+   1640.7,
+   4713.3
+  ],
+  "feature_xy": [
+   1596.7,
+   4607.1
+  ]
+ },
+ {
+  "poi_id": "f5f8326d3bb0-390",
+  "match": "name",
+  "icon_class": "shrine",
+  "symbol": "⛩",
+  "label": "走田神社",
+  "before_px": 63.1,
+  "after_px": 56.2,
+  "moved_px": 104.9,
+  "seen": "shrine building outline at the north end of the wooded grove; no clear torii mark legible, so this is a best estimate",
+  "stage2_xy": [
+   3555,
+   4753
+  ],
+  "zoom_xy": [
+   3630.7,
+   4680.3
+  ],
+  "feature_xy": [
+   3615.3,
+   4734.4
+  ]
+ },
+ {
+  "poi_id": "f5f8326d3bb0-410",
+  "match": "height",
+  "icon_class": "mountain",
+  "symbol": "△",
+  "label": null,
+  "before_px": 14.7,
+  "after_px": 15.8,
+  "moved_px": 1.1,
+  "seen": "triangulation point triangle (△) left of the figure 167.4",
+  "stage2_xy": [
+   3053,
+   4936
+  ],
+  "zoom_xy": [
+   3052.7,
+   4937.0
+  ],
+  "feature_xy": [
+   3056.4,
+   4921.7
+  ]
+ },
+ {
+  "poi_id": "f5f8326d3bb0-419",
+  "match": "height",
+  "icon_class": "mountain",
+  "symbol": "·",
+  "label": null,
+  "before_px": 30.3,
+  "after_px": 16.3,
+  "moved_px": 26.8,
+  "seen": "small spot-height dot just left of the figure 241.2, inside closed summit contour",
+  "stage2_xy": [
+   3902,
+   5008
+  ],
+  "zoom_xy": [
+   3875.3,
+   5011.0
+  ],
+  "feature_xy": [
+   3874.8,
+   4994.7
+  ]
+ }
+]

@@ -1,0 +1,962 @@
+[
+ {
+  "poi_id": "c8a49da43ffc-28",
+  "match": "height",
+  "icon_class": "mountain",
+  "symbol": "·",
+  "label": null,
+  "before_px": 16.5,
+  "after_px": 24.6,
+  "moved_px": 27.2,
+  "seen": "spot height dot left of the figure 255.0",
+  "stage2_xy": [
+   3884,
+   786
+  ],
+  "zoom_xy": [
+   3857.0,
+   783.0
+  ],
+  "feature_xy": [
+   3878.2,
+   770.5
+  ]
+ },
+ {
+  "poi_id": "c8a49da43ffc-38",
+  "match": "height",
+  "icon_class": "mountain",
+  "symbol": "·",
+  "label": null,
+  "before_px": 26.6,
+  "after_px": 29.8,
+  "moved_px": 22.0,
+  "seen": "spot height dot on the ridge boundary line, just left of the figure 256.6, inside the summit contour",
+  "stage2_xy": [
+   4306,
+   851
+  ],
+  "zoom_xy": [
+   4284.0,
+   850.0
+  ],
+  "feature_xy": [
+   4300.3,
+   825.0
+  ]
+ },
+ {
+  "poi_id": "c8a49da43ffc-40",
+  "match": "name",
+  "icon_class": "temple",
+  "symbol": null,
+  "label": "建仁寺",
+  "before_px": 238.3,
+  "after_px": 171.1,
+  "moved_px": 124.8,
+  "seen": "no temple symbol visible; centre of the vertical printed name 建仁寺 at the right edge (possibly part of the street name 建仁寺町)",
+  "stage2_xy": [
+   1979,
+   862
+  ],
+  "zoom_xy": [
+   2092.0,
+   915.0
+  ],
+  "feature_xy": [
+   2205.0,
+   786.5
+  ]
+ },
+ {
+  "poi_id": "c8a49da43ffc-42",
+  "match": "name",
+  "icon_class": "other",
+  "symbol": null,
+  "label": "大谷",
+  "before_px": 248.6,
+  "after_px": 258.3,
+  "moved_px": 10.1,
+  "seen": "no symbol; centre of the vertical printed name 大谷 (大 near y 310, 谷 near y 397)",
+  "stage2_xy": [
+   5654,
+   866
+  ],
+  "zoom_xy": [
+   5652.7,
+   856.0
+  ],
+  "feature_xy": [
+   5611.0,
+   1110.9
+  ]
+ },
+ {
+  "poi_id": "c8a49da43ffc-47",
+  "match": "name",
+  "icon_class": "temple",
+  "symbol": "卍",
+  "label": "安祥寺",
+  "before_px": 189.3,
+  "after_px": 191.9,
+  "moved_px": 46.0,
+  "seen": "卍 temple mark just below-right of the vertical label 安祥寺",
+  "stage2_xy": [
+   4145,
+   904
+  ],
+  "zoom_xy": [
+   4163.7,
+   946.0
+  ],
+  "feature_xy": [
+   3977.2,
+   991.6
+  ]
+ },
+ {
+  "poi_id": "c8a49da43ffc-51",
+  "match": "name",
+  "icon_class": "tomb",
+  "symbol": "⛩",
+  "label": "天智天皇陵",
+  "before_px": 57.1,
+  "after_px": 28.8,
+  "moved_px": 74.7,
+  "seen": "imperial tomb enclosure: dotted square precinct with inner dotted mound ring, left of the printed name",
+  "stage2_xy": [
+   3655,
+   954
+  ],
+  "zoom_xy": [
+   3580.3,
+   952.3
+  ],
+  "feature_xy": [
+   3601.9,
+   933.2
+  ]
+ },
+ {
+  "poi_id": "c8a49da43ffc-74",
+  "match": "height",
+  "icon_class": "mountain",
+  "symbol": null,
+  "label": "花山",
+  "before_px": 17.1,
+  "after_px": 21.5,
+  "moved_px": 27.7,
+  "seen": "spot height dot left of the figure 221.3, inside the closed summit contour below the name 花山",
+  "stage2_xy": [
+   3005,
+   1114
+  ],
+  "zoom_xy": [
+   2993.0,
+   1139.0
+  ],
+  "feature_xy": [
+   3012.2,
+   1129.5
+  ]
+ },
+ {
+  "poi_id": "c8a49da43ffc-76",
+  "match": "height",
+  "icon_class": "mountain",
+  "symbol": "△",
+  "label": "淸水山",
+  "before_px": 4.5,
+  "after_px": 22.4,
+  "moved_px": 18.1,
+  "seen": "triangulation point △ left of the figure 242.5",
+  "stage2_xy": [
+   2805,
+   1162
+  ],
+  "zoom_xy": [
+   2794.0,
+   1176.3
+  ],
+  "feature_xy": [
+   2806.3,
+   1157.7
+  ]
+ },
+ {
+  "poi_id": "c8a49da43ffc-108",
+  "match": "name",
+  "icon_class": "school",
+  "symbol": "文",
+  "label": "龍谷大學",
+  "before_px": 26.5,
+  "after_px": 10.3,
+  "moved_px": 16.5,
+  "seen": "文 school symbol just left of the name 龍谷大學 (read right to left)",
+  "stage2_xy": [
+   1142,
+   1357
+  ],
+  "zoom_xy": [
+   1139.3,
+   1340.7
+  ],
+  "feature_xy": [
+   1141.2,
+   1330.5
+  ]
+ },
+ {
+  "poi_id": "c8a49da43ffc-112",
+  "match": "name",
+  "icon_class": "station",
+  "symbol": null,
+  "label": "京都驛",
+  "before_px": 187.6,
+  "after_px": null,
+  "moved_px": null,
+  "seen": "No station building, track yard or 京都驛 label is visible. The large 京 near the middle appears to be part of a ward name (…京區), surrounded by city blocks. The bottom edge shows only what looks like an open plaza, so the station probably lies south of this crop.",
+  "stage2_xy": [
+   1409,
+   1409
+  ],
+  "zoom_xy": null,
+  "feature_xy": [
+   1515.8,
+   1563.2
+  ]
+ },
+ {
+  "poi_id": "c8a49da43ffc-118",
+  "match": "name",
+  "icon_class": "station",
+  "symbol": null,
+  "label": "七條?",
+  "before_px": 143.7,
+  "after_px": 142.0,
+  "moved_px": 15.6,
+  "seen": "no station symbol at the label; centre of the printed area name 東七條 (written right to left)",
+  "stage2_xy": [
+   1784,
+   1464
+  ],
+  "zoom_xy": [
+   1797.0,
+   1472.7
+  ],
+  "feature_xy": [
+   1881.6,
+   1358.6
+  ]
+ },
+ {
+  "poi_id": "c8a49da43ffc-122",
+  "match": "name",
+  "icon_class": "other",
+  "symbol": null,
+  "label": "山科",
+  "before_px": 242.1,
+  "after_px": 241.1,
+  "moved_px": 1.5,
+  "seen": "no symbol; centre of the vertical area name 山科 (山 above, 科 below)",
+  "stage2_xy": [
+   4141,
+   1490
+  ],
+  "zoom_xy": [
+   4141.7,
+   1488.7
+  ],
+  "feature_xy": [
+   4045.4,
+   1267.6
+  ]
+ },
+ {
+  "poi_id": "c8a49da43ffc-125",
+  "match": "name",
+  "icon_class": "monument",
+  "symbol": null,
+  "label": "豐國廟",
+  "before_px": 253.6,
+  "after_px": null,
+  "moved_px": null,
+  "seen": "no 豐國廟 label, mausoleum symbol or long straight stairway visible; the central label reads 日吉町 (right to left), a town name",
+  "stage2_xy": [
+   2400,
+   1525
+  ],
+  "zoom_xy": null,
+  "feature_xy": [
+   2225.3,
+   1341.2
+  ]
+ },
+ {
+  "poi_id": "c8a49da43ffc-144",
+  "match": "name",
+  "icon_class": "river",
+  "symbol": null,
+  "label": "音羽川",
+  "before_px": 864.9,
+  "after_px": 845.9,
+  "moved_px": 21.5,
+  "seen": "centre of the widely spaced river name 音羽川, written right to left: 音 near x=675, 羽 near x=447, 川 near x=215; no symbol drawn",
+  "stage2_xy": [
+   4641,
+   1655
+  ],
+  "zoom_xy": [
+   4662.0,
+   1659.7
+  ],
+  "feature_xy": [
+   5298.5,
+   2216.8
+  ]
+ },
+ {
+  "poi_id": "c8a49da43ffc-146",
+  "match": "height",
+  "icon_class": "mountain",
+  "symbol": null,
+  "label": null,
+  "before_px": 91.2,
+  "after_px": 77.6,
+  "moved_px": 27.7,
+  "seen": "small spot-height dot just left of the figure 188.2",
+  "stage2_xy": [
+   2822,
+   1679
+  ],
+  "zoom_xy": [
+   2794.3,
+   1678.7
+  ],
+  "feature_xy": [
+   2767.6,
+   1605.9
+  ]
+ },
+ {
+  "poi_id": "c8a49da43ffc-163",
+  "match": "height",
+  "icon_class": "mountain",
+  "symbol": "△",
+  "label": null,
+  "before_px": 68.9,
+  "after_px": 66.6,
+  "moved_px": 3.1,
+  "seen": "triangulation point △ left of the figure 51.0",
+  "stage2_xy": [
+   4051,
+   1900
+  ],
+  "zoom_xy": [
+   4050.3,
+   1903.0
+  ],
+  "feature_xy": [
+   4084.3,
+   1960.3
+  ]
+ },
+ {
+  "poi_id": "c8a49da43ffc-166",
+  "match": "name",
+  "icon_class": "other",
+  "symbol": null,
+  "label": "東野",
+  "before_px": 179.0,
+  "after_px": 186.1,
+  "moved_px": 7.8,
+  "seen": "no symbol; centre of vertical printed name 東野",
+  "stage2_xy": [
+   3966,
+   1921
+  ],
+  "zoom_xy": [
+   3967.3,
+   1928.7
+  ],
+  "feature_xy": [
+   4014.3,
+   1748.6
+  ]
+ },
+ {
+  "poi_id": "c8a49da43ffc-173",
+  "match": "name",
+  "icon_class": "bridge",
+  "symbol": null,
+  "label": "通天橋",
+  "before_px": 18.2,
+  "after_px": 24.7,
+  "moved_px": 39.7,
+  "seen": "small bridge drawn as two parallel vertical lines across the ravine, just left of the label 通天橋",
+  "stage2_xy": [
+   2170,
+   1986
+  ],
+  "zoom_xy": [
+   2131.3,
+   1995.0
+  ],
+  "feature_xy": [
+   2155.9,
+   1997.6
+  ]
+ },
+ {
+  "poi_id": "c8a49da43ffc-213",
+  "match": "height",
+  "icon_class": "mountain",
+  "symbol": "△",
+  "label": null,
+  "before_px": 9.2,
+  "after_px": 26.9,
+  "moved_px": 24.4,
+  "seen": "small blurred triangulation mark at the summit, just below the 546.4 figure, at the top end of the thick boundary dash",
+  "stage2_xy": [
+   5672,
+   2375
+  ],
+  "zoom_xy": [
+   5680.0,
+   2398.0
+  ],
+  "feature_xy": [
+   5680.4,
+   2371.1
+  ]
+ },
+ {
+  "poi_id": "c8a49da43ffc-216",
+  "match": "height",
+  "icon_class": "mountain",
+  "symbol": "・",
+  "label": null,
+  "before_px": 20.8,
+  "after_px": 32.5,
+  "moved_px": 19.2,
+  "seen": "approximate spot-height position on the ridge summit, just left of the figure 363.0; the dot merges with the dashed boundary line",
+  "stage2_xy": [
+   6271,
+   2403
+  ],
+  "zoom_xy": [
+   6252.3,
+   2407.3
+  ],
+  "feature_xy": [
+   6273.1,
+   2382.3
+  ]
+ },
+ {
+  "poi_id": "c8a49da43ffc-224",
+  "match": "height",
+  "icon_class": "mountain",
+  "symbol": "△",
+  "label": null,
+  "before_px": 22.6,
+  "after_px": 24.9,
+  "moved_px": 20.9,
+  "seen": "triangulation point triangle △ just left of the figure 239.3",
+  "stage2_xy": [
+   2916,
+   2520
+  ],
+  "zoom_xy": [
+   2895.3,
+   2523.0
+  ],
+  "feature_xy": [
+   2905.2,
+   2500.2
+  ]
+ },
+ {
+  "poi_id": "c8a49da43ffc-245",
+  "match": "name",
+  "icon_class": "other",
+  "symbol": null,
+  "label": "小野",
+  "before_px": 154.9,
+  "after_px": 172.4,
+  "moved_px": 18.7,
+  "seen": "centre of the vertical printed name 小野 (小 at about y=310, 野 at about y=400), right of the built-up area; no symbol drawn",
+  "stage2_xy": [
+   3987,
+   2815
+  ],
+  "zoom_xy": [
+   4003.0,
+   2805.3
+  ],
+  "feature_xy": [
+   3834.3,
+   2841.0
+  ]
+ },
+ {
+  "poi_id": "c8a49da43ffc-259",
+  "match": "name",
+  "icon_class": "mountain",
+  "symbol": "△",
+  "label": "千頭嶽",
+  "before_px": 189.1,
+  "after_px": 195.8,
+  "moved_px": 6.7,
+  "seen": "triangulation point △ with centre dot, left of the figure 602.0",
+  "stage2_xy": [
+   5836,
+   3002
+  ],
+  "zoom_xy": [
+   5829.3,
+   3001.7
+  ],
+  "feature_xy": [
+   6025.1,
+   3004.7
+  ]
+ },
+ {
+  "poi_id": "c8a49da43ffc-262",
+  "match": "height",
+  "icon_class": "mountain",
+  "symbol": ".",
+  "label": "???",
+  "before_px": 21.7,
+  "after_px": 27.0,
+  "moved_px": 21.1,
+  "seen": "spot-height dot left of the figure 594.2, at the summit of the mountain named 干頭嶽 (printed right-to-left)",
+  "stage2_xy": [
+   6036,
+   3022
+  ],
+  "zoom_xy": [
+   6016.3,
+   3029.7
+  ],
+  "feature_xy": [
+   6024.2,
+   3003.8
+  ]
+ },
+ {
+  "poi_id": "c8a49da43ffc-285",
+  "match": "name",
+  "icon_class": "other",
+  "symbol": null,
+  "label": "竹田",
+  "before_px": 189.5,
+  "after_px": 183.8,
+  "moved_px": 11.3,
+  "seen": "no symbol; centre of the printed name 竹田 (written right to left, 田 at left and 竹 at right of the railway)",
+  "stage2_xy": [
+   1367,
+   3269
+  ],
+  "zoom_xy": [
+   1377.3,
+   3264.3
+  ],
+  "feature_xy": [
+   1390.8,
+   3081.0
+  ]
+ },
+ {
+  "poi_id": "c8a49da43ffc-286",
+  "match": "height",
+  "icon_class": "mountain",
+  "symbol": "△",
+  "label": "??",
+  "before_px": 54.0,
+  "after_px": 76.6,
+  "moved_px": 32.0,
+  "seen": "spot-height dot beside the figure 76.3, inside the innermost summit contour of the hill (no △ visible)",
+  "stage2_xy": [
+   3961,
+   3282
+  ],
+  "zoom_xy": [
+   3929.3,
+   3286.3
+  ],
+  "feature_xy": [
+   3985.0,
+   3233.6
+  ]
+ },
+ {
+  "poi_id": "c8a49da43ffc-299",
+  "match": "name",
+  "icon_class": "pass",
+  "symbol": null,
+  "label": "横嶺峠",
+  "before_px": 21.3,
+  "after_px": 28.5,
+  "moved_px": 38.7,
+  "seen": "saddle point where the ridge path from the north meets the road at its bend, just left of the name 横嶺峠",
+  "stage2_xy": [
+   4999,
+   3428
+  ],
+  "zoom_xy": [
+   4960.3,
+   3429.3
+  ],
+  "feature_xy": [
+   4983.7,
+   3413.1
+  ]
+ },
+ {
+  "poi_id": "c8a49da43ffc-300",
+  "match": "height",
+  "icon_class": "mountain",
+  "symbol": ".",
+  "label": null,
+  "before_px": 21.1,
+  "after_px": 27.7,
+  "moved_px": 18.4,
+  "seen": "spot height dot left of the figure 485.3, inside the innermost summit contour",
+  "stage2_xy": [
+   5847,
+   3449
+  ],
+  "zoom_xy": [
+   5828.7,
+   3450.3
+  ],
+  "feature_xy": [
+   5845.1,
+   3428.0
+  ]
+ },
+ {
+  "poi_id": "c8a49da43ffc-319",
+  "match": "height",
+  "icon_class": "mountain",
+  "symbol": "・",
+  "label": null,
+  "before_px": 38.3,
+  "after_px": 31.7,
+  "moved_px": 18.5,
+  "seen": "small spot-height dot just left of the figure 454.0",
+  "stage2_xy": [
+   6136,
+   3686
+  ],
+  "zoom_xy": [
+   6117.7,
+   3683.3
+  ],
+  "feature_xy": [
+   6119.1,
+   3651.7
+  ]
+ },
+ {
+  "poi_id": "c8a49da43ffc-340",
+  "match": "name",
+  "icon_class": "other",
+  "symbol": null,
+  "label": "石田",
+  "before_px": 134.1,
+  "after_px": 153.0,
+  "moved_px": 20.7,
+  "seen": "centre of the printed settlement name 石田 (written right to left as 田石); no separate symbol",
+  "stage2_xy": [
+   3577,
+   3965
+  ],
+  "zoom_xy": [
+   3597.7,
+   3963.3
+  ],
+  "feature_xy": [
+   3451.7,
+   3917.4
+  ]
+ },
+ {
+  "poi_id": "c8a49da43ffc-348",
+  "match": "name",
+  "icon_class": "school",
+  "symbol": "文",
+  "label": "中學校",
+  "before_px": 180.3,
+  "after_px": 192.0,
+  "moved_px": 91.9,
+  "seen": "文 school symbol just above the hatched school building, south-west of the 中學校 label",
+  "stage2_xy": [
+   1982,
+   4054
+  ],
+  "zoom_xy": [
+   1904.7,
+   4103.7
+  ],
+  "feature_xy": [
+   1866.5,
+   3915.5
+  ]
+ },
+ {
+  "poi_id": "c8a49da43ffc-353",
+  "match": "name",
+  "icon_class": "river",
+  "symbol": null,
+  "label": "高瀬川",
+  "before_px": 303.4,
+  "after_px": 305.7,
+  "moved_px": 2.4,
+  "seen": "no symbol; centre of the vertically spaced printed name 高瀬川 (characters near y=125, 380 and 618)",
+  "stage2_xy": [
+   1295,
+   4077
+  ],
+  "zoom_xy": [
+   1294.7,
+   4074.7
+  ],
+  "feature_xy": [
+   1272.2,
+   4379.6
+  ]
+ },
+ {
+  "poi_id": "c8a49da43ffc-359",
+  "match": "height",
+  "icon_class": "mountain",
+  "symbol": "・",
+  "label": null,
+  "before_px": 11.7,
+  "after_px": 18.8,
+  "moved_px": 11.4,
+  "seen": "small dark triangle-like mark immediately left of the figure 476.1",
+  "stage2_xy": [
+   5258,
+   4144
+  ],
+  "zoom_xy": [
+   5246.7,
+   4145.3
+  ],
+  "feature_xy": [
+   5260.5,
+   4132.6
+  ]
+ },
+ {
+  "poi_id": "c8a49da43ffc-381",
+  "match": "name",
+  "icon_class": "shrine",
+  "symbol": "⛩",
+  "label": "乃木神社",
+  "before_px": 22.3,
+  "after_px": 15.3,
+  "moved_px": 36.8,
+  "seen": "torii (shrine) symbol among the buildings just left of the right-to-left label 乃木神社",
+  "stage2_xy": [
+   2282,
+   4347
+  ],
+  "zoom_xy": [
+   2245.3,
+   4349.7
+  ],
+  "feature_xy": [
+   2260.4,
+   4352.5
+  ]
+ },
+ {
+  "poi_id": "c8a49da43ffc-384",
+  "match": "height",
+  "icon_class": "mountain",
+  "symbol": null,
+  "label": null,
+  "before_px": 115.0,
+  "after_px": 101.0,
+  "moved_px": 15.8,
+  "seen": "spot height point at the road junction just left of the figure 15.2 (dot merged with the road/embankment linework)",
+  "stage2_xy": [
+   3206,
+   4354
+  ],
+  "zoom_xy": [
+   3192.3,
+   4362.0
+  ],
+  "feature_xy": [
+   3091.3,
+   4361.9
+  ]
+ },
+ {
+  "poi_id": "c8a49da43ffc-390",
+  "match": "name",
+  "icon_class": "mountain",
+  "symbol": null,
+  "label": "笠取山",
+  "before_px": 250.5,
+  "after_px": 184.5,
+  "moved_px": 96.7,
+  "seen": "no symbol; centre of widely spaced vertical name, which reads 笠取村 (a village name), not 笠取山",
+  "stage2_xy": [
+   5773,
+   4383
+  ],
+  "zoom_xy": [
+   5868.3,
+   4399.3
+  ],
+  "feature_xy": [
+   5993.2,
+   4263.5
+  ]
+ },
+ {
+  "poi_id": "c8a49da43ffc-408",
+  "match": "height",
+  "icon_class": "mountain",
+  "symbol": "・",
+  "label": null,
+  "before_px": 9.4,
+  "after_px": 15.4,
+  "moved_px": 16.0,
+  "seen": "spot height dot just left of the figure 407.1",
+  "stage2_xy": [
+   5199,
+   4588
+  ],
+  "zoom_xy": [
+   5183.0,
+   4588.0
+  ],
+  "feature_xy": [
+   5195.7,
+   4579.2
+  ]
+ },
+ {
+  "poi_id": "c8a49da43ffc-409",
+  "match": "name",
+  "icon_class": "river",
+  "symbol": null,
+  "label": "宇治川",
+  "before_px": 786.4,
+  "after_px": 815.1,
+  "moved_px": 38.2,
+  "seen": "centre of vertical printed name 山科川, the tributary described; the name 宇治川 is not fully visible, only a lone 宇 at about (452,400)",
+  "stage2_xy": [
+   2296,
+   4590
+  ],
+  "zoom_xy": [
+   2259.0,
+   4580.3
+  ],
+  "feature_xy": [
+   2725.2,
+   5248.9
+  ]
+ },
+ {
+  "poi_id": "c8a49da43ffc-410",
+  "match": "name",
+  "icon_class": "river",
+  "symbol": null,
+  "label": "宇治川",
+  "before_px": 390.3,
+  "after_px": 378.4,
+  "moved_px": 12.0,
+  "seen": "no symbol; centre of the printed river name, at its middle character 治 in the channel",
+  "stage2_xy": [
+   2100,
+   4597
+  ],
+  "zoom_xy": [
+   2090.0,
+   4603.7
+  ],
+  "feature_xy": [
+   1747.1,
+   4763.6
+  ]
+ },
+ {
+  "poi_id": "c8a49da43ffc-434",
+  "match": "name",
+  "icon_class": "mountain",
+  "symbol": null,
+  "label": "天下?",
+  "before_px": 44.6,
+  "after_px": 48.4,
+  "moved_px": 12.0,
+  "seen": "no symbol drawn; estimated summit area enclosed by contours, at the centre of the vertical name 天下峯",
+  "stage2_xy": [
+   4594,
+   4740
+  ],
+  "zoom_xy": [
+   4595.0,
+   4752.0
+  ],
+  "feature_xy": [
+   4549.7,
+   4734.9
+  ]
+ },
+ {
+  "poi_id": "c8a49da43ffc-440",
+  "match": "name",
+  "icon_class": "other",
+  "symbol": null,
+  "label": "木幡",
+  "before_px": 119.3,
+  "after_px": 125.2,
+  "moved_px": 6.0,
+  "seen": "no symbol; centre of vertical printed name 木幡 (木 at top, 幡 below, small kana between)",
+  "stage2_xy": [
+   3112,
+   4803
+  ],
+  "zoom_xy": [
+   3111.3,
+   4809.0
+  ],
+  "feature_xy": [
+   3103.5,
+   4684.0
+  ]
+ },
+ {
+  "poi_id": "c8a49da43ffc-443",
+  "match": "name",
+  "icon_class": "tomb",
+  "symbol": null,
+  "label": "宇治陵",
+  "before_px": 178.6,
+  "after_px": 175.7,
+  "moved_px": 12.6,
+  "seen": "no symbol; centre of the printed name 宇治陵 (written right-to-left as 陵治宇)",
+  "stage2_xy": [
+   3356,
+   4828
+  ],
+  "zoom_xy": [
+   3368.0,
+   4832.0
+  ],
+  "feature_xy": [
+   3346.1,
+   5006.3
+  ]
+ }
+]
