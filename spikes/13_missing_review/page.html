@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lost or not: missing places review</title>
+<meta name="claude:search" content="A review tool that shows one old-map place at a time, stepping between a crop of a 1930s Japanese army survey sheet, today's topographic map and an aerial photo of the same ground. A symbol legend for both maps sits below. The reviewer taps a verdict (gone, still there, misread, can't tell) and adds a note. Looks like a photo comparison card with a progress strip of numbered chips.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Space+Grotesk:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1115);--ink:light-dark(#16181d,#e9eaee);--soft:light-dark(#5b606b,#a2a7b3);--line:light-dark(#dfe2e8,#2a2e37);--zone:light-dark(#f3f4f7,#181b22);--red:#d8322a;--gone:#d8322a;--there:#2f7d4f;--misread:#7a5af0;--unsure:#8a8f99}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--red);color:#fff;padding:14px 16px 12px}
+header div{max-width:760px;margin:0 auto}
+h1{font:600 26px/1.1 "Space Grotesk","Noto Sans JP",sans-serif;margin:0 0 4px}
+header p{margin:0;font-size:14px;opacity:.92}
+main{max-width:760px;margin:0 auto;padding:12px 16px 40px}
+#chips{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 12px}
+#chips button{width:34px;height:34px;border-radius:6px;border:1px solid var(--line);background:var(--zone);color:var(--ink);font:13px "Space Grotesk",sans-serif;padding:0}
+#chips button[data-v]{color:#fff;border-color:transparent}
+#chips button[aria-current=true]{outline:3px solid var(--ink);outline-offset:1px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;margin:0 0 6px}
+.meta b{font-size:22px;line-height:1.2}
+.meta span{color:var(--soft);font-size:14px}
+.tag{font-size:13px;padding:1px 8px;border-radius:10px;background:var(--zone);color:var(--soft)}
+#desc{margin:0 0 10px;color:var(--soft);font-size:15px}
+.flip{position:relative;width:100%;aspect-ratio:1;max-width:520px;margin:0 auto;border-radius:8px;overflow:hidden;background:var(--zone);cursor:pointer}
+.flip img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.flip img+img{opacity:0;transition:opacity .15s}
+.flip[data-view=map] img.map,.flip[data-view=photo] img.new{opacity:1}
+.toggle{display:flex;max-width:520px;margin:8px auto 4px;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.toggle button{flex:1;min-height:44px;border:0;background:var(--bg);color:var(--ink);font:inherit;font-size:15px}
+.toggle button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.hint{max-width:520px;margin:0 auto 12px;font-size:13px;color:var(--soft)}
+.hint a{color:inherit}
+#verdicts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 10px}
+#verdicts button{min-height:56px;border-radius:8px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;text-align:start;padding:6px 10px;line-height:1.25}
+#verdicts button small{display:block;color:var(--soft);font-size:13px}
+#verdicts button[aria-pressed=true]{color:#fff;border-color:transparent}
+#verdicts button[aria-pressed=true] small{color:#fff;opacity:.9}
+label{display:block;font-size:14px;color:var(--soft);margin:0 0 4px}
+textarea{width:100%;min-height:64px;font:16px/1.4 inherit;font-family:inherit;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.nav{display:flex;gap:8px;margin:12px 0}
+.nav button{flex:1;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--zone);color:var(--ink);font:inherit}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+#status{font-size:13px;color:var(--soft);min-height:20px}
+#tally{display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--zone);margin:6px 0 2px}
+#tally i{display:block;height:100%}
+details{margin:0 0 12px;border:1px solid var(--line);border-radius:8px}
+summary{min-height:44px;padding:10px 12px;font-weight:700;cursor:pointer}
+#legendTabs{display:flex;gap:6px;padding:0 12px 8px}
+#legendTabs button{min-height:40px;flex:1;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:15px}
+#legendTabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#legendNote{margin:0 12px 8px;font-size:14px;color:var(--soft)}
+#legendGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px 10px;padding:0 12px 12px}
+#legendGrid figure{display:flex;gap:8px;align-items:center;margin:0}
+#legendGrid img{width:56px;height:56px;flex:none;border-radius:4px;background:#fff;object-fit:contain}
+#legendGrid img.old{width:84px;height:84px}
+#legendGrid.old{grid-template-columns:minmax(0,1fr)}
+#legendGrid figcaption{font-size:14px;line-height:1.3}
+#legendGrid small{display:block;color:var(--soft);font-size:13px}
+footer{font-size:12px;color:var(--soft);max-width:760px;margin:0 auto;padding:0 16px 24px}
+@media(prefers-reduced-motion:reduce){.flip img.new{transition:none}}
+</style>
+</head>
+<body>
+<header><div>
+<h1>Lost or not?</h1>
+<p>40 places the 1930s army survey shows and no modern map has. For each, is it really gone?</p>
+</div></header>
+<main>
+<div id="chips" role="toolbar" aria-label="Places"></div>
+<div id="tally" aria-hidden="true"></div>
+<div id="status">Loading…</div>
+<section id="card" hidden>
+  <div class="meta"><b id="name"></b><span id="where"></span></div>
+  <div class="meta" id="tags"></div>
+  <p id="desc"></p>
+  <div class="flip" id="flip" title="Tap to step through the old sheet, today's map and the aerial photo">
+    <img class="old" id="old" alt="The old survey sheet around the place">
+    <img class="map" id="map" alt="Today's GSI map of the same ground">
+    <img class="new" id="new" alt="Today's aerial photo of the same ground">
+  </div>
+  <div class="toggle" role="group" aria-label="Image">
+    <button data-view="old" aria-pressed="true">1930s sheet</button>
+    <button data-view="map" aria-pressed="false">Today's map</button>
+    <button data-view="photo" aria-pressed="false">Aerial</button>
+  </div>
+  <p class="hint">All three are the same 800 m square, north up. Today's map is GSI's 地理院地図, the survey's successor, with the same symbols (卍 temple, ⛩ shrine, 文 school). Red ring: where the place may be. Zoom in:
+    <a id="gsimap" href="#">GSI map</a> · <a id="gsi" href="#">GSI aerial</a> · <a id="gmaps" href="#">Google satellite</a></p>
+  <details id="legend">
+    <summary>Map symbols</summary>
+    <div id="legendTabs" role="group" aria-label="Which map">
+      <button data-map="old" aria-pressed="true">1930s sheet</button>
+      <button data-map="modern" aria-pressed="false">Today's map</button>
+    </div>
+    <p id="legendNote"></p>
+    <div id="legendGrid"></div>
+  </details>
+  <div id="verdicts" role="group" aria-label="Verdict"></div>
+  <label for="note">Note (optional)</label>
+  <textarea id="note" placeholder="e.g. now a car park; shrine moved 200 m north"></textarea>
+  <div class="nav"><button id="prev">← Previous</button><button id="next">Next →</button></div>
+</section>
+</main>
+<footer>Today's map and aerial photos: 出典 国土地理院 (std, seamlessphoto). Old sheets: Stanford Libraries, 二万五千分一地形圖.</footer>
+<script>
+{
+const VERDICTS = [
+  {v: "gone", t: "Gone", s: "nothing like it there today", c: "var(--gone)"},
+  {v: "there", t: "Still there", s: "photo or map shows it", c: "var(--there)"},
+  {v: "misread", t: "Misread", s: "the old sheet doesn't show this", c: "var(--misread)"},
+  {v: "unsure", t: "Can't tell", s: "", c: "var(--unsure)"},
+];
+const $ = id => document.getElementById(id);
+let items = [], verdicts = {}, at = 0, db = null;
+
+const colorOf = v => (VERDICTS.find(x => x.v === v) || {}).c;
+
+function chips() {
+  $("chips").replaceChildren(...items.map((it, i) => {
+    const b = document.createElement("button");
+    b.textContent = String(i + 1);
+    b.setAttribute("aria-label", "Place " + (i + 1));
+    const v = verdicts[it.key]?.verdict;
+    if (v) { b.dataset.v = v; b.style.background = colorOf(v); }
+    b.setAttribute("aria-current", String(i === at));
+    b.addEventListener("click", () => show(i));
+    return b;
+  }));
+  const n = items.length || 1;
+  $("tally").replaceChildren(...VERDICTS.map(x => {
+    const i = document.createElement("i");
+    i.style.width = (100 * items.filter(it => verdicts[it.key]?.verdict === x.v).length / n) + "%";
+    i.style.background = x.c;
+    return i;
+  }));
+  const done = items.filter(it => verdicts[it.key]?.verdict).length;
+  const counts = VERDICTS.map(x => x.t + " " + items.filter(it => verdicts[it.key]?.verdict === x.v).length).join(" · ");
+  $("status").textContent = done + " of " + items.length + " marked — " + counts + (db ? "" : " (not saving: sign in to save)");
+}
+
+const VIEWS = ["old", "map", "photo"];
+const NOTES = {
+  old: "The sheets print no legend, so these are real examples cut from them. Hatched blocks are houses. Land cover (rice paddy ıı, fields, forests, bamboo, wasteland) uses almost the same marks as today's map; a Y-shaped mark is a mulberry field, which today's map no longer shows.",
+  modern: "GSI's own symbols for this map (地理院地図). Blue ıı marks are rice paddies; orange blocks are buildings.",
+};
+let legend = {old: [], modern: []}, legendMap = "old";
+function drawLegend(which) {
+  legendMap = which;
+  for (const b of document.querySelectorAll("#legendTabs button")) b.setAttribute("aria-pressed", String(b.dataset.map === which));
+  $("legendNote").textContent = NOTES[which];
+  $("legendGrid").className = which === "old" ? "old" : "";
+  $("legendGrid").replaceChildren(...legend[which].map(x => {
+    const f = document.createElement("figure"), img = document.createElement("img"), c = document.createElement("figcaption");
+    img.src = x.img; img.alt = x.en; img.loading = "lazy";
+    if (which === "old") img.className = "old";
+    c.textContent = x.en + " ";
+    const s = document.createElement("small");
+    s.textContent = x.ja + (x.note ? " · " + x.note : "");
+    c.append(s);
+    f.append(img, c);
+    return f;
+  }));
+}
+function setImage(view) {
+  $("flip").dataset.view = view;
+  if (view !== "photo") drawLegend(view === "old" ? "old" : "modern");
+  for (const b of document.querySelectorAll(".toggle button")) b.setAttribute("aria-pressed", String(b.dataset.view === view));
+}
+const stepImage = () => setImage(VIEWS[(VIEWS.indexOf($("flip").dataset.view || "old") + 1) % VIEWS.length]);
+
+function verdictButtons() {
+  const cur = verdicts[items[at].key]?.verdict;
+  $("verdicts").replaceChildren(...VERDICTS.map(x => {
+    const b = document.createElement("button");
+    b.textContent = x.t;
+    if (x.s) { const s = document.createElement("small"); s.textContent = x.s; b.append(s); }
+    const on = cur === x.v;
+    b.setAttribute("aria-pressed", String(on));
+    if (on) b.style.background = x.c;
+    b.addEventListener("click", () => choose(x.v));
+    return b;
+  }));
+}
+
+function show(i) {
+  at = Math.max(0, Math.min(items.length - 1, i));
+  const it = items[at];
+  $("card").hidden = false;
+  $("name").textContent = it.label || "(no name printed)";
+  $("where").textContent = it.sheet + " · " + it.kind;
+  const tags = [it.confirmed ? "seen by both reading passes" : "seen by one reading pass", "radius " + it.radius_m + " m"];
+  if (it.osm_gap) tags.push("few places mapped around it");
+  $("tags").replaceChildren(...tags.map(t => { const s = document.createElement("span"); s.className = "tag"; s.textContent = t; return s; }));
+  $("desc").textContent = it.description || "";
+  $("old").src = "img/" + it.key + "_old.jpg";
+  $("map").src = "img/" + it.key + "_map.jpg";
+  $("new").src = "img/" + it.key + "_new.jpg";
+  setImage("old");
+  $("gsimap").href = "https://maps.gsi.go.jp/#17/" + it.lat + "/" + it.lon + "/&base=std";
+  $("gsi").href = "https://maps.gsi.go.jp/#17/" + it.lat + "/" + it.lon + "/&base=ort";
+  $("gmaps").href = "https://www.google.com/maps/@" + it.lat + "," + it.lon + ",500m/data=!3m1!1e3";
+  $("note").value = verdicts[it.key]?.note || "";
+  verdictButtons();
+  chips();
+}
+
+async function save(key, patch) {
+  const it = items.find(x => x.key === key);
+  const next = {ref: it.ref, verdict: null, note: "", ...verdicts[key], ...patch, at: new Date().toISOString()};
+  verdicts[key] = next;
+  if (!db) return;
+  try { await db.doc("verdicts/" + key).set(next); }
+  catch (e) { $("status").textContent = "Not saved: " + (e && e.message ? e.message : "error") + ". Try again."; }
+}
+
+function choose(v) {
+  const key = items[at].key;
+  save(key, {verdict: v, note: $("note").value});
+  verdictButtons();
+  chips();
+  setTimeout(() => { if (at < items.length - 1 && items[at].key === key) show(at + 1); }, 350);
+}
+
+$("flip").addEventListener("click", stepImage);
+for (const b of document.querySelectorAll(".toggle button")) b.addEventListener("click", () => setImage(b.dataset.view));
+for (const b of document.querySelectorAll("#legendTabs button")) b.addEventListener("click", () => drawLegend(b.dataset.map));
+$("prev").addEventListener("click", () => show(at - 1));
+$("next").addEventListener("click", () => show(at + 1));
+$("note").addEventListener("change", () => save(items[at].key, {note: $("note").value}));
+addEventListener("keydown", e => {
+  if (e.target.tagName === "TEXTAREA") return;
+  if (e.key === "ArrowRight") show(at + 1);
+  if (e.key === "ArrowLeft") show(at - 1);
+  if (e.key === " ") { e.preventDefault(); stepImage(); }
+});
+
+async function start() {
+  try {
+    const r = await fetch("items.json");
+    items = await r.json();
+  } catch (e) { $("status").textContent = "Could not load the places."; return; }
+  try { legend = await (await fetch("legend.json")).json(); } catch (e) { $("legend").hidden = true; }
+  try { if (localStorage.getItem("legendOpen") === "1") $("legend").open = true; } catch (e) {}
+  $("legend").addEventListener("toggle", () => { try { localStorage.setItem("legendOpen", $("legend").open ? "1" : "0"); } catch (e) {} });
+  show(0);
+  const use = window.claude?.use;
+  if (!use) { chips(); return; }
+  db = await use("db");
+  if (!db) { chips(); return; }
+  const timer = setTimeout(() => { $("status").textContent = "Saved verdicts are slow to load; new ones still save."; }, 10000);
+  db.collection("verdicts").onSnapshot(snap => {
+    clearTimeout(timer);
+    for (const d of snap.docs) {
+      const k = d.id, data = d.data();
+      if (items.some(it => it.key === k)) verdicts[k] = {...data};
+    }
+    const first = items.findIndex(it => !verdicts[it.key]?.verdict);
+    if (!snap.metadata?.fromCache && at === 0 && first > 0) show(first); else { verdictButtons(); chips(); }
+  }, () => { clearTimeout(timer); $("status").textContent = "Could not read saved verdicts."; });
+}
+start();
+}
+</script>
+</body>
+</html>

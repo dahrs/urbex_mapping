@@ -1,0 +1,40 @@
+{"id": "p01", "data": {"at": "2026-12-29T01:18:27.778Z", "note": "", "ref": "stanford:rw236dh1986|7f32593f2736-177", "verdict": "gone"}}
+{"id": "p02", "data": {"at": "2026-12-30T00:39:26.070Z", "note": "", "ref": "stanford:rw236dh1986|7f32593f2736-377", "verdict": "gone"}}
+{"id": "p03", "data": {"at": "2026-12-30T00:41:36.797Z", "note": "", "ref": "stanford:rw236dh1986|7f32593f2736-75", "verdict": "misread"}}
+{"id": "p04", "data": {"at": "2026-12-30T00:41:30.145Z", "note": "", "ref": "stanford:nt808vj9895|f5f8326d3bb0-122", "verdict": "misread"}}
+{"id": "p05", "data": {"at": "2027-01-01T17:34:56.084Z", "note": "", "ref": "stanford:nt808vj9895|f5f8326d3bb0-185", "verdict": "gone"}}
+{"id": "p06", "data": {"at": "2027-01-01T17:35:33.088Z", "note": "", "ref": "stanford:nt808vj9895|f5f8326d3bb0-258", "verdict": "misread"}}
+{"id": "p07", "data": {"at": "2026-12-30T00:44:13.392Z", "note": "", "ref": "stanford:nt808vj9895|f5f8326d3bb0-339", "verdict": "misread"}}
+{"id": "p08", "data": {"at": "2027-01-01T17:40:16.819Z", "note": "", "ref": "stanford:nt808vj9895|f5f8326d3bb0-353", "verdict": "misread"}}
+{"id": "p09", "data": {"at": "2027-01-01T17:41:58.894Z", "note": "Not the icon for school but something else. I can't read because the red cross is right on top of it", "ref": "stanford:nt808vj9895|f5f8326d3bb0-374", "verdict": "misread"}}
+{"id": "p10", "data": {"at": "2027-01-01T17:43:33.799Z", "note": "Cenetery seens to be indicated south of the cross in the old map, not right below the cross", "ref": "stanford:nt808vj9895|f5f8326d3bb0-386", "verdict": "gone"}}
+{"id": "p11", "data": {"at": "2027-01-01T17:44:01.177Z", "note": "", "ref": "stanford:nt808vj9895|f5f8326d3bb0-411", "verdict": "misread"}}
+{"id": "p12", "data": {"at": "2027-01-01T17:44:25.368Z", "note": "", "ref": "stanford:nt808vj9895|f5f8326d3bb0-93", "verdict": "gone"}}
+{"id": "p13", "data": {"at": "2027-01-01T17:46:05.546Z", "note": "No school nearby. A temple is the only icon i see within the circle ", "ref": "stanford:bk486bx9923|eeaf259adcb2-223", "verdict": "misread"}}
+{"id": "p14", "data": {"at": "2027-01-01T17:46:35.081Z", "note": "", "ref": "stanford:bk486bx9923|eeaf259adcb2-23", "verdict": "misread"}}
+{"id": "p15", "data": {"at": "2027-01-01T17:47:17.568Z", "note": "The shrine symbol in an open field is wedt and not nearly close to be within the circle", "ref": "stanford:bk486bx9923|eeaf259adcb2-54", "verdict": "misread"}}
+{"id": "p16", "data": {"at": "2027-01-01T17:48:52.508Z", "note": "There is a symbol of a temple beside a road within the circle but not below the road where the cross is", "ref": "stanford:yh217qk6113|c81e9e7129cc-126", "verdict": "misread"}}
+{"id": "p17", "data": {"at": "2027-01-01T17:49:14.675Z", "note": "", "ref": "stanford:yh217qk6113|c81e9e7129cc-64", "verdict": "gone"}}
+{"id": "p18", "data": {"at": "2027-01-01T17:50:38.389Z", "note": "There is a temple icon, but no torii icon. There is a character north outside the circle that could be misinterpreted for a torii", "ref": "stanford:yh217qk6113|c81e9e7129cc-91", "verdict": "misread"}}
+{"id": "p19", "data": {"at": "2027-01-01T17:50:54.955Z", "note": "", "ref": "stanford:md021bz1773|269ce08a0aae-122", "verdict": "misread"}}
+{"id": "p20", "data": {"at": "2027-01-01T17:52:05.748Z", "note": "Misinterpreted character for the character of school, in this case it's part of the name of the place", "ref": "stanford:md021bz1773|269ce08a0aae-57", "verdict": "misread"}}
+{"id": "p21", "data": {"at": "2027-01-01T17:52:42.570Z", "note": "", "ref": "stanford:xk687yp0207|c8a49da43ffc-316", "verdict": "there"}}
+{"id": "p22", "data": {"at": "2027-01-01T17:54:18.585Z", "note": "That looks like a factory icon and not a starbust shrine icon and it's not there anymore today", "ref": "stanford:sk812bn3642|7a85e0b43752-120", "verdict": "misread"}}
+{"id": "p23", "data": {"at": "2027-01-01T17:54:40.511Z", "note": "", "ref": "stanford:sk812bn3642|7a85e0b43752-124", "verdict": "gone"}}
+{"id": "p24", "data": {"at": "2027-01-01T17:55:34.029Z", "note": "Not a school symbol but a shrine symbol and it's still there today", "ref": "stanford:sk812bn3642|7a85e0b43752-127", "verdict": "misread"}}
+{"id": "p25", "data": {"at": "2027-01-01T17:56:34.685Z", "note": "Not a shrine symbol but a cemetery or monument symbol", "ref": "stanford:sk812bn3642|7a85e0b43752-158", "verdict": "misread"}}
+{"id": "p26", "data": {"at": "2027-01-01T17:57:16.732Z", "note": "Looks like a hospital symbol and it's not there today anymore", "ref": "stanford:sk812bn3642|7a85e0b43752-182", "verdict": "misread"}}
+{"id": "p27", "data": {"at": "2027-01-01T17:57:35.545Z", "note": "", "ref": "stanford:sk812bn3642|7a85e0b43752-185", "verdict": "gone"}}
+{"id": "p28", "data": {"at": "2027-01-01T17:57:44.339Z", "note": "", "ref": "stanford:sk812bn3642|7a85e0b43752-236", "verdict": "gone"}}
+{"id": "p29", "data": {"at": "2027-01-01T17:58:02.665Z", "note": "", "ref": "stanford:sk812bn3642|7a85e0b43752-32", "verdict": "misread"}}
+{"id": "p30", "data": {"at": "2027-01-01T17:58:12.969Z", "note": "", "ref": "stanford:sk812bn3642|7a85e0b43752-38", "verdict": "there"}}
+{"id": "p31", "data": {"at": "2027-01-01T18:00:48.762Z", "note": "North of the cross there is a factory icon, which is not there today, southeast of the cross within the circle there's a temple icon amongst the village, and outside the circle west of the cross there's a shrine icon. Since it's out of the red circle I'll annotate it as misread", "ref": "stanford:wp949np2638|03b0b2e5cdea-125", "verdict": "misread"}}
+{"id": "p32", "data": {"at": "2027-01-01T18:01:21.119Z", "note": "Hospital icon, not shrine", "ref": "stanford:wp949np2638|03b0b2e5cdea-274", "verdict": "misread"}}
+{"id": "p33", "data": {"at": "2027-01-01T18:02:18.381Z", "note": "Not a remple symbol but 2 school symbols. One north one sputh of the cross. The south one isn't there today anymore", "ref": "stanford:wp949np2638|03b0b2e5cdea-336", "verdict": "misread"}}
+{"id": "p34", "data": {"at": "2027-01-01T18:02:30.583Z", "note": "", "ref": "stanford:wp949np2638|03b0b2e5cdea-85", "verdict": "gone"}}
+{"id": "p35", "data": {"at": "2027-01-01T18:02:50.405Z", "note": "", "ref": "stanford:gp955dz1643|d886ff6fc115-104", "verdict": "misread"}}
+{"id": "p36", "data": {"at": "2027-01-01T18:03:51.165Z", "note": "Hospital icon not temple or school. Not there today", "ref": "stanford:cq765rf1182|087796282a9f-109", "verdict": "misread"}}
+{"id": "p37", "data": {"at": "2027-01-01T18:04:17.445Z", "note": "Hospital icon instead of shrine. Gone today", "ref": "stanford:cq765rf1182|087796282a9f-143", "verdict": "misread"}}
+{"id": "p38", "data": {"at": "2027-01-01T18:04:33.107Z", "note": "", "ref": "stanford:cq765rf1182|087796282a9f-168", "verdict": "misread"}}
+{"id": "p39", "data": {"at": "2027-01-01T18:05:01.571Z", "note": "No symbol at all", "ref": "stanford:cq765rf1182|087796282a9f-179", "verdict": "misread"}}
+{"id": "p40", "data": {"at": "2027-01-01T18:05:27.779Z", "note": "No symbol at all", "ref": "stanford:cq765rf1182|087796282a9f-202", "verdict": "misread"}}

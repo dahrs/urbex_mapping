@@ -591,6 +591,11 @@ Next steps found 2026-12-26 (stage 4, not yet decided or done):
 - ~~Check the review page~~ — done 2026-12-26 with headless Chromium (README, "Environment on the Raspberry Pi"):
   the 14 MB page loads in a few seconds, no script errors, 590 list entries (457 missing + 133 weak) all with
   crops, popups and filters work, the layout stacks on a phone-width screen.
+- ~~How many missing places are really lost?~~ — measured 2027-01-01 (spike 13): 40 of the 189 priority-1 missing
+  places reviewed against today's GSI map and aerial photo. 28 misread by stage 2 (70 %, 95 % 55–82 %), 10 gone,
+  2 still there. Both passes agreeing doesn't help (15 of 20 agreed readings misread); common symbols (shrine,
+  temple, school) are the ones invented (24 of 27), rarer ones (cemetery, factory, hospital, police) hold up (7 of 8
+  gone). Next: a symbol-check pass on the missing list with the legend examples, scored against these 40 verdicts.
 - Housekeeping: `data/raw/manifest.jsonl.bak-20261222` (pre-`catalogue_extent` backfill) can go once trusted.
 
 - ~~Pilot region/era~~ — decided 2026-12-06: Japan, pre-1937 army survey maps; see §6.1 results.
