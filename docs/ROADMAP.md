@@ -596,6 +596,11 @@ Next steps found 2026-12-26 (stage 4, not yet decided or done):
   2 still there. Both passes agreeing doesn't help (15 of 20 agreed readings misread); common symbols (shrine,
   temple, school) are the ones invented (24 of 27), rarer ones (cemetery, factory, hospital, police) hold up (7 of 8
   gone). Next: a symbol-check pass on the missing list with the legend examples, scored against these 40 verdicts.
+  Tested 2027-01-01 (spike 14): the model, not told stage 2's kind, lists the symbols in a ring on the old sheet
+  beside lettered legend examples. It dropped 25 of 26 misreads and kept 10–11 of 12 real places (two runs);
+  on 30 close kind matches with no name it kept 24, and 2 of the 6 drops were stage 2's kind being wrong.
+  Predicted missing list: ~50 places, ~90 % real, for ~190 calls. Proposal: a stage 4 check that reclassifies on
+  another kind's symbol, with named places passing on their name.
 - Housekeeping: `data/raw/manifest.jsonl.bak-20261222` (pre-`catalogue_extent` backfill) can go once trusted.
 
 - ~~Pilot region/era~~ — decided 2026-12-06: Japan, pre-1937 army survey maps; see §6.1 results.

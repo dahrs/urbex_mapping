@@ -1,0 +1,226 @@
+[
+ {
+  "key": "c01",
+  "kind": "tomb",
+  "verdict": "name match",
+  "real": true,
+  "keep": false,
+  "seen": [
+   "X: dark circle with a T-shaped or 帀-like mark inside (bar on top, central stem, short side strokes), at bottom centre of the ring, just above the double-walled square enclosure and below the name 二條天皇陵"
+  ]
+ },
+ {
+  "key": "c02",
+  "kind": "temple",
+  "verdict": "name match",
+  "real": true,
+  "keep": false,
+  "seen": []
+ },
+ {
+  "key": "c03",
+  "kind": "shrine",
+  "verdict": "name match",
+  "real": true,
+  "keep": false,
+  "seen": []
+ },
+ {
+  "key": "c04",
+  "kind": "tomb",
+  "verdict": "name match",
+  "real": true,
+  "keep": false,
+  "seen": [
+   "X: torii-like mark with a top bar, two legs and an extra centre vertical stroke (like 帀), at the bottom of the ring just below the name 清和天皇陵"
+  ]
+ },
+ {
+  "key": "c05",
+  "kind": "tomb",
+  "verdict": "name match",
+  "real": true,
+  "keep": false,
+  "seen": []
+ },
+ {
+  "key": "c06",
+  "kind": "temple",
+  "verdict": "name match",
+  "real": true,
+  "keep": false,
+  "seen": [
+   "G: gear symbol at upper left, just inside the ring edge",
+   "G: second gear symbol at upper left, just left of the character 中"
+  ]
+ },
+ {
+  "key": "c07",
+  "kind": "shrine",
+  "verdict": "name match",
+  "real": true,
+  "keep": false,
+  "seen": []
+ },
+ {
+  "key": "c08",
+  "kind": "shrine",
+  "verdict": "name match",
+  "real": true,
+  "keep": false,
+  "seen": []
+ },
+ {
+  "key": "c09",
+  "kind": "temple",
+  "verdict": "name match",
+  "real": true,
+  "keep": false,
+  "seen": []
+ },
+ {
+  "key": "c10",
+  "kind": "shrine",
+  "verdict": "name match",
+  "real": true,
+  "keep": false,
+  "seen": [
+   "E: circle with a T-like mark (vertical stroke, faint bar near the top) inside, at the centre of the ring, just above the row of houses"
+  ]
+ },
+ {
+  "key": "c11",
+  "kind": "temple",
+  "verdict": "name match",
+  "real": true,
+  "keep": false,
+  "seen": []
+ },
+ {
+  "key": "c12",
+  "kind": "temple",
+  "verdict": "name match",
+  "real": true,
+  "keep": false,
+  "seen": []
+ },
+ {
+  "key": "c13",
+  "kind": "temple",
+  "verdict": "name match",
+  "real": true,
+  "keep": true,
+  "seen": [
+   "B: small 卍 just right of the ring's centre, in the column of houses",
+   "A: torii gate shape, two uprights with crossbars, right of centre in the open area"
+  ]
+ },
+ {
+  "key": "c14",
+  "kind": "school",
+  "verdict": "name match",
+  "real": true,
+  "keep": false,
+  "seen": [
+   "E: 〒 in a circle, just below and right of the ring's centre, under the 大學 label"
+  ]
+ },
+ {
+  "key": "c15",
+  "kind": "school",
+  "verdict": "name match",
+  "real": true,
+  "keep": false,
+  "seen": []
+ },
+ {
+  "key": "c16",
+  "kind": "temple",
+  "verdict": "name match",
+  "real": true,
+  "keep": false,
+  "seen": []
+ },
+ {
+  "key": "c17",
+  "kind": "temple",
+  "verdict": "name match",
+  "real": true,
+  "keep": false,
+  "seen": []
+ },
+ {
+  "key": "c18",
+  "kind": "temple",
+  "verdict": "name match",
+  "real": true,
+  "keep": false,
+  "seen": []
+ },
+ {
+  "key": "c19",
+  "kind": "shrine",
+  "verdict": "name match",
+  "real": true,
+  "keep": true,
+  "seen": [
+   "A: torii gate left of centre in the ring, inside the walled compound, beside the name 乃木神社 (written right to left)"
+  ]
+ },
+ {
+  "key": "c20",
+  "kind": "temple",
+  "verdict": "name match",
+  "real": true,
+  "keep": true,
+  "seen": [
+   "B: 卍 temple mark in the lower right of the ring, just below and right of the name 安祥寺"
+  ]
+ },
+ {
+  "key": "c21",
+  "kind": "temple",
+  "verdict": "name match",
+  "real": true,
+  "keep": false,
+  "seen": [
+   "E: 〒 in a circle, right of centre in the ring, at the end of the hatched house blocks"
+  ]
+ },
+ {
+  "key": "c22",
+  "kind": "tomb",
+  "verdict": "name match",
+  "real": true,
+  "keep": false,
+  "seen": []
+ },
+ {
+  "key": "c23",
+  "kind": "factory",
+  "verdict": "name match",
+  "real": true,
+  "keep": true,
+  "seen": [
+   "G: small gear-like ring with a light center, between the solid blocks at the lower right of the ring, near (231, 326)"
+  ]
+ },
+ {
+  "key": "c24",
+  "kind": "school",
+  "verdict": "name match",
+  "real": true,
+  "keep": false,
+  "seen": []
+ },
+ {
+  "key": "c25",
+  "kind": "tomb",
+  "verdict": "name match",
+  "real": true,
+  "keep": false,
+  "seen": [
+   "C: small 文-like mark (crossed strokes with a bar on top) at upper left of the ring, just above the outlined building at the left end of the name label"
+  ]
+ }
+]

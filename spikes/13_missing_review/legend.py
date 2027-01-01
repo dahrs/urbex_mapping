@@ -119,7 +119,7 @@ def main() -> None:
         side = OLD_WINDOW_PX * OLD_ZOOM
         file = f"legend/old{n:02d}.jpg"
         (page_dir / file).write_bytes(jpeg(crop.resize((side, side), Image.Resampling.LANCZOS)))
-        old.append({"img": file, "en": english, "ja": japanese, "note": note})
+        old.append({"img": file, "en": english, "ja": japanese, "note": note, "ref": ref, "poi_id": poi_id})
 
     fetcher = PoliteFetcher(st.user_agent, st.http_min_interval_s, st.http_timeout_s, obey_robots=False)
     index = json.loads(fetcher.get(SPRITE + "@2x.json").expect_ok().body)

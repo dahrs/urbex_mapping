@@ -1,0 +1,402 @@
+[
+ {
+  "key": "p01",
+  "kind": "cemetery",
+  "verdict": "gone",
+  "real": true,
+  "keep": true,
+  "seen": [
+   "J: single ⊥ mark in the lower right of the ring, south of the road, beside a small tree mark"
+  ]
+ },
+ {
+  "key": "p02",
+  "kind": "government",
+  "verdict": "gone",
+  "real": true,
+  "keep": true,
+  "seen": [
+   "C: 文 school symbol above a hatched building, upper centre-left of the ring",
+   "D: large plain circle at the centre of the ring"
+  ]
+ },
+ {
+  "key": "p03",
+  "kind": "government",
+  "verdict": "misread",
+  "real": false,
+  "keep": false,
+  "seen": []
+ },
+ {
+  "key": "p04",
+  "kind": "temple",
+  "verdict": "misread",
+  "real": false,
+  "keep": false,
+  "seen": []
+ },
+ {
+  "key": "p05",
+  "kind": "cemetery",
+  "verdict": "gone",
+  "real": true,
+  "keep": true,
+  "seen": [
+   "J: single ⊥ mark just right of ring centre, left of the character 神, beside the road"
+  ]
+ },
+ {
+  "key": "p06",
+  "kind": "shrine",
+  "verdict": "misread",
+  "real": false,
+  "keep": false,
+  "seen": [
+   "F: small shield with a cross inside, at ring centre just above the road, right of the stream"
+  ]
+ },
+ {
+  "key": "p07",
+  "kind": "government",
+  "verdict": "misread",
+  "real": false,
+  "keep": true,
+  "seen": [
+   "E: 〒 in a circle, just below the hatched houses near the ring's centre",
+   "D: large plain circle at the upper left, just inside the ring"
+  ]
+ },
+ {
+  "key": "p08",
+  "kind": "monument",
+  "verdict": "misread",
+  "real": false,
+  "keep": null,
+  "seen": [
+   "A: torii gate at the left edge of the ring, beside the embankment",
+   "J: single small ⊥ mark just above the character 加, upper centre of the ring"
+  ]
+ },
+ {
+  "key": "p09",
+  "kind": "school",
+  "verdict": "misread",
+  "real": false,
+  "keep": false,
+  "seen": [
+   "X: small box-like outline with short projecting ticks at its corners, standing alone in the paddy field just right of the ring's centre; not a clear match for any legend entry, possibly a watermill or monument"
+  ]
+ },
+ {
+  "key": "p10",
+  "kind": "cemetery",
+  "verdict": "gone",
+  "real": true,
+  "keep": false,
+  "seen": [
+   "F: small shield with a cross inside, just left of the ring's center, at the foot of the slope above a few small houses"
+  ]
+ },
+ {
+  "key": "p11",
+  "kind": "shrine",
+  "verdict": "misread",
+  "real": false,
+  "keep": false,
+  "seen": [
+   "X: small compact mark just right of and slightly below the ring centre: a short vertical tick on top of stacked horizontal strokes with small side marks, directly above two tiny solid house blocks; does not match any legend entry"
+  ]
+ },
+ {
+  "key": "p12",
+  "kind": "factory",
+  "verdict": "gone",
+  "real": true,
+  "keep": true,
+  "seen": [
+   "G: gear symbol at the centre of the ring, just above a hatched building"
+  ]
+ },
+ {
+  "key": "p13",
+  "kind": "school",
+  "verdict": "misread",
+  "real": false,
+  "keep": false,
+  "seen": [
+   "B: small 卍 among the hatched houses, at the far left edge just inside the ring"
+  ]
+ },
+ {
+  "key": "p14",
+  "kind": "castle_site",
+  "verdict": "misread",
+  "real": false,
+  "keep": null,
+  "seen": [
+   "D: small plain circle among the houses, left of the road junction, lower-left of centre"
+  ]
+ },
+ {
+  "key": "p15",
+  "kind": "shrine",
+  "verdict": "misread",
+  "real": false,
+  "keep": false,
+  "seen": []
+ },
+ {
+  "key": "p16",
+  "kind": "shrine",
+  "verdict": "misread",
+  "real": false,
+  "keep": false,
+  "seen": [
+   "B: 卍 temple mark at the lower left of the ring, just inside the edge, below the row of houses along the road"
+  ]
+ },
+ {
+  "key": "p17",
+  "kind": "shrine",
+  "verdict": "gone",
+  "real": true,
+  "keep": true,
+  "seen": [
+   "A: small torii-like mark right of centre, at the east end of the dotted strip leading from the hilltop"
+  ]
+ },
+ {
+  "key": "p18",
+  "kind": "shrine",
+  "verdict": "misread",
+  "real": false,
+  "keep": false,
+  "seen": []
+ },
+ {
+  "key": "p19",
+  "kind": "temple",
+  "verdict": "misread",
+  "real": false,
+  "keep": false,
+  "seen": []
+ },
+ {
+  "key": "p20",
+  "kind": "school",
+  "verdict": "misread",
+  "real": false,
+  "keep": false,
+  "seen": [
+   "I: dot with height figure 338.3, at the pass in the lower centre of the ring"
+  ]
+ },
+ {
+  "key": "p21",
+  "kind": "factory",
+  "verdict": "there",
+  "real": true,
+  "keep": true,
+  "seen": [
+   "G: gear with rays, just left of the ring's centre",
+   "K: small ✕ in the upper left of the ring, beside the road and below the hatched building"
+  ]
+ },
+ {
+  "key": "p22",
+  "kind": "shrine",
+  "verdict": "misread",
+  "real": false,
+  "keep": false,
+  "seen": [
+   "G: small gear (circle with short teeth) near the ring's centre, at the end of the power line"
+  ]
+ },
+ {
+  "key": "p23",
+  "kind": "hospital",
+  "verdict": "gone",
+  "real": true,
+  "keep": true,
+  "seen": [
+   "F: small shield with a cross inside, left of centre, just above the road and the dotted-outline building compound"
+  ]
+ },
+ {
+  "key": "p24",
+  "kind": "school",
+  "verdict": "misread",
+  "real": false,
+  "keep": false,
+  "seen": [
+   "A: torii gate just left of the ring's centre, at the top of the shrine approach",
+   "E: 〒 in a circle, lower left of centre beside the main road",
+   "D: large plain circle at the very bottom of the ring, cut by the ring line"
+  ]
+ },
+ {
+  "key": "p25",
+  "kind": "shrine",
+  "verdict": "misread",
+  "real": false,
+  "keep": false,
+  "seen": [
+   "J: ⊥ mark right of the 墓 character, just above the ring's centre",
+   "J: ⊥ mark with short rays around it (a grave on a mound), directly below the 墓 character, left of centre"
+  ]
+ },
+ {
+  "key": "p26",
+  "kind": "temple",
+  "verdict": "misread",
+  "real": false,
+  "keep": false,
+  "seen": [
+   "F: small shield with a cross inside, at the center of the ring, just above small house blocks",
+   "D: large plain circle at the lower left of the ring, on the road beside a small building"
+  ]
+ },
+ {
+  "key": "p27",
+  "kind": "factory",
+  "verdict": "gone",
+  "real": true,
+  "keep": true,
+  "seen": [
+   "G: gear (circle with radiating teeth) at the ring's centre, among hatched buildings"
+  ]
+ },
+ {
+  "key": "p28",
+  "kind": "temple",
+  "verdict": "gone",
+  "real": true,
+  "keep": true,
+  "seen": [
+   "B: 卍 temple mark near the ring's center, just above a small solid building block beside the road"
+  ]
+ },
+ {
+  "key": "p29",
+  "kind": "temple",
+  "verdict": "misread",
+  "real": false,
+  "keep": false,
+  "seen": [
+   "J: single ⊥ mark (short vertical stroke on a base line) at the ring's centre, just right of the vertical line"
+  ]
+ },
+ {
+  "key": "p30",
+  "kind": "school",
+  "verdict": "there",
+  "real": true,
+  "keep": true,
+  "seen": [
+   "B: 卍 temple mark, upper left part of the ring",
+   "A: torii gate, upper centre, left of the character 御",
+   "C: 文 above a long hatched building, centre of the ring",
+   "H: △ with height figure 33.6, left of centre beside the school"
+  ]
+ },
+ {
+  "key": "p31",
+  "kind": "shrine",
+  "verdict": "misread",
+  "real": false,
+  "keep": false,
+  "seen": [
+   "G: small gear (circle with short rays) at upper centre of the ring, just above a walled building"
+  ]
+ },
+ {
+  "key": "p32",
+  "kind": "shrine",
+  "verdict": "misread",
+  "real": false,
+  "keep": false,
+  "seen": [
+   "F: small shield with a cross inside, at the centre of the ring, just left of the character 鳥 and above small house blocks"
+  ]
+ },
+ {
+  "key": "p33",
+  "kind": "temple",
+  "verdict": "misread",
+  "real": false,
+  "keep": false,
+  "seen": [
+   "C: 文 school symbol at top centre of the ring, just above a U-shaped hatched building",
+   "C: 文 school symbol just below and right of centre, beside a large hatched building inside the walled block"
+  ]
+ },
+ {
+  "key": "p34",
+  "kind": "police",
+  "verdict": "gone",
+  "real": true,
+  "keep": true,
+  "seen": [
+   "K: ✕ mark left of centre, beside the main north-south street",
+   "D: large plain circle just below centre, south of the main crossroads",
+   "B: 卍 in the lower right of the ring, among the house blocks"
+  ]
+ },
+ {
+  "key": "p35",
+  "kind": "shrine",
+  "verdict": "misread",
+  "real": false,
+  "keep": false,
+  "seen": [
+   "X: two small open circles with short stems or ticks, just right of and below centre, under the character 田, with a short line between them; not in the legend"
+  ]
+ },
+ {
+  "key": "p36",
+  "kind": "temple",
+  "verdict": "misread",
+  "real": false,
+  "keep": false,
+  "seen": [
+   "F: small shield with a cross inside, at the centre of the ring, just right of the road junction"
+  ]
+ },
+ {
+  "key": "p37",
+  "kind": "shrine",
+  "verdict": "misread",
+  "real": false,
+  "keep": false,
+  "seen": [
+   "F: shield with a cross inside, near the ring's centre, just above a small hatched building"
+  ]
+ },
+ {
+  "key": "p38",
+  "kind": "school",
+  "verdict": "misread",
+  "real": false,
+  "keep": false,
+  "seen": []
+ },
+ {
+  "key": "p39",
+  "kind": "shrine",
+  "verdict": "misread",
+  "real": false,
+  "keep": false,
+  "seen": [
+   "J: small group of ⊥-like marks just around and below the ring centre, beside the dashed path"
+  ]
+ },
+ {
+  "key": "p40",
+  "kind": "temple",
+  "verdict": "misread",
+  "real": false,
+  "keep": false,
+  "seen": []
+ }
+]

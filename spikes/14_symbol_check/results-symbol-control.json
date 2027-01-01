@@ -1,0 +1,315 @@
+[
+ {
+  "key": "s01",
+  "kind": "temple",
+  "verdict": "close kind match",
+  "real": true,
+  "keep": false,
+  "seen": [
+   "C: small dark 文-like mark, left of and just below the ring's centre, above the railway"
+  ]
+ },
+ {
+  "key": "s02",
+  "kind": "temple",
+  "verdict": "close kind match",
+  "real": true,
+  "keep": false,
+  "seen": [
+   "A: torii gate at the center of the ring"
+  ]
+ },
+ {
+  "key": "s03",
+  "kind": "shrine",
+  "verdict": "close kind match",
+  "real": true,
+  "keep": true,
+  "seen": [
+   "A: torii gate just right of the ring's center, beside small buildings south of the road"
+  ]
+ },
+ {
+  "key": "s04",
+  "kind": "temple",
+  "verdict": "close kind match",
+  "real": true,
+  "keep": true,
+  "seen": [
+   "B: temple 卍, right of centre in the ring, just east of the main road"
+  ]
+ },
+ {
+  "key": "s05",
+  "kind": "shrine",
+  "verdict": "close kind match",
+  "real": true,
+  "keep": true,
+  "seen": [
+   "B: 卍 temple mark near the bottom of the ring, just below centre",
+   "A: small torii gate just right of the 卍, near the bottom of the ring",
+   "I: height figure 289.8 at the summit, near the centre of the ring, with no triangle visible"
+  ]
+ },
+ {
+  "key": "s06",
+  "kind": "shrine",
+  "verdict": "close kind match",
+  "real": true,
+  "keep": false,
+  "seen": [
+   "B: 卍 temple symbol just right of the ring's centre, beside small buildings at the end of a short road"
+  ]
+ },
+ {
+  "key": "s07",
+  "kind": "temple",
+  "verdict": "close kind match",
+  "real": true,
+  "keep": true,
+  "seen": [
+   "B: 卍 temple mark just left of the ring's centre, at the upper left of the hatched house block",
+   "D: large plain circle at the lower-left edge of the ring, just above the road"
+  ]
+ },
+ {
+  "key": "s08",
+  "kind": "school",
+  "verdict": "close kind match",
+  "real": true,
+  "keep": true,
+  "seen": [
+   "C: 文 school symbol on a hatched block, just right of the ring's center",
+   "K: ✕ police symbol in a light gap between houses, at the left edge inside the ring"
+  ]
+ },
+ {
+  "key": "s09",
+  "kind": "temple",
+  "verdict": "close kind match",
+  "real": true,
+  "keep": true,
+  "seen": [
+   "A: torii gate, upper left of centre, at the road edge below the hill",
+   "B: 卍 temple mark, just right of and below the centre, above the road"
+  ]
+ },
+ {
+  "key": "s10",
+  "kind": "temple",
+  "verdict": "close kind match",
+  "real": true,
+  "keep": true,
+  "seen": [
+   "B: 卍 temple mark just below the character 路, near the ring's centre, with a small building under it"
+  ]
+ },
+ {
+  "key": "s11",
+  "kind": "temple",
+  "verdict": "close kind match",
+  "real": true,
+  "keep": false,
+  "seen": []
+ },
+ {
+  "key": "s12",
+  "kind": "shrine",
+  "verdict": "close kind match",
+  "real": true,
+  "keep": true,
+  "seen": [
+   "A: torii gate at the centre of the ring, just above the main road",
+   "B: 卍 among hatched houses, lower right of centre"
+  ]
+ },
+ {
+  "key": "s13",
+  "kind": "temple",
+  "verdict": "close kind match",
+  "real": true,
+  "keep": true,
+  "seen": [
+   "B: small 卍 mark just right of the ring's centre, directly above a solid black building block, inside a walled compound"
+  ]
+ },
+ {
+  "key": "s14",
+  "kind": "shrine",
+  "verdict": "close kind match",
+  "real": true,
+  "keep": true,
+  "seen": [
+   "A: torii gate at the centre of the ring",
+   "B: 卍 at the right side of the ring, left of the hatched building"
+  ]
+ },
+ {
+  "key": "s15",
+  "kind": "temple",
+  "verdict": "close kind match",
+  "real": true,
+  "keep": true,
+  "seen": [
+   "B: temple 卍 mark at the centre of the ring, just above a hatched building"
+  ]
+ },
+ {
+  "key": "s16",
+  "kind": "factory",
+  "verdict": "close kind match",
+  "real": true,
+  "keep": true,
+  "seen": [
+   "G: small gear (circle with short teeth) at the centre of the ring, just right of the railway and above the hatched building"
+  ]
+ },
+ {
+  "key": "s17",
+  "kind": "temple",
+  "verdict": "close kind match",
+  "real": true,
+  "keep": true,
+  "seen": [
+   "A: torii gate on the hillside, upper left, just inside the ring",
+   "B: 卍 above a hatched building, upper centre of the ring",
+   "A: torii gate below a hatched building, at the bottom edge just inside the ring"
+  ]
+ },
+ {
+  "key": "s18",
+  "kind": "temple",
+  "verdict": "close kind match",
+  "real": true,
+  "keep": true,
+  "seen": [
+   "B: 卍 left of the hatched houses, just right of the character 戸, left of ring centre",
+   "A: small torii gate among the houses, just right of and below ring centre",
+   "X: small square with a dot inside (benchmark) by the road, near the bottom of the ring, with height figure 10.33"
+  ]
+ },
+ {
+  "key": "s19",
+  "kind": "temple",
+  "verdict": "close kind match",
+  "real": true,
+  "keep": true,
+  "seen": [
+   "B: temple 卍 at the centre of the ring, just above a small building block"
+  ]
+ },
+ {
+  "key": "s20",
+  "kind": "temple",
+  "verdict": "close kind match",
+  "real": true,
+  "keep": true,
+  "seen": [
+   "B: 卍 temple symbol just left of the ring's centre, above a hatched building at the foot of the slope"
+  ]
+ },
+ {
+  "key": "s21",
+  "kind": "temple",
+  "verdict": "close kind match",
+  "real": true,
+  "keep": true,
+  "seen": [
+   "A: torii gate, upper centre of the ring, just above a small building block",
+   "D: large plain bold circle, lower centre, inside a walled enclosure",
+   "B: 卍 among the hatched houses, lower right, just right of the large circle"
+  ]
+ },
+ {
+  "key": "s22",
+  "kind": "shrine",
+  "verdict": "close kind match",
+  "real": true,
+  "keep": false,
+  "seen": [
+   "X: small dark mark at the ring's centre, on the top edge of the long building: a blob above a short bar with two legs, too blurred to match a legend entry"
+  ]
+ },
+ {
+  "key": "s23",
+  "kind": "temple",
+  "verdict": "close kind match",
+  "real": true,
+  "keep": true,
+  "seen": [
+   "B: 卍 in upper left of centre, just left of the top of the name 建仁寺",
+   "B: 卍 near the bottom of the ring, left of the character 寺",
+   "B: 卍 near the bottom of the ring, right of the character 寺"
+  ]
+ },
+ {
+  "key": "s24",
+  "kind": "shrine",
+  "verdict": "close kind match",
+  "real": true,
+  "keep": true,
+  "seen": [
+   "A: small torii gate just below the main road, lower part of the ring, left of the character 内"
+  ]
+ },
+ {
+  "key": "s25",
+  "kind": "factory",
+  "verdict": "close kind match",
+  "real": true,
+  "keep": true,
+  "seen": [
+   "B: 卍 temple mark in the upper left of the ring, beside hatched houses",
+   "G: gear-shaped factory symbol near the centre of the ring, in a white gap between dense blocks"
+  ]
+ },
+ {
+  "key": "s26",
+  "kind": "shrine",
+  "verdict": "close kind match",
+  "real": true,
+  "keep": true,
+  "seen": [
+   "A: torii gate at the center of the ring, above three small building blocks",
+   "I: dot with height figure 136,1 in the upper part of the ring"
+  ]
+ },
+ {
+  "key": "s27",
+  "kind": "shrine",
+  "verdict": "close kind match",
+  "real": true,
+  "keep": true,
+  "seen": [
+   "A: torii gate just left of the ring's centre, above a few small house blocks"
+  ]
+ },
+ {
+  "key": "s28",
+  "kind": "shrine",
+  "verdict": "close kind match",
+  "real": true,
+  "keep": true,
+  "seen": [
+   "A: torii gate just below the hatched house block, slightly below the ring's center, at the top of a dotted enclosure with trees"
+  ]
+ },
+ {
+  "key": "s29",
+  "kind": "temple",
+  "verdict": "close kind match",
+  "real": true,
+  "keep": true,
+  "seen": [
+   "B: 卍 temple mark just below and right of centre, under the character 新, attached to a building outline by the road"
+  ]
+ },
+ {
+  "key": "s30",
+  "kind": "shrine",
+  "verdict": "close kind match",
+  "real": true,
+  "keep": false,
+  "seen": []
+ }
+]
