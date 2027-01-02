@@ -154,6 +154,14 @@ change just because an implementation detail does.
 - On an `ok` fit, a building or site (priority 1) matched only by kind beyond half its radius is flagged
   `weak_match` (amended 2026-12-26): it stays `matched`, but about 1 in 3 such matches is chance, so the
   review page lists it after the missing places as possibly lost.
+- A place the review page would list (a priority-1 `missing_in_modern` or a `weak_match`) of a kind with a legend
+  symbol (shrine, temple, school, office, post office, hospital, factory, cemetery or tomb, police) is checked on
+  the old sheet first (amended 2027-01-01, spike 14): a name ending in its kind (〜神社, 〜寺, 〜學校 ...) passes
+  as `named`; otherwise a model, not told stage 2's kind, lists the legend symbols it sees in a ring around the
+  spot. Its kind among them: `confirmed`. Another checked kind only: `reclassified`, compared again as that kind
+  (stage 2's kind kept as `read_as`). None: `not_seen`, kept in the output but hidden from the review page by default.
+  Stage 2 invents common symbols (70 % of a reviewed missing sample was misread); the check dropped 25 of 26
+  misreads and kept 10–11 of 12 real places.
 - A `missing_in_modern` POI must be visually distinguishable at higher priority than a terrain
   change — terrain-change signals are secondary and must not compete visually with missing POIs.
 - Output must be valid GeoJSON, directly loadable in QGIS or a plain web map, with no

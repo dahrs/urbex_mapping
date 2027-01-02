@@ -52,6 +52,9 @@ class Settings(BaseSettings):
     # Stage 4 also checks GSI's map symbols (temples, shrines, schools, ...): OSM misses much of the countryside
     # (spike 11). ~550 vector tiles (~25 MB, ~10 min) a sheet the first time, cached under processed/diff/gsi_cache.
     diff_gsi: bool = True
+    # Before listing a place as lost, stage 4 checks its symbol on the old sheet: 28 of 40 listed places were stage 2
+    # misreads (spike 13), the check drops ~25 of 26 of them (spike 14). One call per listed place (~20 a sheet).
+    diff_symbol_check: bool = True
 
     # Stanford sheets: IIIF width fetched (half the ~14,600 px scan keeps names ~20–30 px, spike 04) and the
     # model that transcribes each sheet's printed date note (one call per sheet, cached).

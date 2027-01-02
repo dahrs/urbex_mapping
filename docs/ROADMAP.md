@@ -601,6 +601,12 @@ Next steps found 2026-12-26 (stage 4, not yet decided or done):
   on 30 close kind matches with no name it kept 24, and 2 of the 6 drops were stage 2's kind being wrong.
   Predicted missing list: ~50 places, ~90 % real, for ~190 calls. Proposal: a stage 4 check that reclassifies on
   another kind's symbol, with named places passing on their name.
+  Built 2027-01-01 (`diff/symbol_check.py`, §4): 283 places checked on the 11 sheets (~220 new calls, ~25 min; spike
+  14's replies reused from its cache). Missing 555 → 492; priority-1 missing 189 → 147, of which 48 not seen on the
+  old sheet (hidden) and 99 listed: 41 confirmed, 40 reclassified, 9 named, 9 of kinds without a legend symbol.
+  Weak matches 105 → 82, 60 listed. The list is twice the predicted ~50: the 40 reclassified places still missing
+  are mostly rarer kinds read as a temple or shrine (hospital 14, factory 8, office 7, cemetery 7), the kinds that
+  held up in spike 13 (7 of 8 gone), but not yet reviewed.
 - Housekeeping: `data/raw/manifest.jsonl.bak-20261222` (pre-`catalogue_extent` backfill) can go once trusted.
 
 - ~~Pilot region/era~~ — decided 2026-12-06: Japan, pre-1937 army survey maps; see §6.1 results.

@@ -8,8 +8,8 @@ import pytest
 from PIL import Image
 
 from tests.fakes import FakeLlm, store_raw_asset
+from urbex_mapping.common.llm_cache import ResponseCache
 from urbex_mapping.contracts.map_annotation import IconClass, IconGroup, POICandidate
-from urbex_mapping.understanding.extract import ResponseCache
 from urbex_mapping.understanding.merge import Sightings
 from urbex_mapping.understanding.recheck import Check, Rechecker
 

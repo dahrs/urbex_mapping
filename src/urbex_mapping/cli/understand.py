@@ -10,9 +10,9 @@ import typer
 
 from urbex_mapping.common.claude_cli import ClaudeCli, DeadlineReached
 from urbex_mapping.common.config import get_settings
+from urbex_mapping.common.llm_cache import ResponseCache
 from urbex_mapping.contracts.raw_map_asset import read_raw_assets
 from urbex_mapping.understanding.annotate import STAGE_NAME, Annotator, annotate_assets
-from urbex_mapping.understanding.extract import ResponseCache
 from urbex_mapping.understanding.judge import Judge
 from urbex_mapping.understanding.recheck import Rechecker
 from urbex_mapping.understanding.tiling import crop_boxes, pass_offset

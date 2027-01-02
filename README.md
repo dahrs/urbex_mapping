@@ -84,7 +84,7 @@ One `data/processed/understanding/<image hash>.json` per image: page kind, infer
 with pixel position, what is there (type such as temple / factory / river / mountain, plus a
 short description), label as printed, translation, confidence and review status. A `?` in a label
 stands for one printed character that could not be read reliably (`??天皇陵`). Model replies are
-cached in `data/processed/understanding/llm_cache/`, so re-runs only pay for what changed.
+cached in `data/processed/understanding/llm_cache/` (`common/llm_cache.py`), so re-runs only pay for what changed.
 
 Each name is read twice (two offset crop grids), then a judge re-checks every tile: it picks the
 draft reading that matches the print, or rejects them and marks the doubtful characters as `?`;
@@ -157,6 +157,14 @@ rural sheets) is flagged `likely_osm_gap`: GSI had nothing there either, but OSM
 review page lists those last and can hide them. A building or site matched only by kind far out in its radius
 (beyond half of it: about 1 in 3 such matches is chance) is a `weak_match`, listed after the missing places as
 possibly lost.
+
+Before a building or site is listed (missing, or a `weak_match`), its spot on the old sheet is checked
+(`diff/symbol_check.py`, spike 14): a name ending in its kind (〜神社, 〜寺 ...) passes; otherwise a model shown
+the spot circled beside lettered legend examples (`diff/prompts/`), and not told what stage 2 read, names the
+symbols it sees. Stage 2's kind there: `confirmed`; another kind: `reclassified` and compared again as that kind;
+nothing: `not_seen`, hidden on the review page unless "show places not confirmed on the old sheet" is ticked.
+One call per place (~190 for 10 sheets), cached in `data/processed/diff/llm_cache/`; turn it off with
+`URBEX_DIFF_SYMBOL_CHECK=false`.
 
 Per image: `data/processed/diff/<image hash>.json` and `.geojson` (also every modern feature of a
 compared kind that nothing old matched, `new_in_modern`); for all sheets: `all.geojson` (for QGIS) and

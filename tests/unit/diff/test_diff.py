@@ -5,27 +5,42 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
-from PIL import Image
+from PIL import Image, ImageDraw
 
-from tests.fakes import FakeGazetteer, sheet_lonlat, store_raw_asset, synthetic_sheet
+from tests.fakes import (
+    FakeGazetteer,
+    FakeLlm,
+    georef_poi,
+    osm_feature,
+    sheet_lonlat,
+    store_raw_asset,
+    synthetic_sheet,
+)
+from urbex_mapping.common.llm_cache import ResponseCache
 from urbex_mapping.contracts.georeferenced_map import FrameCheck, GeoreferencedMap
-from urbex_mapping.contracts.map_annotation import MapAnnotation
-from urbex_mapping.contracts.map_diff import MapDiff
+from urbex_mapping.contracts.map_annotation import MapAnnotation, POICandidate
+from urbex_mapping.contracts.map_diff import DiffEntry, MapDiff
 from urbex_mapping.contracts.raw_map_asset import CatalogueExtent, RawMapAsset
-from urbex_mapping.diff.diff import diff_assets, footprint, frame_test
+from urbex_mapping.diff.diff import diff_assets, footprint, frame_test, stage_version
+from urbex_mapping.diff.symbol_check import SymbolChecker
 from urbex_mapping.georeference.georeference import Georeferencer, file_hash
 
 PRIOR_BOX = (135.6, 34.8, 136.0, 35.15)
 
 
-def _placed(tmp_path: Path) -> tuple[RawMapAsset, Path]:
-    """A synthetic sheet annotated and georeferenced on disk, as stages 1–3 leave it."""
+def _placed(tmp_path: Path, extra: tuple[POICandidate, ...] = ()) -> tuple[RawMapAsset, Path]:
+    """A synthetic sheet annotated and georeferenced on disk, as stages 1–3 leave it; `extra` places added."""
     from urbex_mapping.common.geo import BBox
 
     raw = tmp_path / "raw"
-    asset = store_raw_asset(raw, Image.new("RGB", (64, 48), "white"), source_ref="test:sheet")
+    image = Image.new("RGB", (5000, 4000) if extra else (64, 48), "white")
+    for n, poi in enumerate(extra):  # a different mark at each, so the symbol check sees different crops
+        x, y = poi.pixel_xy
+        ImageDraw.Draw(image).rectangle((x - 3 - n, y - 3, x + 3 + n, y + 3), fill="black")
+    asset = store_raw_asset(raw, image, source_ref="test:sheet")
     asset = asset.model_copy(update={"width": 5000, "height": 4000})
     pois, features = synthetic_sheet()
+    pois += extra
     annotation = MapAnnotation(
         source_ref=asset.source_ref,
         asset_content_hash=asset.content_hash,
@@ -123,3 +138,69 @@ def test_frame_test_uses_the_found_frame_or_the_catalogue_frame_through_the_fit(
     assert predicted is not None and predicted((2500, 2000)) and not predicted((4950, 2000))
     assert predicted((4600, 2000))  # within the fit's error margin (~350 m ≈ 160 px here)
     assert frame_test(_fit(), asset) is None
+
+
+# A "shrine" on an unnamed temple of today's map, with no shrine for kilometres; and a temple with nothing near it.
+_SHRINE_BY_A_TEMPLE = georef_poi(50, None, (1330, 420), icon_class="shrine").model_copy(update={"symbol": "⛩"})
+_TEMPLE_TODAY = osm_feature(60, None, sheet_lonlat(1330, 420))
+_LONE_TEMPLE = georef_poi(51, None, (4800, 3800)).model_copy(update={"symbol": "卍"})
+
+
+def _checker(tmp_path: Path, letters: dict[str, list[str]]) -> tuple[SymbolChecker, FakeLlm]:
+    """Replies in call order: the shrine by the temple, then the lone temple (pois_modern order)."""
+    replies = iter([letters["shrine"], letters["temple"]])
+    llm = FakeLlm(lambda text, images: json.dumps({"symbols": [{"letter": x, "seen": "x"} for x in next(replies)]}))
+    return SymbolChecker(llm, ResponseCache(tmp_path / "llm_cache")), llm
+
+
+def _today() -> FakeGazetteer:
+    return FakeGazetteer([*synthetic_sheet()[1], _TEMPLE_TODAY])
+
+
+def _entries(processed: Path, asset: RawMapAsset) -> dict[str, DiffEntry]:
+    diff = MapDiff.model_validate_json((processed / "diff" / f"{asset.content_hash}.json").read_text("utf-8"))
+    return {e.poi_id: e for e in diff.entries if e.poi_id is not None}
+
+
+def test_diff_assets_compares_a_place_again_as_the_kind_its_symbol_shows(tmp_path: Path) -> None:
+    asset, processed = _placed(tmp_path, (_SHRINE_BY_A_TEMPLE, _LONE_TEMPLE))
+    checker, _ = _checker(tmp_path, {"shrine": ["B", "H"], "temple": ["B"]})
+
+    diff_assets([asset], processed, tmp_path / "raw", _today(), checker)
+
+    shrine = _entries(processed, asset)["s-50"]
+    assert (shrine.status, shrine.match_kind, shrine.icon_class) == ("matched", "kind", "temple")
+    assert (shrine.symbol_check, shrine.read_as) == ("reclassified", "shrine")
+
+
+def test_diff_assets_keeps_a_place_whose_symbol_is_not_seen_but_flags_it(tmp_path: Path) -> None:
+    asset, processed = _placed(tmp_path, (_SHRINE_BY_A_TEMPLE, _LONE_TEMPLE))
+    checker, _ = _checker(tmp_path, {"shrine": ["A"], "temple": ["X"]})
+
+    diff_assets([asset], processed, tmp_path / "raw", _today(), checker)
+
+    entries = _entries(processed, asset)
+    assert (entries["s-51"].status, entries["s-51"].symbol_check) == ("missing_in_modern", "not_seen")
+    assert (entries["s-50"].status, entries["s-50"].symbol_check, entries["s-50"].read_as) == (
+        "missing_in_modern",
+        "confirmed",
+        None,
+    )
+
+
+def test_diff_assets_checks_only_listed_places_without_a_name_for_their_kind(tmp_path: Path) -> None:
+    asset, processed = _placed(tmp_path, (_SHRINE_BY_A_TEMPLE, _LONE_TEMPLE))
+    checker, llm = _checker(tmp_path, {"shrine": ["A"], "temple": ["B"]})
+
+    diff_assets([asset], processed, tmp_path / "raw", _today(), checker)
+
+    entries = _entries(processed, asset)
+    assert len(llm.calls) == 2  # the two nameless places; not the anchors, matches or the castle (no symbol kind)
+    assert entries["s-30"].symbol_check == "named"  # 仁明天皇陵: 陵 says tomb
+    assert entries["s-31"].symbol_check is None and entries["s-40"].symbol_check is None
+
+
+def test_stage_version_changes_with_the_symbol_check(tmp_path: Path) -> None:
+    checker, _ = _checker(tmp_path, {"shrine": [], "temple": []})
+    assert stage_version("fake") != stage_version("fake", checker)
+    assert checker.version in stage_version("fake", checker)

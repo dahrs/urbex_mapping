@@ -19,6 +19,11 @@ DiffStatus = Literal["matched", "missing_in_modern", "new_in_modern", "control_p
 # a mountain's printed height, spec §4), or only the same kind within the radius (weak in a dense city: 2,069
 # temples on one Kyoto sheet, spike 08).
 MatchKind = Literal["name", "height", "kind"]
+# Stage 4's look at the old sheet itself, for a place it would list (missing, or a weak match) whose kind has a
+# symbol (spec §4): confirmed = the place's symbol is drawn there; reclassified = another kind's symbol is, so the
+# place was compared again as that kind (`read_as` keeps stage 2's); not_seen = no place symbol there (most are
+# stage 2 misreads, spike 14); named = not looked at, its printed name already says its kind (寺, 神社, ...).
+SymbolCheck = Literal["confirmed", "reclassified", "not_seen", "named"]
 # 1 lost buildings and sites, 2 transport, 3 terrain and the rest (spec §4: terrain never competes with missing POIs).
 Priority = Literal[1, 2, 3]
 
@@ -61,6 +66,12 @@ class DiffEntry(BaseModel):
     weak_match: bool = Field(
         default=False,
         description="a building or site matched only by kind, far out in its radius: ~30 % chance, possibly lost",
+    )
+    symbol_check: SymbolCheck | None = Field(
+        default=None, description="what the old sheet shows at a place stage 4 would list; None = not checked"
+    )
+    read_as: IconClass | None = Field(
+        default=None, description="stage 2's class when the check found another kind's symbol (icon_class is that)"
     )
 
 

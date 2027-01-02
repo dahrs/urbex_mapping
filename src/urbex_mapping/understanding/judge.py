@@ -31,14 +31,10 @@ from pydantic import BaseModel, ConfigDict, field_validator, model_validator
 
 from urbex_mapping.common.cjk import has_kana, modern_forms
 from urbex_mapping.common.claude_cli import LlmClient, parse_json_object
+from urbex_mapping.common.llm_cache import ResponseCache, png_bytes
 from urbex_mapping.contracts.map_annotation import ILLEGIBLE_CHAR, POICandidate
 from urbex_mapping.contracts.raw_map_asset import RawMapAsset
-from urbex_mapping.understanding.extract import (
-    ResponseCache,
-    load_prompt,
-    png_bytes,
-    poi_system_prompt,
-)
+from urbex_mapping.understanding.extract import load_prompt, poi_system_prompt
 from urbex_mapping.understanding.tiling import Box, marked_tile, tile_of_each
 
 log = logging.getLogger(__name__)

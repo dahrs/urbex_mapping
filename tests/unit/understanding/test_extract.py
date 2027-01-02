@@ -8,10 +8,10 @@ import pytest
 from PIL import Image
 
 from tests.fakes import FakeLlm, load_ground_truth, store_raw_asset
+from urbex_mapping.common.llm_cache import ResponseCache
 from urbex_mapping.contracts.raw_map_asset import RawMapAsset, SourceGeoreference
 from urbex_mapping.understanding.extract import (
     CropDetection,
-    ResponseCache,
     classify_page,
     detect_pois,
     load_prompt,
@@ -138,16 +138,6 @@ def test_detect_pois_system_prompt_names_the_sheet_and_its_area(tmp_path: Path) 
     assert "京都近郊" not in llm.calls[0]
 
 
-def test_response_cache_keys_on_system_prompt(tmp_path: Path) -> None:
-    replies = iter(["a", "b"])
-    llm = FakeLlm(lambda text, images: next(replies))
-    cache = ResponseCache(tmp_path)
-    assert cache.get_or_ask(llm, "q", b"img", str, system="sheet A") == "a"
-    assert cache.get_or_ask(llm, "q", b"img", str, system="sheet B") == "b"
-    assert cache.get_or_ask(llm, "q", b"img", str, system="sheet A") == "a"
-    assert llm.systems == ["sheet A", "sheet B"]
-
-
 def test_crop_detection_maps_unknown_category_to_other() -> None:
     assert CropDetection.model_validate({"x": 0, "y": 0, "category": "brewery"}).category == "other"
 
@@ -160,16 +150,6 @@ def test_crop_detection_unwraps_a_label_given_as_a_one_item_list() -> None:
 def test_crop_detection_rejects_a_label_list_of_several_strings() -> None:
     with pytest.raises(ValueError, match="valid string"):
         CropDetection.model_validate({"x": 1, "y": 2, "label": ["京都", "驛"]})
-
-
-def test_response_cache_reuses_reply_and_separates_salts(tmp_path: Path) -> None:
-    replies = iter(["a", "b", "c"])
-    llm = FakeLlm(lambda text, images: next(replies))
-    cache = ResponseCache(tmp_path)
-    assert cache.get_or_ask(llm, "q", b"img", str, "pass0") == "a"
-    assert cache.get_or_ask(llm, "q", b"img", str, "pass0") == "a"
-    assert cache.get_or_ask(llm, "q", b"img", str, "pass1") == "b"
-    assert len(llm.calls) == 2
 
 
 def test_classify_page_sends_a_downscaled_thumbnail(tmp_path: Path) -> None:

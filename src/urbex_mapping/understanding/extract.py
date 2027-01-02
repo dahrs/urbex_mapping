@@ -21,17 +21,16 @@ inconsistently when asked to (first Kyoto page, 2026-12-08):
 from __future__ import annotations
 
 import hashlib
-import io
 import logging
 import re
-from collections.abc import Callable
 from pathlib import Path
 from typing import get_args
 
 from PIL import Image
-from pydantic import BaseModel, ConfigDict, ValidationError, field_validator
+from pydantic import BaseModel, ConfigDict, field_validator
 
 from urbex_mapping.common.claude_cli import LlmClient, parse_json_object
+from urbex_mapping.common.llm_cache import ResponseCache, png_bytes
 from urbex_mapping.contracts.map_annotation import ILLEGIBLE_CHAR, IconClass, PageKind
 from urbex_mapping.contracts.raw_map_asset import RawMapAsset
 from urbex_mapping.understanding.tiling import draw_grid
@@ -41,8 +40,6 @@ log = logging.getLogger(__name__)
 PROMPTS_DIR = Path(__file__).resolve().parent / "prompts"
 _THUMBNAIL_PX = 1024
 _ICON_CLASSES = set(get_args(IconClass))
-# Models occasionally emit broken JSON (spike 02: sonnet, ~1 in 50 replies); a fresh ask fixes it.
-MAX_PARSE_ATTEMPTS = 3
 # Horizontal Chinese/Japanese reads right-to-left on sheets before the post-war reforms.
 CJK_LEFT_TO_RIGHT_FROM_YEAR = 1946
 _CJK_RANGES = ((0x3040, 0x30FF), (0x3400, 0x4DBF), (0x4E00, 0x9FFF), (0xF900, 0xFAFF))
@@ -113,54 +110,6 @@ class _CropReply(BaseModel):
 
 class _PageKindReply(BaseModel):
     page_kind: PageKind
-
-
-class ResponseCache:
-    """Reply text per key, as files under `<dir>/<key[:2]>/<key>.txt`."""
-
-    def __init__(self, directory: Path) -> None:
-        self._dir = directory
-
-    def get_or_ask[T](
-        self,
-        llm: LlmClient,
-        text: str,
-        image: bytes,
-        parse: Callable[[str], T],
-        salt: str = "",
-        *,
-        system: str | None = None,
-    ) -> T:
-        """`parse(reply)`, from cache or a fresh call. A reply `parse` rejects is re-asked, never cached."""
-        parts = [llm.model.encode(), text.encode(), image, salt.encode()]
-        if system is not None:  # appended only when set, so system-less keys stay as they were
-            parts.append(system.encode())
-        key = hashlib.sha256(b"\0".join(parts)).hexdigest()
-        path = self._dir / key[:2] / f"{key}.txt"
-        if path.exists():
-            return parse(path.read_text(encoding="utf-8"))
-        for attempt in range(1, MAX_PARSE_ATTEMPTS + 1):
-            reply = llm.ask(text, [image], system=system)
-            log.debug(
-                "llm call %s: %d in / %d out tokens, %d ms",
-                key[:8],
-                reply.input_tokens,
-                reply.output_tokens,
-                reply.duration_ms,
-            )
-            try:
-                parsed = parse(reply.text)
-            except (ValueError, ValidationError) as err:
-                if attempt == MAX_PARSE_ATTEMPTS:
-                    raise ValueError(f"LLM reply {key[:8]} unparseable after {attempt} attempts: {err}") from err
-                log.warning(
-                    "LLM reply %s unparseable, re-asking (%d/%d): %s", key[:8], attempt, MAX_PARSE_ATTEMPTS, err
-                )
-                continue
-            path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text(reply.text, encoding="utf-8")
-            return parsed
-        raise AssertionError("unreachable: the last attempt always returns or raises")
 
 
 def classify_page(page: Image.Image, llm: LlmClient, cache: ResponseCache) -> PageKind:
@@ -252,9 +201,3 @@ def _is_place(detection: CropDetection) -> bool:
     # A 至 marker may come back in image order (淀至), so check both ends for it.
     marker = label.startswith(_NOT_PLACE_PREFIXES) or label.endswith(_NOT_PLACE_PREFIXES)
     return not (marker or label.endswith(_NOT_PLACE_SUFFIXES))
-
-
-def png_bytes(image: Image.Image) -> bytes:
-    buffer = io.BytesIO()
-    image.save(buffer, "PNG")
-    return buffer.getvalue()

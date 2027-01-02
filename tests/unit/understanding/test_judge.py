@@ -9,9 +9,9 @@ import pytest
 from PIL import Image
 
 from tests.fakes import FakeLlm, store_raw_asset
+from urbex_mapping.common.llm_cache import ResponseCache
 from urbex_mapping.contracts.map_annotation import POICandidate, ReviewStatus
 from urbex_mapping.contracts.raw_map_asset import RawMapAsset
-from urbex_mapping.understanding.extract import ResponseCache
 from urbex_mapping.understanding.judge import Decision, Judge, is_judged, outcome
 
 Respond = Callable[[str, Sequence[bytes]], str]

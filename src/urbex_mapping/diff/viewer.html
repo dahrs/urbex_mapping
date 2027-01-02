@@ -61,7 +61,7 @@ const STATUS = {
 };
 const PRIORITY = { 1: ["building or site", "var(--p1)"], 2: ["transport", "var(--p2)"], 3: ["terrain / other", "var(--p3)"] };
 const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v.slice(4, -1)).trim();
-const state = { status: Object.fromEntries(Object.entries(STATUS).map(([k, v]) => [k, v.on])), weak: true, confirmedOnly: false, hideGaps: false };
+const state = { status: Object.fromEntries(Object.entries(STATUS).map(([k, v]) => [k, v.on])), weak: true, confirmedOnly: false, hideGaps: false, unseen: false };
 
 const map = L.map("map", { preferCanvas: true });
 L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
@@ -107,6 +107,12 @@ function popup(f) {
   if (today) box.append(el("div", `today: ${today}${p.match_distance_m ? ` (${Math.round(p.match_distance_m)} m)` : ""}`, "meta"));
   if (p.status === "missing_in_modern" && p.nearest_same_kind_m != null) box.append(el("div", `nearest ${p.icon_class} today: ${Math.round(p.nearest_same_kind_m)} m (radius ${Math.round(p.uncertainty_radius_m)} m)`, "meta"));
   if (p.weak_match) box.append(el("div", `weak match: only a ${p.icon_class} ${Math.round(p.match_distance_m)} m away, far out in its ${Math.round(p.uncertainty_radius_m)} m radius (about 1 in 3 such matches is chance): possibly lost`, "meta"));
+  const check = {
+    confirmed: `checked on the old sheet: a ${p.icon_class} symbol is drawn here`,
+    reclassified: `read as a ${p.read_as} at first; the old sheet shows a ${p.icon_class} symbol here, so it was compared as one`,
+    not_seen: "not confirmed on the old sheet: no place symbol drawn here (most such places are misreadings)",
+  }[p.symbol_check];
+  if (check) box.append(el("div", check, "meta"));
   if (p.likely_osm_gap) box.append(el("div", `probably just unmapped: only ${p.mapped_within_1km} mapped place(s) of any kind within 1 km in OpenStreetMap`, "meta"));
   if (p.reason) box.append(el("div", p.reason, "meta"));
   const crop = DATA.crops[`${p.source_ref}|${p.poi_id}`];
@@ -123,7 +129,7 @@ const layer = L.layerGroup().addTo(map);
 const markers = new Map();
 function visible(p) {
   return (state.status[p.status] || (state.weak && p.weak_match)) && !(state.confirmedOnly && p.review_status === "needs_review")
-    && !(state.hideGaps && p.likely_osm_gap);
+    && !(state.hideGaps && p.likely_osm_gap) && (state.unseen || p.symbol_check !== "not_seen");
 }
 function render() {
   layer.clearLayers(); markers.clear();
@@ -145,6 +151,7 @@ function renderList() {
   const rank = (p) => (p.status === "missing_in_modern" ? p.highlight_priority : 1.5);
   const missing = entries.filter((f) => (f.properties.status === "missing_in_modern" || f.properties.weak_match) && visible(f.properties))
     .sort((a, b) => rank(a.properties) - rank(b.properties)
+      || (a.properties.symbol_check === "not_seen") - (b.properties.symbol_check === "not_seen")
       || Boolean(a.properties.likely_osm_gap) - Boolean(b.properties.likely_osm_gap)
       || (a.properties.review_status === "needs_review") - (b.properties.review_status === "needs_review"));
   for (const f of missing) {
@@ -157,6 +164,8 @@ function renderList() {
     else { const pr = el("span", `P${p.highlight_priority}`, "tag"); pr.style.background = css(PRIORITY[p.highlight_priority][1]); tags.append(pr); }
     if (p.review_status === "needs_review") tags.append(el("span", "unconfirmed", "tag unconfirmed"));
     if (p.likely_osm_gap) tags.append(el("span", "OSM sparse here", "tag unconfirmed"));
+    if (p.symbol_check === "reclassified") tags.append(el("span", `read as ${p.read_as}`, "tag unconfirmed"));
+    if (p.symbol_check === "not_seen") tags.append(el("span", "not on the old sheet", "tag unconfirmed"));
     text.append(tags, el("div", [p.icon_class, p.description].filter(Boolean).join(" · "), "meta"));
     li.append(img, text);
     li.onclick = () => {
@@ -185,12 +194,16 @@ conf.append(confBox, document.createTextNode("confirmed detections only")); filt
 const gaps = el("label"), gapsBox = el("input"); gapsBox.type = "checkbox";
 gapsBox.onchange = () => { state.hideGaps = gapsBox.checked; render(); };
 gaps.append(gapsBox, document.createTextNode("hide where OSM is sparse")); filters.append(gaps);
+const unseen = el("label"), unseenBox = el("input"); unseenBox.type = "checkbox";
+unseenBox.onchange = () => { state.unseen = unseenBox.checked; render(); };
+unseen.append(unseenBox, document.createTextNode("show places not confirmed on the old sheet")); filters.append(unseen);
 
 const count = (s) => entries.filter((f) => f.properties.status === s).length;
 document.getElementById("summary").textContent =
   `${footprints.length} sheets · ${count("missing_in_modern")} missing · ` +
   `${count("matched")} matched (${entries.filter((f) => f.properties.weak_match).length} weakly) · ` +
-  `${count("control_point")} anchors · ${count("unclear")} unclear`;
+  `${count("control_point")} anchors · ${count("unclear")} unclear · ` +
+  `${entries.filter((f) => f.properties.symbol_check === "not_seen").length} not confirmed on the old sheet (hidden by default)`;
 render();
 </script>
 </body>

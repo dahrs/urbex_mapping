@@ -11,9 +11,10 @@ from pathlib import Path
 from PIL import Image
 
 from urbex_mapping.common.claude_cli import LlmClient
+from urbex_mapping.common.llm_cache import ResponseCache
 from urbex_mapping.contracts.map_annotation import MapAnnotation, PageKind
 from urbex_mapping.contracts.raw_map_asset import RawMapAsset
-from urbex_mapping.understanding.extract import ResponseCache, classify_page, detect_pois, prompt_version
+from urbex_mapping.understanding.extract import classify_page, detect_pois, prompt_version
 from urbex_mapping.understanding.judge import Judge
 from urbex_mapping.understanding.merge import (
     PageDetection,

@@ -14,9 +14,9 @@ from collections.abc import Callable, Iterator, Sequence
 from pathlib import Path
 
 from tests.fakes import FIXTURES, FakeLlm, load_ground_truth, match_ground_truth, store_understanding_fixture
+from urbex_mapping.common.llm_cache import ResponseCache
 from urbex_mapping.contracts.map_annotation import MapAnnotation
 from urbex_mapping.understanding.annotate import Annotator, annotate_assets, annotation_path
-from urbex_mapping.understanding.extract import ResponseCache
 from urbex_mapping.understanding.judge import Judge
 
 _FIXTURE_DIR = FIXTURES / "understanding"

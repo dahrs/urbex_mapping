@@ -19,8 +19,8 @@ from pathlib import Path
 from tests.fakes import FIXTURES, store_understanding_fixture
 from urbex_mapping.common.claude_cli import ClaudeCli, ClaudeReply
 from urbex_mapping.common.config import get_settings
+from urbex_mapping.common.llm_cache import ResponseCache
 from urbex_mapping.understanding.annotate import Annotator
-from urbex_mapping.understanding.extract import ResponseCache
 from urbex_mapping.understanding.judge import Judge
 
 SETUP = "opus-medium"
